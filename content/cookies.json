@@ -1,48 +1,25 @@
 {
-  "title": "PDF to Audiobook — Cookie Policy",
-  "description": "Cookie Policy for PDF to Audiobook: which browser storage and cookies the site uses and how to manage them.",
+  "title": "Cookie Policy — PDF to Audiobook",
+  "description": "Cookie Policy for PDF to Audiobook: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "This Cookie Policy describes how PDF to Audiobook uses cookies and similar browser storage to keep the site and checkout working.",
-  "ctas": [
-    {
-      "label": "Read privacy policy",
-      "href": "/privacy/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the cookie policy for PDF to Audiobook. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-use",
-      "title": "What we store",
-      "body": "We keep browser storage use narrow and tied to functions you ask for. Essential items support sessions and security, while checkout providers may set their own fraud-prevention cookies.",
-      "items": [
-        {
-          "title": "Essential storage",
-          "body": "Keeps your sign-in session, shopping or credit state and security checks working while you move between pages."
-        },
-        {
-          "title": "Checkout cookies",
-          "body": "Our payment provider uses cookies during payment to prevent fraud and complete the transaction securely."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "managing-cookies",
-      "title": "Managing cookies",
-      "body": "You can clear or block cookies in your browser settings, though blocking essential cookies can stop sign-in or checkout from working. For how cookie data is handled overall, read our [privacy policy](/privacy/) or [contact us](/contact/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Policy",
-    "author": {
-      "@type": "Organization",
-      "name": "PDF to Audiobook"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "PDF to Audiobook"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-29"
   }
 }

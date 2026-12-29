@@ -196,12 +196,26 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+import { handleSiteApi } from './backend/pay-credits.mjs';
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Site API (/api/*) is answered by the site's own backend module before
+    // the assets layer; the assets layer would serve it as a 404 HTML page.
+    if (new URL(request.url).pathname.startsWith("/api")) {
+      const api = await handleSiteApi(request, env, ctx);
+      if (api) {
+        const apiHeaders = new Headers(api.headers);
+        apiHeaders.set("X-Content-Type-Options", "nosniff");
+        apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+        if (env.CF_VERSION_METADATA?.id) apiHeaders.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+        return new Response(api.body, { status: api.status, statusText: api.statusText, headers: apiHeaders });
+      }
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

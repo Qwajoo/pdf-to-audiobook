@@ -49,6 +49,11 @@
       "id": "your-choices",
       "title": "Your choices and rights",
       "body": "You can request access, correction or deletion of personal data we hold, or withdraw consent where processing relies on it. Contact us through the [contact page](/contact/) with the email used at checkout and your order ID; account and credit effects are covered in our [terms](/terms/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

@@ -10,15 +10,88 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Header / footer chrome
+  navConverter: "Converter",
+  navPricing: "Pricing",
+  headerCta: "Open the converter",
+  footerContact: "Contact",
+  footerEmailLabel: "Email us",
+  skipToContent: "Skip to content",
+  menuOpen: "Menu",
+  menuClose: "Close",
+
+  // Tool: inputs
+  toolChooseFile: "Choose PDF or EPUB",
+  toolDropHint: "Drop a text-based PDF or DRM-free EPUB here, or choose a file",
+  toolPasteLabel: "Or paste text to clean",
+  toolPastePlaceholder: "Paste a page or chapter here to see the cleaning diff before opening a file…",
+  toolVoiceLabel: "Narrator voice",
+  toolRateLabel: "Speaking rate",
+  toolFootnoteLabel: "Footnotes",
+  toolFootnoteStrip: "Strip footnote blocks",
+  toolFootnoteKeep: "Keep footnotes in narration",
+
+  // Tool: actions
+  toolLoadSample: "Load sample book",
+  toolRun: "Clean text & preview chapters",
+  toolRunWaiting: "Add a PDF, EPUB or pasted text first",
+  toolWorking: "Cleaning and splitting chapters…",
+  toolRerun: "Re-apply cleaning",
+  toolSpeakChapter: "Play chapter",
+  toolPauseChapter: "Pause",
+  toolStopSpeech: "Stop",
+  toolDownloadMp3: "Download chapter MP3",
+  toolDownloadFull: "Download full audiobook",
+  toolRestoreLine: "Restore",
+  toolRestored: "Restored",
+
+  // Tool: states and errors
+  toolStatusIdle: "No document yet. The result appears here after you run the cleaner.",
+  toolStatusReading: "Reading your document…",
+  toolStatusCleaning: "Cleaning page noise and detecting chapters…",
+  toolErrorNoText: "This file gave no readable text. A scanned PDF has no text layer — run OCR first, or pick a searchable PDF.",
+  toolErrorRead: "This file could not be read. Check the connection and try again, or paste its text instead.",
+  toolErrorSpeech: "The voice engine could not load. Check your connection and try the chapter again.",
+  toolErrorExport: "The export failed before finishing. Your draft is untouched — try again.",
+  toolSpeechLoading: "Loading the voice model (about 85 MB, once per session)…",
+  toolSpeechReady: "Voice ready.",
+  toolFreePreview: "Free preview",
+  toolCharsCleaned: "{removed} characters removed",
+  toolWordsTotal: "{words} words to narrate",
+  toolChaptersFound: "{count} chapters detected",
+  toolCleaningMode: "Cleaning: {mode}",
+  toolSampleMark: "Sample",
+  toolSampleNote: "Sample text loaded in the tool, marked so sample runs are never counted as visitor work.",
+  toolDraftSaved: "Draft saved in this browser for 7 days.",
+
+  // Paywall
+  payFreeLimitTitle: "Full-book narration starts here",
+  payFreeLimitBody: "The first 2 chapters play free. Exporting the whole book as chaptered files uses credits: packs start at $9.90, pay once, credits never expire.",
+  payLimitFree: "Free plays the first 2 chapters in the page",
+  payLimitPaid: "Paid unlocks every chapter as MP3 and M4B",
+  payUnit: "chapters",
+  payWorkaround: "Free: keep listening to the first 2 chapters here.",
+  payOfferButton: "Unlock full book — $9.90",
+  payOfferTerms: "One-time $9.90 for 1,000 credits (up to 1,000,000 cleaned characters). Credits never expire.",
+  payCompare: "2,500 Credits — $19.90 · best value per credit",
+  payDismiss: "Not now",
+  payChecking: "Checking payment…",
+  payRetryCheck: "Retry",
+
+  // Contact form
+  contactName: "Your name (optional)",
+  contactEmail: "Email for our reply",
+  contactMessage: "What do you need help with?",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactStored: "Message stored. We reply to {email} within 2 working days.",
+  contactFailed: "The message could not be stored. Check your connection and try again.",
+
+  // Legal pages
+  legalLastUpdated: "Last updated",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -38,17 +111,9 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+/** Fill a template string's {placeholders} with values. */
+export function fill(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (m, key: string) =>
+    key in values ? String(values[key]) : m,
+  );
 }

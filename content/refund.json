@@ -1,48 +1,25 @@
 {
-  "title": "PDF to Audiobook — Refund Requests",
-  "description": "How to submit and track a refund request for a PDF to Audiobook credit pack, including the order details to include.",
-  "h1": "Refund requests",
-  "heroText": "Use this page to prepare a refund request for a PDF to Audiobook credit pack. Sending the right details in your first message helps us check the payment quickly.",
-  "ctas": [
-    {
-      "label": "Open contact form",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Refund Policy — PDF to Audiobook",
+  "description": "Refund Policy for PDF to Audiobook: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for PDF to Audiobook. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-to-include",
-      "title": "What to send",
-      "body": "Submit your request through the [contact form](/contact/) so it reaches the owner with a written record. Please include the items below.",
-      "items": [
-        {
-          "title": "Order reference",
-          "body": "Your order ID or receipt reference and the email address used at checkout, so we can locate the exact transaction."
-        },
-        {
-          "title": "Reason and details",
-          "body": "Whether the request concerns a duplicate charge, unused credits or a technical problem, plus the file type and error you saw."
-        }
-      ]
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A one-off purchase takes effect when the payment succeeds and does not renew. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "after-you-send",
-      "title": "After you send it",
-      "body": "We review each request against the [refund policy](/refund-policy/). Approved amounts are refunded to the original payment method, and you can reply in the same thread to check progress or read our [terms](/terms/) meanwhile."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refund requests",
-    "author": {
-      "@type": "Organization",
-      "name": "PDF to Audiobook"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "PDF to Audiobook"
-    }
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-29"
   }
 }
