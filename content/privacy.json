@@ -1,0 +1,67 @@
+{
+  "title": "PDF to Audiobook — Privacy Policy",
+  "description": "Privacy Policy for PDF to Audiobook: what document data, local files and order details are processed, and how to request deletion.",
+  "h1": "Privacy Policy",
+  "heroText": "This Privacy Policy explains what PDF to Audiobook processes when you clean documents, buy credits or contact us. Cleaning and preview run in your browser rather than on our servers.",
+  "ctas": [
+    {
+      "label": "Contact us",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "data-we-process",
+      "title": "Data we process",
+      "body": "We collect only what is needed to run the tool, fulfil credit packs and answer support requests.",
+      "items": [
+        {
+          "title": "Document content",
+          "body": "PDF and EPUB text is read locally in your browser for cleaning and preview. We do not build a permanent server library of the books you import."
+        },
+        {
+          "title": "Order and billing details",
+          "body": "When you buy credits, our payment provider processes payment details and shares order identifiers and transaction status with us so credits can be credited to your account."
+        },
+        {
+          "title": "Support messages",
+          "body": "Messages sent through our contact page, plus the file details or screenshots you choose to include, are kept so we can investigate and reply."
+        }
+      ]
+    },
+    {
+      "id": "trackers-and-sharing",
+      "title": "Cookies and service providers",
+      "body": "We use storage only for site functions described in our [cookie policy](/cookies/). Payment processing and hosting providers handle data needed for their part of the service.",
+      "items": [
+        {
+          "title": "Service providers",
+          "body": "Payment and hosting providers receive only the transaction or technical data required to operate checkout and deliver the site."
+        },
+        {
+          "title": "Retention and deletion",
+          "body": "Support correspondence is kept for as long as needed to resolve your request and meet accounting obligations, then deleted or anonymised."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices and rights",
+      "body": "You can request access, correction or deletion of personal data we hold, or withdraw consent where processing relies on it. Contact us through the [contact page](/contact/) with the email used at checkout and your order ID; account and credit effects are covered in our [terms](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "PDF to Audiobook"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "PDF to Audiobook"
+    }
+  }
+}

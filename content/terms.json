@@ -1,0 +1,78 @@
+{
+  "title": "PDF to Audiobook — Terms of Service",
+  "description": "Terms of Service for PDF to Audiobook: acceptable use, one-time credit purchases, account termination, unused credits and liability.",
+  "h1": "Terms of Service",
+  "heroText": "These Terms of Service govern your use of PDF to Audiobook, including the browser cleaning tool and paid credit packs. By using the site or buying credits, you agree to these terms.",
+  "ctas": [
+    {
+      "label": "View pricing",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the service only on documents you own or are licensed to convert. You must not use PDF to Audiobook for unlawful material or to infringe copyright.",
+      "items": [
+        {
+          "title": "Prohibited conduct",
+          "body": "Do not probe or overload the service, bypass usage limits or payment checks, upload malicious files, or misrepresent generated audio as another person's work without rights."
+        },
+        {
+          "title": "Your content responsibility",
+          "body": "You retain rights in your source documents and are responsible for holding the permissions needed to create audiobook copies."
+        }
+      ]
+    },
+    {
+      "id": "credits-and-billing",
+      "title": "Credits and billing",
+      "body": "Paid plans are one-time credit packs described on the [pricing page](/pricing/), charged once without automatic renewal.",
+      "items": [
+        {
+          "title": "Credit use",
+          "body": "Credits are consumed by narration volume under the character allowance of the pack you buy. They have no cash value and cannot be transferred between accounts."
+        },
+        {
+          "title": "Taxes and currency",
+          "body": "Displayed prices are in US dollars; applicable taxes, if any, are shown at checkout by our payment provider."
+        }
+      ]
+    },
+    {
+      "id": "termination-and-deletion",
+      "title": "Breach, termination and account deletion",
+      "body": "If you breach these terms, we may suspend access or terminate your account after reviewing the severity and, where practical, giving notice.",
+      "items": [
+        {
+          "title": "Effect on unused credits",
+          "body": "Termination for serious misuse, fraud or payment abuse may forfeit unused credits without refund. Refunds where we are at fault follow our [refund policy](/refund-policy/)."
+        },
+        {
+          "title": "Account deletion",
+          "body": "You may request account deletion at any time through the [contact page](/contact/). Deletion closes your login and removes personal profile data, while transaction records required by tax law are retained."
+        }
+      ]
+    },
+    {
+      "id": "disclaimers",
+      "title": "Disclaimers and liability",
+      "body": "Automated text cleaning and narration may occasionally misread unusual layouts, so check the preview for critical use. Nothing in these terms limits non-excludable consumer rights, and our aggregate liability for a paid order is limited to the amount you paid for that order. See our [about page](/about/) and [privacy policy](/privacy/) for independent status and data handling."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "author": {
+      "@type": "Organization",
+      "name": "PDF to Audiobook"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "PDF to Audiobook"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "title": "Contact PDF to Audiobook",
+  "description": "Reach PDF to Audiobook through our message form for cleaning issues, credit pack orders, refunds, privacy requests or feature ideas.",
+  "h1": "Contact PDF to Audiobook",
+  "heroText": "Send a message through the form on this page and we will reply to the email address you write into it. Tell us which part of the converter you used and what you expected to happen, so your message can be acted on without a long back-and-forth.",
+  "ctas": [
+    {
+      "label": "Back to the converter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write in and what to include",
+      "body": "Use the message form for problems you ran into, questions about an order and suggestions for what the tool should handle next. Including the details below with your first message usually saves a reply cycle.",
+      "items": [
+        {
+          "title": "Cleaning or export looks wrong",
+          "body": "Name the file format and roughly how many pages it has, give the page number and the line you saw before and after cleaning, and describe what you expected instead. If an exported MP3 or M4B skips chapters or fails to play, name your playback app."
+        },
+        {
+          "title": "Order, credit or billing question",
+          "body": "Write the pack name (1,000 Credits or 2,500 Credits), the order reference from your receipt and the email address used at checkout. Never send card numbers or full payment details; the payment provider handles those directly."
+        },
+        {
+          "title": "Refunds, privacy or account deletion",
+          "body": "For a refund, mention the purchase date and whether any credits have been used, and check the rules on our [refund policy](/refund-policy/) page first. For a copy or deletion of account records, write the account email and say what you are asking for, following the [privacy policy](/privacy/)."
+        },
+        {
+          "title": "Feature requests",
+          "body": "Tell us what document you are trying to turn into audio, which step slows you down today and what a useful result would look like. Concrete examples from your own reading are far more useful than a list of generic options."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Some requests fall outside what a local document-to-audio converter does, and knowing that early saves you a wait. Our support messages are answered by the same independent owner who runs PDF to Audiobook.",
+      "items": [
+        {
+          "title": "Protected files and scanned-page OCR",
+          "body": "We cannot bypass copy protection on store ebooks or unlock files you do not have rights to open. We also cannot convert a photo-only scanned PDF by hand; run text recognition on it first so it has a readable text layer."
+        },
+        {
+          "title": "Rights clearance and reading apps",
+          "body": "We do not supply books, clear copyright permissions for redistributing recordings or troubleshoot another company's audiobook app. If your question is about using the audio files themselves, the [terms of service](/terms/) explain personal use."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact PDF to Audiobook",
+    "author": {
+      "@type": "Organization",
+      "name": "PDF to Audiobook"
+    }
+  }
+}

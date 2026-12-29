@@ -1,0 +1,48 @@
+{
+  "title": "PDF to Audiobook — Refund Requests",
+  "description": "How to submit and track a refund request for a PDF to Audiobook credit pack, including the order details to include.",
+  "h1": "Refund requests",
+  "heroText": "Use this page to prepare a refund request for a PDF to Audiobook credit pack. Sending the right details in your first message helps us check the payment quickly.",
+  "ctas": [
+    {
+      "label": "Open contact form",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-include",
+      "title": "What to send",
+      "body": "Submit your request through the [contact form](/contact/) so it reaches the owner with a written record. Please include the items below.",
+      "items": [
+        {
+          "title": "Order reference",
+          "body": "Your order ID or receipt reference and the email address used at checkout, so we can locate the exact transaction."
+        },
+        {
+          "title": "Reason and details",
+          "body": "Whether the request concerns a duplicate charge, unused credits or a technical problem, plus the file type and error you saw."
+        }
+      ]
+    },
+    {
+      "id": "after-you-send",
+      "title": "After you send it",
+      "body": "We review each request against the [refund policy](/refund-policy/). Approved amounts are refunded to the original payment method, and you can reply in the same thread to check progress or read our [terms](/terms/) meanwhile."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund requests",
+    "author": {
+      "@type": "Organization",
+      "name": "PDF to Audiobook"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "PDF to Audiobook"
+    }
+  }
+}

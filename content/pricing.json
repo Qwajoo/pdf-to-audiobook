@@ -1,0 +1,170 @@
+{
+  "title": "PDF to Audiobook Pricing — One-Time Credit Packs",
+  "description": "PDF to Audiobook pricing: one-time credit packs for full-book neural narration, with no subscription. Compare 1,000 and 2,500 credit options.",
+  "h1": "PDF to Audiobook pricing: one-time credit packs",
+  "heroText": "PDF to Audiobook pricing is built for readers who want full-book neural narration without a monthly subscription. Try the converter free first, then buy one-time credit packs when you are ready to narrate longer books.",
+  "ctas": [
+    {
+      "label": "Buy 1,000 Credits",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "credits-1000"
+    },
+    {
+      "label": "Buy 2,500 Credits",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "credits-2500"
+    },
+    {
+      "label": "Try the free converter",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Credit packs",
+      "body": "Choose the one-time pack that matches the length of the books you want to narrate. Every pack is a single charge with no recurring renewal.",
+      "items": [
+        {
+          "title": "1,000 Credits — $9.90 once",
+          "body": "Includes 1,000 credits (1,000,000 credit characters) for documents up to 5,000 pages. Suits one shorter book or a few essays. Buy with the 1,000 Credits button above."
+        },
+        {
+          "title": "2,500 Credits — $19.90 once",
+          "body": "Includes 2,500 credits (2,500,000 credit characters) for documents up to 5,000 pages. Suits longer novels or several titles at once. Buy with the 2,500 Credits button above."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the packs",
+      "body": "The difference between the two options is how much text you can narrate and the upfront amount, not recurring terms.",
+      "table": {
+        "caption": "One-time credit pack comparison",
+        "columns": [
+          "Feature",
+          "1,000 Credits",
+          "2,500 Credits"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Credits included",
+              "1,000 credits",
+              "2,500 credits"
+            ],
+            "status": "working",
+            "recordKey": "pack-credits",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "Credit characters",
+              "1,000,000",
+              "2,500,000"
+            ],
+            "status": "working",
+            "recordKey": "pack-characters",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "Maximum document pages",
+              "5,000 pages",
+              "5,000 pages"
+            ],
+            "status": "working",
+            "recordKey": "pack-pages",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "Best suited for",
+              "One shorter title",
+              "Longer books or several titles"
+            ],
+            "status": "working",
+            "recordKey": "pack-use",
+            "observedAt": "2026-12-30"
+          }
+        ],
+        "lastCheckedAt": "2026-12-30"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing and trust notes",
+      "body": "Payments are processed securely by our payment provider on a one-time basis. Check the [refund policy](/refund-policy/) and [terms of service](/terms/) before buying, or see how the [free converter preview](/) works."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is PDF to Audiobook a subscription?",
+      "answer": "No. Credit packs are one-time purchases charged once at checkout. There is no recurring monthly fee and nothing to cancel after purchase. Your card is not billed again for the same pack."
+    },
+    {
+      "question": "Can I try cleaning a PDF before paying?",
+      "answer": "Yes. The free in-browser preview on the [PDF to Audiobook home page](/) lets you clean headers, footers, page numbers and footnotes and inspect the result before spending anything. Paid credits are only needed for the larger narration allowance."
+    },
+    {
+      "question": "What happens if a file cannot be narrated?",
+      "answer": "Tell us through the [contact form](/contact/) with your order ID, the file type and what went wrong. Eligible cases are reviewed under our [refund policy](/refund-policy/), and personal data is handled as described in our [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is PDF to Audiobook a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Credit packs are one-time purchases charged once at checkout. There is no recurring monthly fee and nothing to cancel after purchase. Your card is not billed again for the same pack."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I try cleaning a PDF before paying?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The free in-browser preview on the PDF to Audiobook home page lets you clean headers, footers, page numbers and footnotes and inspect the result before spending anything. Paid credits are only needed for the larger narration allowance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if a file cannot be narrated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tell us through the contact form with your order ID, the file type and what went wrong. Eligible cases are reviewed under our refund policy, and personal data is handled as described in our privacy policy."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

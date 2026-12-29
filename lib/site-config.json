@@ -1,0 +1,1161 @@
+{
+  "title": "PDF to Audiobook — Clean & Export MP3/M4B",
+  "description": "Convert PDF or EPUB to audiobook in your browser. Auto-clean headers, footers and page numbers with live preview, listen free with no sign-up, and export chaptered MP3 or M4B.",
+  "brandName": "PDF to Audiobook",
+  "domain": "pdf-to-audiobook.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "PDF to Audiobook Converter — Free Preview & MP3/M4B",
+    "description": "PDF to audiobook conversion in your browser. Clean headers, footers and page numbers, hear chapters free with no sign-up, and export chaptered MP3 or M4B.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "PDF to Audiobook",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "8b3b2df540006e6530ef529ccfac9f6ea93386fe854936d61c43e89984e748b7",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:f42795c1e6db004e6d56c99415587d4bce2b911228ab528ebd8732eb36930645",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "PDF to Audiobook Pricing — One-Time Credit Packs",
+    "description": "PDF to Audiobook pricing: one-time credit packs for full-book neural narration, with no subscription. Compare 1,000 and 2,500 credit options.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "1e059834adb6c3d42d7c3bd3529b5928ecc51d23c8bdd99ed2a47baade42382f",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:ad228a0e3902922f5ee1dd98390076196fc9317b258db2c4a1042eb812531072",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "PDF to Audiobook — About",
+    "description": "About PDF to Audiobook: an independent site that cleans PDF and EPUB text and turns chapters into audiobooks, with a local in-browser workflow.",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "32735de1bdf191bcb3875a22fc30e6a8d2ef1f06b2a092325515e12c21cf8ba1",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:ba81cd1bdd022526d1afa6334aa3a0b0e6887bf42cb939166e60e55140ad1971",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact PDF to Audiobook",
+    "description": "Reach PDF to Audiobook through our message form for cleaning issues, credit pack orders, refunds, privacy requests or feature ideas.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "7e73f69553ac50ca774e04112817e11958404710b7ad9ac2de56197827eb3fbc",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:446a594aefbd2b52d184255c1c545e2cdec7a0c1d3a5a645c37b622c3420b7d7",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "PDF to Audiobook — Privacy Policy",
+    "description": "Privacy Policy for PDF to Audiobook: what document data, local files and order details are processed, and how to request deletion.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "84c28e9f6dea98dcce61cacffd65a573a29b67d5ac7c0e5a4626aa0084849ca1",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e8b46d8ec57556fdf4e0b8a2f3d244f10cf6c096262f05dff70e1d3c3e829342",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "PDF to Audiobook — Terms of Service",
+    "description": "Terms of Service for PDF to Audiobook: acceptable use, one-time credit purchases, account termination, unused credits and liability.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "4635dc6af513d4c1bab980d3c9058a270327e0dbed9d2053c7beed3b58b92803",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:173baadef9fc3ab6859ca0f64aa36e52c3a57c5b7ac722309333c8cd0f3bd6b2",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/refund-policy/",
+    "contentKey": "refund-policy",
+    "title": "PDF to Audiobook — Refund Policy",
+    "description": "Refund Policy for PDF to Audiobook: when unused or faulty credit packs qualify for review and how to submit a refund request.",
+    "index": false,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund-policy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "159f6a45ce95e9f4dcd2875d373d9587fb53aa88cf4c72a969b4e6a238784f39",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:09d4ae4d76ede9df9754eae6d6ad781d235d3394c1530f127fdb77437e2bf7cd",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "PDF to Audiobook — Cookie Policy",
+    "description": "Cookie Policy for PDF to Audiobook: which browser storage and cookies the site uses and how to manage them.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "PDF to Audiobook — Cookie Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "27f993c337051b293312a918714a815d10dddb2c81ed78a63de35b0c1bed80c1",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:518f2c945d8a2f3893404a0f2c407468e73fe051068a1a893eb91f14d605b81c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "PDF to Audiobook — Refund Requests",
+    "description": "How to submit and track a refund request for a PDF to Audiobook credit pack, including the order details to include.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "PDF to Audiobook — Refund Requests",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2b855a4c89e22927aed283567b6aea548188c417074435c872270ba305df523f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:eb3b76b3996abf0f85202409bc100b3e99def95bc57d8f98cc1862daecff7281",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  }
+],
+  "nav": [
+  {
+    "label": "Converter",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f3f4f1",
+  "surface": "#ffffff",
+  "text": "#1d1713",
+  "accent": "#b97a00",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool-stage",
+    "short-answer",
+    "how-it-works-and-cleaning-proof",
+    "audio-formats",
+    "faq",
+    "closing-back-to-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "Removed header lines slide 8px into a detached cut strip and",
+    "Result counters and chapter rows fade and rise 8px once when",
+    "Play toggle crossfades between play and pause geometry in 15"
+  ],
+  "typeScale": 1.25,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 78,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#f3f4f1",
+    "surface": "#ffffff",
+    "text": "#1d1713",
+    "accent": "#b97a00",
+    "secondary": "#355e55",
+    "gradient": {
+      "angle": 180,
+      "from": "#ece5d4",
+      "to": "#e2cfa9"
+    },
+    "font": "'Figtree', system-ui, sans-serif",
+    "headingFont": "'Fraunces', Georgia, serif"
+  },
+  "variantDefaults": {
+    "hero": "Compact single-line Fraunces 600 H1 at 32px, white on #1D171",
+    "tool": "One bounded white ToolFrame (#FFFFFF, 18px outer radius, 12p",
+    "primaryButton": "Rest background #D99614, 2px solid #5C3F00 border, #1D1713 b",
+    "secondaryButton": "Background #FFFFFF, 2px solid #4F5953 border, #1D1713 600 la",
+    "slider": "Track visible against white with a 4px #D5DCD5 groove and #B",
+    "upload": "2px dashed #6E7872 edge, #F7F8F6 fill, 12px corners, promine",
+    "cards": "Flat tonal surfaces (#FFFFFF or #E6EAE5), 14px corners, no i",
+    "faq": "Collapsed white rows with 10px corners, sentence-case questi",
+    "primaryButtonNotReady": "Background #F1E4C8, 2px solid #8A7352 border, #3B3327 label",
+    "input": "White #FFFFFF background, 1.5px solid #5D6761 border, 8px co",
+    "select": "White background, 1.5px solid #5D6761 border, 8px corners, m",
+    "uploadArea": "2px dashed #4F5953 border (above 4.5:1 against #F7F8F6), #F7"
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.2
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.6,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Hear the book, not the page numbers.",
+    "lede": "Clean away headers, footers and page numbers locally, check every cut, and listen before you buy one-time export credits."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "group",
+        "variant": "Tool stage on one unbroken deep espresso #1D1713 band: HeroT",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "Compact single-line tool title only, Fraunces 32px white"
+          },
+          {
+            "type": "tool",
+            "variant": "Single white ToolFrame: compact drop strip at top, file/acti",
+            "capability": "pdf-to-audiobook-converter",
+            "motion": "Result diff rows and player fade and rise 6px over 200ms whe"
+          },
+          {
+            "type": "alert",
+            "variant": "inline validation alert rendered only in the error state dir",
+            "label": "We could not find selectable text on the pages we checked. This PDF looks scanne"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "variant": "Asymmetric proof band: wide verifiable cleaning table with a",
+        "children": [
+          {
+            "type": "table",
+            "variant": "Real bordered three-column table with exact frozen rows and",
+            "source": "cleaning-proof",
+            "span": 8
+          },
+          {
+            "type": "group",
+            "span": 4,
+            "sticky": true,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "Two flat tonal surfaces stating exact free allowance, exclus",
+                "source": "free-limits-and-file-suitability"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "variant": "Four plain numbered lines at body size with short subheads,",
+        "source": "how-it-works"
+      },
+      {
+        "type": "table",
+        "variant": "Bordered format, reader behaviour and limitation comparison",
+        "source": "audio-formats-and-chapters",
+        "collapse": "stack"
+      },
+      {
+        "type": "faq",
+        "variant": "Collapsed white question rows with zero border-top and zero",
+        "label": "Approved questions on drafts, cleaning errors and credits"
+      },
+      {
+        "type": "actions",
+        "variant": "Single amber closing link using the tool verb back to #tool",
+        "label": "Convert my PDF free"
+      },
+      {
+        "type": "footer",
+        "variant": "Deep espresso footer with grouped links and independence sma"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "Short headline and the two direct one-time pack purchase act"
+        },
+        {
+          "type": "row",
+          "variant": "Two side-by-side pack cards on desktop with the larger 2,500",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "Pack cards with big price figure charged today, credit and c",
+              "source": "plans",
+              "span": 6
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "Compact two-pack comparison table with recommended column ti",
+          "source": "comparison",
+          "collapse": "stack",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "variant": "Collapsed white FAQ rows with refund policy link",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "Plain title and the approved Try the converter link, no stoc"
+        },
+        {
+          "type": "prose",
+          "variant": "Method and local-processing explanation with a code-drawn pa",
+          "source": "how-it-works"
+        },
+        {
+          "type": "cards",
+          "variant": "Two quiet tonal panels on deliberate omissions",
+          "source": "what-we-leave-out"
+        },
+        {
+          "type": "prose",
+          "variant": "Independent ownership statement ending on the working contac",
+          "source": "who-runs-it"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "Compact title followed immediately by the working message fo"
+        },
+        {
+          "type": "prose",
+          "variant": "Checklist beside the form on desktop and below it on phones,",
+          "source": "what-to-write-about"
+        },
+        {
+          "type": "cards",
+          "variant": "Two calm boundary notes with links to terms and refund polic",
+          "source": "what-we-cannot-help-with"
+        },
+        {
+          "type": "actions",
+          "variant": "Quiet text link back to /#tool reading Back to the converter"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "data-we-process"
+        },
+        {
+          "type": "prose",
+          "source": "trackers-and-sharing"
+        },
+        {
+          "type": "prose",
+          "source": "your-choices"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "credits-and-billing"
+        },
+        {
+          "type": "prose",
+          "source": "termination-and-deletion"
+        },
+        {
+          "type": "prose",
+          "source": "disclaimers"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund-policy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "when-refunds-apply"
+        },
+        {
+          "type": "prose",
+          "source": "how-to-apply"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-use"
+        },
+        {
+          "type": "prose",
+          "source": "managing-cookies"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-to-include"
+        },
+        {
+          "type": "prose",
+          "source": "after-you-send"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "variant": "Tool stage on one unbroken deep espresso #1D1713 band: HeroT",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "Compact single-line tool title only, Fraunces 32px white"
+            },
+            {
+              "type": "tool",
+              "variant": "Single white ToolFrame: compact drop strip at top, file/acti",
+              "capability": "pdf-to-audiobook-converter",
+              "motion": "Result diff rows and player fade and rise 6px over 200ms whe"
+            },
+            {
+              "type": "alert",
+              "variant": "inline validation alert rendered only in the error state dir",
+              "label": "We could not find selectable text on the pages we checked. This PDF looks scanne"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "Asymmetric proof band: wide verifiable cleaning table with a",
+          "children": [
+            {
+              "type": "table",
+              "variant": "Real bordered three-column table with exact frozen rows and",
+              "source": "cleaning-proof",
+              "span": 8
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "Two flat tonal surfaces stating exact free allowance, exclus",
+                  "source": "free-limits-and-file-suitability"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "Four plain numbered lines at body size with short subheads,",
+          "source": "how-it-works"
+        },
+        {
+          "type": "table",
+          "variant": "Bordered format, reader behaviour and limitation comparison",
+          "source": "audio-formats-and-chapters",
+          "collapse": "stack"
+        },
+        {
+          "type": "faq",
+          "variant": "Collapsed white question rows with zero border-top and zero",
+          "label": "Approved questions on drafts, cleaning errors and credits"
+        },
+        {
+          "type": "actions",
+          "variant": "Single amber closing link using the tool verb back to #tool",
+          "label": "Convert my PDF free"
+        },
+        {
+          "type": "footer",
+          "variant": "Deep espresso footer with grouped links and independence sma"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "pdf-to-audiobook-converter",
+    "title": "PDF to Audiobook Converter",
+    "jtbd": "Convert a PDF or EPUB in-browser into auto-cleaned chapters (strip headers, footers, page numbers, footnotes with live diff) and local neural narration exported as chaptered MP3, ZIP and chaptered M4B with cover and tags.",
+    "inputs": [
+      {
+        "id": "file",
+        "kind": "file",
+        "label": "PDF or EPUB file",
+        "required": true,
+        "typical": {
+          "kind": "document",
+          "profile": "a 40-500 page English PDF or EPUB of 1-30 MB with extractable text and repeated page furniture",
+          "content": "a text-layer English PDF textbook or DRM-free EPUB with chapters and running headers"
+        }
+      },
+      {
+        "id": "text",
+        "kind": "text",
+        "label": "Chapter text",
+        "placeholder": "Paste a passage or load a PDF/EPUB to preview cleaned narration text",
+        "multiline": true
+      },
+      {
+        "id": "rate",
+        "kind": "number",
+        "label": "Narration speed"
+      },
+      {
+        "id": "voice",
+        "kind": "select",
+        "label": "Narrator voice",
+        "options": [
+          {
+            "value": "af_heart",
+            "label": "Heart (American English, female)"
+          },
+          {
+            "value": "af_bella",
+            "label": "Bella (American English, female)"
+          },
+          {
+            "value": "am_michael",
+            "label": "Michael (American English, male)"
+          },
+          {
+            "value": "am_fenrir",
+            "label": "Fenrir (American English, male)"
+          },
+          {
+            "value": "bf_emma",
+            "label": "Emma (British English, female)"
+          },
+          {
+            "value": "bf_isabella",
+            "label": "Isabella (British English, female)"
+          },
+          {
+            "value": "bm_george",
+            "label": "George (British English, male)"
+          },
+          {
+            "value": "bm_lewis",
+            "label": "Lewis (British English, male)"
+          }
+        ]
+      },
+      {
+        "id": "footnote-mode",
+        "kind": "select",
+        "label": "Footnote blocks",
+        "options": [
+          {
+            "value": "strip",
+            "label": "Remove footnote blocks"
+          },
+          {
+            "value": "keep",
+            "label": "Keep footnote text"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Cleaned chapters, live diff and chaptered audio",
+      "description": "The visible result region [data-tool-output] carries data-state idle|working|success|error. Before input it is empty and collapsed. After a file, sample or passage is processed it shows the ordered ch"
+    },
+    "acceptance": [
+      {
+        "id": "pdf-invoice-cleaning",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "INV-2026-001"
+          },
+          {
+            "kind": "contains",
+            "value": "126.00"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "file": {
+            "name": "sample-invoice.pdf",
+            "mimeType": "application/pdf",
+            "base64": "JVBERi0xLjQK"
+          }
+        }
+      },
+      {
+        "id": "rejoin-hyphen-and-drop-pagenum",
+        "given": {
+          "text": "Chapter 4 Demand\n118\nThe demand curve is elastic-\nity in the short run.\n47",
+          "footnote-mode": "strip",
+          "voice": "af_heart",
+          "rate": "1"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "elasticity"
+          },
+          {
+            "kind": "contains",
+            "value": "Chapter 4 Demand"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      },
+      {
+        "id": "bundled-sample-preview",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Down the Rabbit-Hole"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "Load sample book"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "success",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "Down the Rabbit-Hole"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "PDF/EPUB text extraction, cleaning and Kokoro-82M ONNX narration run locally in the visitor's browser; model weights (about 89-311 MB, loaded only after narration or sample synthesis is requested) are"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Convert a PDF or EPUB in-browser into auto-cleaned chapters (strip headers, footers, page numbers, footnotes with live diff) and local neural narration exported as chaptered MP3, ZIP and chaptered M4B with cover and tags."],"requiresAuth":true,"requiresBilling":true},
+  "publicSalesAllowed": true,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "215237c665c21adce845785cd272b803efb58b0eb98a2bd494e59d2d04c34c6d",
+  "assetPlan": [
+  {
+    "path": "/images/entities/clean-header-118.svg",
+    "subject": "\"Microeconomics 118\" at page top",
+    "purpose": "",
+    "alt": "\"Microeconomics 118\" at page top",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "clean-header-118",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/clean-hyphen-elasticity.svg",
+    "subject": "\"elastic-\" + new line + \"ity\"",
+    "purpose": "",
+    "alt": "\"elastic-\" + new line + \"ity\"",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "clean-hyphen-elasticity",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/clean-footnote-block.svg",
+    "subject": "\"demand rose¹\" followed by footnote block",
+    "purpose": "",
+    "alt": "\"demand rose¹\" followed by footnote block",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "clean-footnote-block",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/format-mp3-zip.svg",
+    "subject": "Chaptered MP3 (ZIP)",
+    "purpose": "",
+    "alt": "Chaptered MP3 (ZIP)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "format-mp3-zip",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/format-m4b-single.svg",
+    "subject": "Chaptered M4B",
+    "purpose": "",
+    "alt": "Chaptered M4B",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "format-m4b-single",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pack-credits.svg",
+    "subject": "Credits included",
+    "purpose": "",
+    "alt": "Credits included",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pack-credits",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pack-characters.svg",
+    "subject": "Credit characters",
+    "purpose": "",
+    "alt": "Credit characters",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pack-characters",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pack-pages.svg",
+    "subject": "Maximum document pages",
+    "purpose": "",
+    "alt": "Maximum document pages",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pack-pages",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pack-use.svg",
+    "subject": "Best suited for",
+    "purpose": "",
+    "alt": "Best suited for",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pack-use",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#F3F4F1;--surface:#FFFFFF;--surface-alt:#E6EAE5;--text:#1D1713;--muted:#4D5651;--accent:#B97A00;--on-accent:#1D1713;--secondary:#355E55;--radius:14px;--line:#5D6761}\nhtml{background:var(--background);color:var(--text);font-family:'Figtree',system-ui,sans-serif;font-size:16px;line-height:1.55}\nbody{margin:0;background:var(--background);color:var(--text);overflow-x:clip}\nh1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.16;color:inherit;font-weight:600;letter-spacing:-0.015em;text-wrap:balance}\np{max-width:80ch;text-wrap:pretty}\na{color:inherit;text-underline-offset:3px}\n.ss-header{background:#1D1713;color:#FFFFFF;min-width:0}\n.ss-header a{color:#FFFFFF}\n.ss-header .ss-header-row{min-width:0;flex-wrap:wrap;row-gap:.5rem}\n.brand-lockup{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;color:#FFFFFF;text-decoration:none;min-width:0;overflow-wrap:anywhere}\n.button-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;min-width:0}\nbutton,.btn,.ss-primary,.ss-secondary{appearance:none;font-family:'Figtree',system-ui,sans-serif;font-size:1rem;min-height:48px;padding:.6rem 1.05rem;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;cursor:pointer;text-decoration:none;max-width:100%;box-sizing:border-box;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}\n.ss-primary{background:#D99614;color:#1D1713;border:2px solid #5C3F00;font-weight:700}\n.ss-primary:hover{background:#C4860F;color:#1D1713;transform:translateY(-1px)}\n.ss-primary:active{background:#B97A00;color:#1D1713;transform:translateY(1px)}\n.ss-primary.is-playing{background:#B97A00;color:#1D1713;box-shadow:inset 0 0 0 2px #1D1713}\n.ss-primary[aria-disabled=\"true\"],.ss-primary:disabled{background:#F1E4C8;color:#3B3327;border:2px solid #8A7352;cursor:not-allowed;transform:none;opacity:1}\n.ss-primary[aria-disabled=\"true\"]:hover,.ss-primary:disabled:hover{background:#EAD6AE;color:#3B3327;transform:none}\n.ss-secondary{background:#FFFFFF;color:#1D1713;border:2px solid #4F5953;font-weight:600}\n.ss-secondary:hover{background:#E4EAE2;color:#1D1713;border-color:#1D1713}\n.ss-secondary:active{background:#D3DDD2;color:#1D1713;transform:translateY(1px)}\n.ss-secondary:disabled,.ss-secondary[aria-disabled=\"true\"]{background:#ECEEEA;color:#555F59;border-color:#7A837E;opacity:1;transform:none}\nbutton:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #355E55;outline-offset:3px}\n.quiet-link{background:none;border:0;padding:.2rem 0;min-height:32px;text-decoration:underline;color:#1D1713;font-weight:600}\n.quiet-link:hover{background:#EAD3A2;text-decoration-thickness:2px}\n.ss-drop{border:2px dashed #4F5953;border-radius:12px;background:#F7F8F6;color:#1D1713;padding:1rem;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}\n.ss-drop:hover,.ss-drop.is-dragover,.ss-drop[data-dragover=\"true\"]{border:2px solid #7A5200;background:#FFF1CF;transform:translateY(-2px)}\ninput[type=\"file\"]{font:inherit;font-size:1rem;color:#1D1713;background:#FFFFFF;border:1.5px solid #5D6761;border-radius:10px;padding:.25rem;max-width:100%;min-height:48px;box-sizing:border-box}\ninput[type=\"file\"]::file-selector-button{border:2px solid #5C3F00;background:#D99614;color:#1D1713;font:inherit;font-weight:700;padding:.45rem .85rem;border-radius:7px;margin-right:.6rem;cursor:pointer}\ninput[type=\"file\"]:hover{border-color:#1D1713;background:#FFF3D6}\ninput[type=\"file\"]:active{background:#F5E3BC}\ninput[type=\"text\"],input[type=\"email\"],input[type=\"url\"],textarea{width:100%;box-sizing:border-box;background:#FFFFFF;color:#1D1713;border:1.5px solid #5D6761;border-radius:8px;min-height:44px;padding:.55rem .75rem;font:inherit;font-size:1rem}\ninput[type=\"text\"]:hover,textarea:hover{background:#F3F4F1;border-color:#1D1713}\ninput[type=\"text\"]:active,textarea:active{border-color:#355E55}\nselect{appearance:none;background:#FFFFFF;color:#1D1713;border:1.5px solid #5D6761;border-radius:8px;min-height:44px;padding:.55rem 2.2rem .55rem .75rem;font:inherit;font-size:1rem}\nselect:hover{background:#FFF3D6;border-color:#1D1713}\nselect:active{background:#F5E3BC}\nselect:disabled{background:#ECEEEA;color:#555F59}\ninput[type=\"checkbox\"]{appearance:none;width:22px;height:22px;border:2px solid #4F5953;border-radius:5px;background:#FFFFFF;vertical-align:middle}\ninput[type=\"checkbox\"]:checked{background:#B97A00;border-color:#1D1713}\ninput[type=\"checkbox\"]:hover{background-color:#FFF3D6}\ninput[type=\"range\"]{width:100%;accent-color:#B97A00;min-height:44px;background:transparent}\ninput[type=\"range\"]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:#B97A00;border:2px solid #1D1713}\ninput[type=\"range\"]:hover::-webkit-slider-thumb{background:#9C6600}\ninput[type=\"range\"]:active::-webkit-slider-thumb{background:#8A5800}\ndetails,details.ss-tool-more,.faq-list details{border-top:0;border-bottom:0;border-left:0;border-right:0;box-shadow:none}\ndetails.ss-tool-more{margin-top:1rem;background:#F0F2EE;border-radius:10px;padding:.6rem .9rem}\ndetails.ss-tool-more summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;list-style-position:inside}\ndetails.ss-tool-more summary:hover{background:#E4E9E0;border-radius:6px}\n.tool-action-bar{position:sticky;bottom:0;background:#FFFFFF;padding:.65rem 0;border-top:0;border-bottom:0}\n.result-panel{background:#F3F4F1;border-radius:12px;padding:1rem;margin-top:1rem;animation:proof-in .2s ease-out}\n.cut-strip{background:#F6E7C8;color:#1D1713;border-left:4px solid #B97A00;text-decoration:line-through;text-decoration-thickness:2px;border-radius:6px;padding:.4rem .55rem}\n.diff-add{background:#E1EEE8;color:#173E34;border-radius:6px;padding:.4rem .55rem}\n.restore-btn{text-decoration:underline;font-weight:600;background:none;border:0;min-height:28px;padding:0 .25rem;font-size:.875rem;border-radius:4px;color:#1D1713}\n.restore-btn:hover{background:#EAD3A2;color:#1D1713;text-decoration-thickness:2px}\n.restore-btn:active{background:#DFC182}\n.restore-btn:focus-visible{outline:3px solid #355E55;outline-offset:2px}\n.tool-error[role=\"alert\"]{background:#FFF1CF;color:#1D1713;border-left:4px solid #9C6600;border-radius:8px;padding:.85rem 1rem;margin-top:.75rem}\n.table-scroll{overflow-x:auto;max-width:100%}\ntable{width:100%;border-collapse:collapse;font-size:1rem;background:#FFFFFF}\nth,td{border:1px solid #B8C1BA;padding:.75rem;text-align:left;vertical-align:top}\nth{background:#E6EAE5}\n.faq-list details{background:#FFFFFF;border-radius:10px;padding:.8rem 1rem;margin-bottom:.6rem}\n.faq-list summary{cursor:pointer;font-weight:600;min-height:32px}\n.faq-list summary:hover{background:#ECEFE9;border-radius:6px}\n.ss-section.tone-step{background:#E6EAE5}\n.closing-link{display:inline-flex;background:#D99614;color:#1D1713;border:2px solid #5C3F00;border-radius:10px;padding:.75rem 1.2rem;font-weight:700;text-decoration:none;min-height:48px;align-items:center}\n.closing-link:hover{background:#C4860F;transform:translateY(-1px)}\nfooter.ss-footer{background:#1D1713;color:#FFFFFF;min-width:0}\nfooter a{color:#FFFFFF}\n@keyframes proof-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "pdf-to-audiobook-converter"
+  ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Converter",
+    "links": [
+      {
+        "label": "PDF to Audiobook",
+        "href": "/"
+      },
+      {
+        "label": "One-time credit packs",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Site and support",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Policies",
+    "links": [
+      {
+        "label": "Privacy policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refund policy",
+        "href": "/refund-policy/"
+      },
+      {
+        "label": "Refund requests",
+        "href": "/refund/"
+      },
+      {
+        "label": "Cookie policy",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "PDF to Audiobook is an independent tool, not affiliated with any publisher, bookstore or audiobook player. Your documents and narration stay in your browser; convert only files you own or have permission to use."
+}

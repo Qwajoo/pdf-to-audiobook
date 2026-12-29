@@ -1,0 +1,59 @@
+{
+  "title": "PDF to Audiobook — About",
+  "description": "About PDF to Audiobook: an independent site that cleans PDF and EPUB text and turns chapters into audiobooks, with a local in-browser workflow.",
+  "h1": "About PDF to Audiobook",
+  "heroText": "PDF to Audiobook is an independent tool for turning books you own into clean, chaptered audio. It is built for readers who want a straightforward EPUB to audiobook or PDF conversion without manual cleanup of every page.",
+  "ctas": [
+    {
+      "label": "Try the converter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How a result is made",
+      "body": "The tool reads the text layer of your PDF or DRM-free EPUB and cleans it automatically in your browser. You inspect the cleaning preview before listening.",
+      "items": [
+        {
+          "title": "Automatic cleanup",
+          "body": "It strips running headers, footers, page numbers and footnotes, and rejoins hyphenated words split across line breaks."
+        },
+        {
+          "title": "Chapters and export",
+          "body": "Detected chapters keep their chapter markers, and narration is exported as chaptered MP3, ZIP or chaptered M4B with cover and tags."
+        },
+        {
+          "title": "Where it runs",
+          "body": "Cleaning and narration preparation run locally in a modern desktop browser, so large files need a current version of Chrome, Edge or Safari and enough memory. Scanned PDFs without a text layer cannot be cleaned this way."
+        }
+      ]
+    },
+    {
+      "id": "what-we-leave-out",
+      "title": "What it does not do",
+      "body": "The product deliberately leaves out features outside its core reading job. These omissions keep the tool focused on clean narration.",
+      "items": [
+        {
+          "title": "No file library or social feed",
+          "body": "It does not host a public catalogue of books, track your reading socially or sell advertising space beside your documents."
+        },
+        {
+          "title": "No DRM unlocking or voice imitation",
+          "body": "Files protected by DRM are not supported, and the tool offers preset neural narration rather than imitating a specific person's voice."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "PDF to Audiobook is an independent site run by its owner. For corrections, bug reports or questions about a result, write through the [contact form](/contact/), or review the [pricing options](/pricing/) and [terms](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "PDF to Audiobook"
+  }
+}

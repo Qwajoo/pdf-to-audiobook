@@ -1,0 +1,16 @@
+{
+  "name": "PDF to Audiobook",
+  "short_name": "PDF to Audiobook",
+  "description": "Convert PDF or EPUB to audiobook in your browser. Auto-clean headers, footers and page numbers with live preview, listen free with no sign-up, and export chaptered MP3 or M4B.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f3f4f1",
+  "theme_color": "#f3f4f1",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

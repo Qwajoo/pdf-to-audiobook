@@ -1,0 +1,271 @@
+{
+  "title": "PDF to Audiobook Converter — Free Preview & MP3/M4B",
+  "description": "PDF to audiobook conversion in your browser. Clean headers, footers and page numbers, hear chapters free with no sign-up, and export chaptered MP3 or M4B.",
+  "h1": "PDF to Audiobook Converter",
+  "heroText": "Turn a text-based PDF or DRM-free EPUB into clean, chaptered audio without paying for a monthly plan. With this PDF to audiobook tool you can inspect up to 50 pages of automatic cleaning changes for free and listen to the first 2 chapters in a natural neural voice. No account, no card and no audio watermark: you hear the cleaned result first, then decide whether a full-book file export is worth buying.",
+  "ctas": [
+    {
+      "label": "Convert my PDF free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See one-time credit packs",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Drop in a document and the work happens on your own device from start to finish. Your source file is not uploaded to a remote server, and each stage gives you something you can check before moving on.",
+      "steps": [
+        {
+          "title": "Open a PDF or EPUB",
+          "body": "Choose a PDF with an existing text layer or an unprotected EPUB file. The converter reads the text and chapter structure locally in your browser, so even a long document stays under your control and opens straight into a working draft."
+        },
+        {
+          "title": "Clean page noise automatically",
+          "body": "Repeated running headers and footers, standalone page numbers, footnote blocks and broken end-of-line hyphenation are stripped or rejoined in one pass. Automatic chapter detection groups headings and contents entries into an ordered chapter tree ready for narration."
+        },
+        {
+          "title": "Check the cleaning diff",
+          "body": "The cleaning preview lines up the original page beside the cleaned text so you can see exactly what was removed. If a margin note or heading was cut by mistake, Restore puts that passage back and updates the character count at once."
+        },
+        {
+          "title": "Listen, then export",
+          "body": "Hear your chapters spoken by a local neural voice, then generate offline files when you are ready. Full-book narration and downloads use your browser's processing power rather than a per-minute cloud queue."
+        }
+      ]
+    },
+    {
+      "id": "cleaning-proof",
+      "title": "Why cleaning changes listening",
+      "body": "Raw PDF text is built for a printed page, not for the ear. A reader that treats every line as prose ends up speaking the book title, page number and footnote citations between every paragraph.",
+      "items": [
+        {
+          "title": "Running headers and footers",
+          "body": "A line like \"Principles of Economics · Chapter 4\" repeated at the top of 180 pages becomes 180 interruptions. The cleaner looks for short strings that recur in the same page position and removes them as a group rather than hunting them one by one."
+        },
+        {
+          "title": "Footnotes and page numbers",
+          "body": "Standalone page numerals and bottom-of-page reference notes are separated from body sentences. Citations such as superscript numbers lose their surrounding footnote block, so a sentence stops halfway through to read a publisher's address aloud."
+        },
+        {
+          "title": "Hyphenated words and line breaks",
+          "body": "Print layouts split words at the right margin, leaving fragments like \"informa-\" and \"tion\" on separate lines. Rejoining those splits before text-to-speech synthesis keeps the voice from pronouncing each half as a separate, broken word."
+        },
+        {
+          "title": "Honest limits on messy layouts",
+          "body": "Two-column journals, sidebars and tables can interleave lines in the raw text stream. Automatic rules handle common page furniture well, but you should still skim the diff on a complex page and use Restore where a layout rule guessed wrong."
+        }
+      ],
+      "table": {
+        "caption": "Examples of text changes you can inspect before narration",
+        "columns": [
+          "Raw PDF text",
+          "Cleaned narration text",
+          "What changed"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "\"Microeconomics  118\" at page top",
+              "Removed from body text",
+              "Repeated header and page number stripped"
+            ],
+            "status": "working",
+            "recordKey": "clean-header-118"
+          },
+          {
+            "cells": [
+              "\"elastic-\" + new line + \"ity\"",
+              "\"elasticity\"",
+              "Line-break hyphen rejoined into one word"
+            ],
+            "status": "working",
+            "recordKey": "clean-hyphen-elasticity"
+          },
+          {
+            "cells": [
+              "\"demand rose¹\" followed by footnote block",
+              "\"demand rose\" with note body excluded",
+              "Footnote body separated from sentence"
+            ],
+            "status": "working",
+            "recordKey": "clean-footnote-block"
+          }
+        ]
+      }
+    },
+    {
+      "id": "audio-formats-and-chapters",
+      "title": "MP3 or M4B for your audiobook",
+      "body": "Both export formats come from the same cleaned chapter tree and carry cover art and basic title tags. The difference is whether you want separate chapter files or one bookmarked audiobook file.",
+      "items": [
+        {
+          "title": "Chapter markers you can jump between",
+          "body": "An M4B file stores chapter markers inside the container, so tapping next chapter skips to the next detected heading instead of the next five-minute slice. If your player ignores M4B bookmarks, the chaptered MP3 ZIP gives you a separate track for every chapter."
+        },
+        {
+          "title": "Files you keep without an app",
+          "body": "Exports are ordinary audio files with no proprietary player lock-in. Move them to a phone, tablet or dedicated audio player over USB or cloud storage, and keep listening offline without reopening this site."
+        }
+      ],
+      "table": {
+        "caption": "Choose the download shape that fits your player",
+        "columns": [
+          "Format",
+          "What you download",
+          "Chapters and metadata",
+          "Best fit"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Chaptered MP3 (ZIP)",
+              "One MP3 file per chapter inside a ZIP archive",
+              "Separate files sorted by chapter; title and track tags included",
+              "Players and phones that handle folders of MP3 files well"
+            ],
+            "status": "working",
+            "recordKey": "format-mp3-zip"
+          },
+          {
+            "cells": [
+              "Chaptered M4B",
+              "A single .m4b audiobook file",
+              "Embedded chapter markers, cover art and tags in one file",
+              "Audiobook players that show chapter lists and remember position"
+            ],
+            "status": "working",
+            "recordKey": "format-m4b-single"
+          }
+        ]
+      }
+    },
+    {
+      "id": "free-limits-and-file-suitability",
+      "title": "What free covers and which files work",
+      "body": "Free access is built to prove the cleaning and voice quality on your own material before you spend anything. The practical boundary is set by the document itself as much as by the price.",
+      "items": [
+        {
+          "title": "Documents that convert cleanly",
+          "body": "Lecture slides exported to PDF, papers, reports and novels with a selectable text layer work best, along with DRM-free EPUB files whose publisher supplied clean chapter headings. Text that you can highlight with a cursor is text the cleaner can read."
+        },
+        {
+          "title": "Scanned pages and protected ebooks",
+          "body": "A scanned PDF made of page photos has no text layer, and this converter does not run optical character recognition, so run OCR first and export a searchable PDF. Ebooks locked by store copy protection cannot be opened; use an unprotected file you are allowed to convert."
+        },
+        {
+          "title": "Speed on phones and older laptops",
+          "body": "Neural narration is computed on your hardware, which keeps your document private but makes long books slower on a low-memory phone than on a desktop. Keep the browser tab open during synthesis and close heavy apps if memory runs tight."
+        },
+        {
+          "title": "How it compares with listening subscriptions",
+          "body": "Many online rivals charge for ongoing listening time or monthly character quotas: FreeTTS ties larger PDF allowances and audiobook batch exports to paid tiers ([FreeTTS pricing](https://freetts.org/pricing), read 2026-12-30), while CastReader focuses on in-app listening rather than downloadable MP3 files ([CastReader pricing](https://castreader.com/pricing), read 2026-12-30). Here, [one-time credit packs](/pricing/) buy the full-book files: balances never expire, packs stack, and there is no monthly bill."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How are credits counted for a full-book export?",
+      "answer": "One credit covers up to 1,000 cleaned characters from the chapters you select, rounded up once per export selection rather than per chapter. A 380,000-character selection uses 380 credits. Any balance left over stays on your account for your next book, and buying another pack adds to the same balance."
+    },
+    {
+      "question": "Is my draft still here if I close the tab or pay later?",
+      "answer": "The cleaned text, chapter list and your Restore choices are saved in this browser's local storage under a draft identifier for 7 days, then cleared automatically. Your original PDF is never stored by the site. Returning from checkout on the same browser reopens that draft so you can export without cleaning again. See the [privacy policy](/privacy/) for details."
+    },
+    {
+      "question": "Can I ask for a refund if an export fails?",
+      "answer": "If a technical fault on our side stops a paid export from being delivered and retrying does not fix it, the affected credits are returned or refunded. Unused credit packs can also be refunded within 7 days of purchase. The full eligibility rules and request steps are on the [refund policy](/refund-policy/) page."
+    },
+    {
+      "question": "What am I allowed to do with the audiobook I make?",
+      "answer": "Convert books, papers and documents you own or have permission to use, and listen to the exported files for your own study, commute or offline reading. Do not upload someone else's paid audiobook output to a public site or redistribute copyrighted recordings. Our [terms of service](/terms/) cover acceptable use."
+    },
+    {
+      "question": "What should I do if a chapter comes out garbled?",
+      "answer": "First open the cleaning preview for that chapter and restore any heading or paragraph the automatic pass removed. If the source text itself is jumbled because of multi-column reading order or missing character encoding, the export will reflect that source text. You can send the document type and the page number through our [contact page](/contact/) so we can look at the cleaning rule."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PDF to Audiobook",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Converts PDF and EPUB documents into cleaned, chaptered MP3 and M4B audiobooks locally in the browser.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "1,000 Credits",
+            "price": "9.90",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "2,500 Credits",
+            "price": "19.90",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How are credits counted for a full-book export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One credit covers up to 1,000 cleaned characters from the chapters you select, rounded up once per export selection rather than per chapter. A 380,000-character selection uses 380 credits. Any balance left over stays on your account for your next book, and buying another pack adds to the same balance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my draft still here if I close the tab or pay later?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The cleaned text, chapter list and your Restore choices are saved in this browser's local storage under a draft identifier for 7 days, then cleared automatically. Your original PDF is never stored by the site. Returning from checkout on the same browser reopens that draft so you can export without cleaning again. See the privacy policy for details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I ask for a refund if an export fails?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If a technical fault on our side stops a paid export from being delivered and retrying does not fix it, the affected credits are returned or refunded. Unused credit packs can also be refunded within 7 days of purchase. The full eligibility rules and request steps are on the refund policy page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What am I allowed to do with the audiobook I make?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Convert books, papers and documents you own or have permission to use, and listen to the exported files for your own study, commute or offline reading. Do not upload someone else's paid audiobook output to a public site or redistribute copyrighted recordings. Our terms of service cover acceptable use."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I do if a chapter comes out garbled?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "First open the cleaning preview for that chapter and restore any heading or paragraph the automatic pass removed. If the source text itself is jumbled because of multi-column reading order or missing character encoding, the export will reflect that source text. You can send the document type and the page number through our contact page so we can look at the cleaning rule."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

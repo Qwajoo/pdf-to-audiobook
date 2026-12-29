@@ -1,0 +1,52 @@
+{
+  "title": "PDF to Audiobook — Refund Policy",
+  "description": "Refund Policy for PDF to Audiobook: when unused or faulty credit packs qualify for review and how to submit a refund request.",
+  "h1": "Refunds and refund policy",
+  "heroText": "This Refund Policy explains how PDF to Audiobook reviews refund requests for one-time credit packs. It works alongside the [terms of service](/terms/) and your statutory consumer rights.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/refund/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "when-refunds-apply",
+      "title": "When refunds apply",
+      "body": "We review refund requests case by case for one-time credit purchases. Contact us promptly so we can check the order and narration records.",
+      "items": [
+        {
+          "title": "Duplicate or mistaken charges",
+          "body": "If you were charged twice for the same pack or a clear billing error occurred, the duplicate amount is refunded once verified."
+        },
+        {
+          "title": "Technical failure",
+          "body": "If a verified site fault prevents you from using purchased credits and we cannot fix the issue or restore access, unused credit value is eligible for a refund."
+        },
+        {
+          "title": "Used credits",
+          "body": "Credit value already consumed to generate completed narration is not refundable unless required by consumer law or caused by a verified service defect."
+        }
+      ]
+    },
+    {
+      "id": "how-to-apply",
+      "title": "How to request a refund",
+      "body": "Start from our [refund request page](/refund/) or write directly through the [contact form](/contact/). Approved refunds return to the original payment method through our payment provider; bank processing times vary."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refunds and refund policy",
+    "author": {
+      "@type": "Organization",
+      "name": "PDF to Audiobook"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "PDF to Audiobook"
+    }
+  }
+}
