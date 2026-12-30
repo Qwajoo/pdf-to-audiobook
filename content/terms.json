@@ -13,16 +13,77 @@
   "sections": [
     {
       "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the service only on documents you own or are licensed to convert. You must not use PDF to Audiobook for unlawful material or to infringe copyright.",
+      "title": "Acceptable Use Policy (AUP) & Content Standards",
+      "body": "Use PDF to Audiobook only for lawful content you own or are licensed to convert. Underlying text-to-speech model: Kokoro-82M (onnx-community/Kokoro-82M-v1.0-ONNX, an open-weight 82M-parameter TTS model running via kokoro-js on ONNX Runtime Web / WebGPU & WebAssembly, with 8 preset voices). We enforce all six prohibited content categories below.",
       "items": [
         {
-          "title": "Prohibited conduct",
-          "body": "Do not probe or overload the service, bypass usage limits or payment checks, upload malicious files, or misrepresent generated audio as another person's work without rights."
+          "title": "Pornographic, sexually explicit, or NSFW content",
+          "body": "Do not submit, narrate, or export pornographic, sexually explicit, or NSFW text or audio through the service."
+        },
+        {
+          "title": "Graphic violence, gore, or promotion of violence",
+          "body": "Do not submit or generate graphic violence, gore, or content that promotes, incites, or glorifies violence against people or animals."
+        },
+        {
+          "title": "Hate speech, harassment, or incitement to hatred or discrimination",
+          "body": "Do not use the service for hate speech, harassment, bullying, or incitement to hatred or discrimination based on protected characteristics."
+        },
+        {
+          "title": "Child Sexual Abuse Material (CSAM) or child exploitation/endangerment content",
+          "body": "We have zero tolerance for Child Sexual Abuse Material (CSAM) or any child exploitation or endangerment content. Terrorism and Weapons of Mass Destruction (WMD) content are also strictly prohibited."
+        },
+        {
+          "title": "Deepfakes, unauthorized voice cloning, or impersonation of real individuals",
+          "body": "Do not create deepfakes, unauthorized voice clones, or deceptive impersonations of real individuals. The tool provides preset voices only and does not support voice cloning; misrepresenting synthesized audio as a real person's speech without authorization is prohibited."
+        },
+        {
+          "title": "Copyright, trademark, or intellectual property infringement",
+          "body": "Do not submit or distribute material that infringes copyright, trademark, or other intellectual property rights, including DRM-protected books you are not licensed to convert."
+        },
+        {
+          "title": "Prohibited conduct and technical abuse",
+          "body": "Do not probe or overload the service, bypass usage limits or payment checks, upload malicious files, or misrepresent generated audio as another person's work."
         },
         {
           "title": "Your content responsibility",
           "body": "You retain rights in your source documents and are responsible for holding the permissions needed to create audiobook copies."
+        }
+      ]
+    },
+    {
+      "id": "content-moderation",
+      "title": "Content Moderation",
+      "body": "Inputs are subject to automated safety and policy screening before synthesis and to manual review when abuse is reported. We reserve the right to block prohibited content from being processed, narrated, or exported, and to restrict generation where content violates this Acceptable Use Policy or applicable law."
+    },
+    {
+      "id": "reporting-violations",
+      "title": "Reporting Violations",
+      "body": "Users can report abusive, infringing, or prohibited generated audio or usage by emailing hello@pdf-to-audiobook.com with the subject \"Abuse Report\", or via our [contact page](/contact/). Reports are reviewed within 24–48 hours. CSAM or severe illegal reports are prioritized immediately and reported to relevant authorities as required by law."
+    },
+    {
+      "id": "enforcement-actions",
+      "title": "Enforcement Actions",
+      "body": "For violations of these Terms or our Acceptable Use Policy, we may apply the consequences below. Pro-rata or fault refunds for non-breach issues continue to follow our [refund policy](/refund-policy/).",
+      "items": [
+        {
+          "title": "Warning",
+          "body": "A formal warning and instruction to stop generating or remove the violating content."
+        },
+        {
+          "title": "Blocking or deletion of violating content",
+          "body": "Blocking or deletion of any stored or generated content that violates these standards."
+        },
+        {
+          "title": "Suspension or termination of account access",
+          "body": "Immediate suspension or permanent termination of account access and sign-in privileges."
+        },
+        {
+          "title": "Forfeiture of unused credits",
+          "body": "Forfeiture and clearing of remaining unused credits without refund."
+        },
+        {
+          "title": "Legal remedies",
+          "body": "Pursuing applicable legal remedies and cooperating with law enforcement or relevant authorities where required by law."
         }
       ]
     },

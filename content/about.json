@@ -14,11 +14,15 @@
     {
       "id": "how-it-works",
       "title": "How a result is made",
-      "body": "The tool reads the text layer of your PDF or DRM-free EPUB and cleans it automatically in your browser. You inspect the cleaning preview before listening.",
+      "body": "The tool reads the text layer of your PDF or DRM-free EPUB and cleans it automatically in your browser. You inspect the cleaning preview before listening. Narration uses Kokoro-82M (onnx-community/Kokoro-82M-v1.0-ONNX, an open-weight 82M-parameter TTS model running via kokoro-js on ONNX Runtime Web / WebGPU & WebAssembly, with 8 preset voices).",
       "items": [
         {
           "title": "Automatic cleanup",
           "body": "It strips running headers, footers, page numbers and footnotes, and rejoins hyphenated words split across line breaks."
+        },
+        {
+          "title": "Preset neural voices only",
+          "body": "Narration uses the 8 preset neural voices of Kokoro-82M with no custom voice cloning or imitation of real individuals."
         },
         {
           "title": "Chapters and export",
