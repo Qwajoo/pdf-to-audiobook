@@ -17,7 +17,7 @@ _(none yet)_
 - 2026-12-29 · 收费与实现口径：本地 Kokoro-82M 浏览器合成 + 一次性积分包 $9.90/1,000 与 $19.90/2,500，积分永不过期、可叠加，绝不写 180 天或订阅；整本 MP3/ZIP/M4B 导出必须由服务端验权，免费层只放前两章试听与清洗预览。 — why: 站长拍板「保留收费，换实现方式」及冻结事实表；P26/P27/P38 要求付费导出真拦截且免费价值真实可用。 (from run_d89f5738-7de-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-30 · QA keeps finding: commerce:site-payment-redirect: Preview /api/pay/status reports keysBound=false. Trace worker.mjs and imports to /api/pay/checkout and /api/pay/status. Both must use Waffo with PAYMENT_TEST_MERCHANT_ID  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_5f46d90c-e1c-infra-qa)
 
 ## Lessons
 - 2026-12-29 · 首页工具 DOM 顺序与类名会直接影响自动测量：不要把含多个按钮的行命名为 drop-actions（会被当成拖放控件）；操作条要紧贴拖放区上方，结果紧随操作条，Re-apply cleaning 放在前部紧凑工具栏，播放主控做 sticky 吸底条；disabled 标签不要靠给父容器设 opacity 变淡，而要直接写按钮底色与文字色。 — why: 本阶段唯一一次 render_draft 实测发现 Re-apply cleaning 与播放主控落到首屏外、drop-actions div 被当控件、禁用标签对比 2.6:1 而返修进契约。 (from run_d89f5738-7de-design)

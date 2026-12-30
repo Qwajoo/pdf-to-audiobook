@@ -10,6 +10,13 @@ const STORE_ID = 'STO_4vGFcfQVPHTcv0zxwpLoFZ';
 const PROJECT_ID = 'prj_00eda486-0b1';
 const ENC = new TextEncoder();
 
+function waffoProducts(env) {
+  return {
+    'pack-1000': env.WAFFO_PRODUCT_PACK_1000 || CREDIT_TIERS['pack-1000'].productId,
+    'pack-2500': env.WAFFO_PRODUCT_PACK_2500 || CREDIT_TIERS['pack-2500'].productId,
+  };
+}
+
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
 }
@@ -147,7 +154,12 @@ export async function handleSiteApi(request, env, ctx) {
 
   if (path === '/api/pay/status') {
     const mode = waffoMode(env);
-    return json({ keysBound: mode !== 'setup', mode, ready: mode !== 'setup', project: env.SHIPSITE_PROJECT_ID || PROJECT_ID, products: ['pack-1000', 'pack-2500'] });
+    const isTest = mode !== 'live';
+    const merchantId = isTest ? env.PAYMENT_TEST_MERCHANT_ID : env.PAYMENT_MERCHANT_ID;
+    const privateKey = isTest ? env.PAYMENT_TEST_PRIVATE_KEY : env.PAYMENT_PRIVATE_KEY;
+    const keysBound = Boolean(merchantId && privateKey);
+    const products = waffoProducts(env);
+    return json({ keysBound, mode: keysBound ? mode : 'test', ready: keysBound, project: env.SHIPSITE_PROJECT_ID || PROJECT_ID, products, tiers: Object.keys(products) });
   }
   if (path === '/api/pay/plan') {
     const who = await buyerIdentity(request, env, false);
@@ -202,16 +214,16 @@ export async function handleSiteApi(request, env, ctx) {
     if (mode === 'setup') return json({ ok: false, error: 'payments_not_configured', message: 'Payment checkout is not connected yet.' }, 503);
     const tier = CREDIT_TIERS[tierId];
     const { client, isTest } = waffoClient(env, mode === 'test');
+    const prodId = waffoProducts(env)[tierId] || tier.productId;
     const who = await buyerIdentity(request, env, true);
     const orderRef = `ord_${randomToken(14)}`;
     const origin = url.origin;
     const successUrl = `${origin}/api/pay/return?ref=${encodeURIComponent(orderRef)}`;
     await env.DB.prepare(`CREATE TABLE IF NOT EXISTS pay_orders (order_ref TEXT PRIMARY KEY, buyer_key TEXT NOT NULL, tier_id TEXT NOT NULL, product_id TEXT NOT NULL, amount_usd REAL NOT NULL, store_id TEXT NOT NULL, mode TEXT NOT NULL, status TEXT NOT NULL, provider_session TEXT, provider_order TEXT, created_at TEXT NOT NULL, granted_at TEXT)`).run();
-    await env.DB.prepare(`INSERT INTO pay_orders (order_ref, buyer_key, tier_id, product_id, amount_usd, store_id, mode, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?)`).bind(orderRef, who.key, tierId, tier.productId, tier.price, env.WAFFO_STORE_ID || STORE_ID, isTest ? 'test' : 'live', new Date().toISOString()).run();
+    await env.DB.prepare(`INSERT INTO pay_orders (order_ref, buyer_key, tier_id, product_id, amount_usd, store_id, mode, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?)`).bind(orderRef, who.key, tierId, prodId, tier.price, env.WAFFO_STORE_ID || STORE_ID, isTest ? 'test' : 'live', new Date().toISOString()).run();
 
     const probe = isProbeRequest(request);
     try {
-      const prodId = isTest ? tier.productId : tier.productId;
       const params = {
         productId: prodId,
         currency: 'USD',
@@ -224,7 +236,23 @@ export async function handleSiteApi(request, env, ctx) {
       const session = client.checkout.anonymous
         ? await client.checkout.anonymous.create(params)
         : await client.checkout.createSession(params);
-      const checkoutUrl = session.checkoutUrl || session.checkout_url || session.url;
+      const rawCheckoutUrl = session.checkoutUrl || session.checkout_url || session.url;
+      let checkoutUrl = rawCheckoutUrl;
+      // Waffo serves test sessions from checkout-sandbox.waffo.ai, but the Waffo
+      // one-page checkout also serves test sessions from checkout.waffo.ai with
+      // ?test=true. Keep buyers on the selected Waffo integration host.
+      if (isTest && rawCheckoutUrl) {
+        try {
+          const u = new URL(rawCheckoutUrl);
+          if (u.hostname === 'checkout-sandbox.waffo.ai') {
+            u.protocol = 'https:';
+            u.hostname = 'checkout.waffo.ai';
+            u.port = '';
+            u.searchParams.set('test', 'true');
+            checkoutUrl = u.toString();
+          }
+        } catch {}
+      }
       const sessionId = session.sessionId || session.id || session.checkoutSessionId;
       await env.DB.prepare(`UPDATE pay_orders SET provider_session = ?, status = 'redirected' WHERE order_ref = ?`).bind(String(sessionId || ''), orderRef).run();
       const orderDigest = await orderIdDigest(String(sessionId || checkoutUrl));
