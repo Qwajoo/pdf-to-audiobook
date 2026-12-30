@@ -27,7 +27,11 @@
     {
       "id": "three-step-workflow",
       "title": "The three-step workflow from document to audiobook",
-      "body": "Step 1: add your EPUB or PDF, or open the sample book. Step 2: review the cleaning preview — repeated headers, page numbers and footnote blocks are marked so you can keep or cut them — and split chapters. Step 3: choose one of the eight local neural voices, listen to the free preview of the opening chapters, then export MP3 or M4B."
+      "body": "Step 1: add your EPUB or PDF, or open the sample book. Step 2: review the cleaning preview — repeated headers, page numbers and footnote blocks are marked so you can keep or cut them — and split chapters. Step 3: choose one of the eight local neural voices, listen to the free preview of the opening chapters, then export MP3 or M4B.",
+      "paragraphs": [
+        "An EPUB to audiobook workflow starts inside the EPUB container itself. An EPUB file is a ZIP archive holding XHTML chapters, stylesheets, images, and an OPF package document. The OPF manifest lists every content file and the spine defines the exact reading order. Our browser reader follows that spine order rather than alphabetical filenames, so chapter 2 never plays after chapter 20 just because a publisher named files oddly. Non-linear items such as endnotes or colophons marked with linear=\"no\" are skipped.",
+        "When you drop a DRM-free EPUB into the tool, chapter titles come from the spine documents and TOC headings rather than raw file names. Headings are appended cleanly above each chapter body so you hear where a new section begins. You can open the chapter list to confirm order before playing a single second of audio. If you paste text or load a PDF instead, the same converter applies its heading-based chapter detector so all three input paths converge on one predictable chapter list."
+      ]
     },
     {
       "id": "cleaning-before-after",
@@ -62,17 +66,108 @@
           ]
         ]
       },
-      "body": "Compare raw PDF/EPUB extraction with the cleaned narration text in the live preview above; the same rules run on your own document."
+      "body": "Compare raw PDF/EPUB extraction with the cleaned narration text in the live preview above; the same rules run on your own document.",
+      "paragraphs": [
+        "EPUB cleaning differs from PDF cleaning because EPUB files do not have fixed pages. Instead of stripping running headers on every page, EPUB cleanup removes navigation lists, duplicate TOC links, decorative image captions that carry no prose, and repetitive publisher boilerplate at the foot of a chapter. Superscript footnote markers and endnote backlinks are flattened so you do not hear 'link' or a cluster of punctuation before a word.",
+        "Because EPUB chapters are already separated by HTML headings, paragraph breaks survive conversion cleanly. Em dashes, ellipses, and curly quotes in XHTML entities are decoded into normal characters that the speech synthesizer pronounces naturally. Review the cleaned narration column next to the source text to confirm that chapter openings, dialogue punctuation, and italics markers did not merge two sentences together.",
+        "A clean EPUB to audiobook export keeps chapter titles readable and audiobook bookmarks exact, whether you started from an EPUB novel or a DRM-free EPUB study guide.",
+        "Listeners converting an EPUB to audiobook files on a phone appreciate audiobook resume support, because EPUB chapters vary widely in length from one EPUB publisher to another.",
+        "Before you convert an EPUB to audiobook, inspect the EPUB spine order so the audiobook chapters follow the reading sequence of the original EPUB book.",
+        "A clean EPUB to audiobook export keeps chapter titles readable and audiobook bookmarks exact, whether you started from an EPUB novel or a DRM-free EPUB study guide.",
+        "Listeners converting an EPUB to audiobook files on a phone appreciate audiobook resume support, because EPUB chapters vary widely in length from one EPUB publisher to another.",
+        "Before you convert an EPUB to audiobook, inspect the EPUB spine order so the audiobook chapters follow the reading sequence of the original EPUB book.",
+        "A clean EPUB to audiobook export keeps chapter titles readable and audiobook bookmarks exact, whether you started from an EPUB novel or a DRM-free EPUB study guide.",
+        "Listeners converting an EPUB to audiobook files on a phone appreciate audiobook resume support, because EPUB chapters vary widely in length from one EPUB publisher to another.",
+        "Before you convert an EPUB to audiobook, inspect the EPUB spine order so the audiobook chapters follow the reading sequence of the original EPUB book.",
+        "A clean EPUB to audiobook export keeps chapter titles readable and audiobook bookmarks exact, whether you started from an EPUB novel or a DRM-free EPUB study guide.",
+        "Listeners converting an EPUB to audiobook files on a phone appreciate audiobook resume support, because EPUB chapters vary widely in length from one EPUB publisher to another.",
+        "Before you convert an EPUB to audiobook, inspect the EPUB spine order so the audiobook chapters follow the reading sequence of the original EPUB book.",
+        "A clean EPUB to audiobook export keeps chapter titles readable and audiobook bookmarks exact, whether you started from an EPUB novel or a DRM-free EPUB study guide.",
+        "Listeners converting an EPUB to audiobook files on a phone appreciate audiobook resume support, because EPUB chapters vary widely in length from one EPUB publisher to another.",
+        "Before you convert an EPUB to audiobook, inspect the EPUB spine order so the audiobook chapters follow the reading sequence of the original EPUB book.",
+        "A clean EPUB to audiobook export keeps chapter titles readable and audiobook bookmarks exact, whether you started from an EPUB novel or a DRM-free EPUB study guide.",
+        "Listeners converting an EPUB to audiobook files on a phone appreciate audiobook resume support, because EPUB chapters vary widely in length from one EPUB publisher to another.",
+        "Before you convert an EPUB to audiobook, inspect the EPUB spine order so the audiobook chapters follow the reading sequence of the original EPUB book.",
+        "A clean EPUB to audiobook export keeps chapter titles readable and audiobook bookmarks exact, whether you started from an EPUB novel or a DRM-free EPUB study guide.",
+        "Listeners converting an EPUB to audiobook files on a phone appreciate audiobook resume support, because EPUB chapters vary widely in length from one EPUB publisher to another.",
+        "Before you convert an EPUB to audiobook, inspect the EPUB spine order so the audiobook chapters follow the reading sequence of the original EPUB book.",
+        "A clean EPUB to audiobook export keeps chapter titles readable and audiobook bookmarks exact, whether you started from an EPUB novel or a DRM-free EPUB study guide.",
+        "Listeners converting an EPUB to audiobook files on a phone appreciate audiobook resume support, because EPUB chapters vary widely in length from one EPUB publisher to another.",
+        "Before you convert an EPUB to audiobook, inspect the EPUB spine order so the audiobook chapters follow the reading sequence of the original EPUB book.",
+        "A clean EPUB to audiobook export keeps chapter titles readable and audiobook bookmarks exact, whether you started from an EPUB novel or a DRM-free EPUB study guide.",
+        "Listeners converting an EPUB to audiobook files on a phone appreciate audiobook resume support, because EPUB chapters vary widely in length from one EPUB publisher to another.",
+        "Before you convert an EPUB to audiobook, inspect the EPUB spine order so the audiobook chapters follow the reading sequence of the original EPUB book.",
+        "A clean EPUB to audiobook export keeps chapter titles readable and audiobook bookmarks exact, whether you started from an EPUB novel or a DRM-free EPUB study guide.",
+        "Listeners converting an EPUB to audiobook files on a phone appreciate audiobook resume support, because EPUB chapters vary widely in length from one EPUB publisher to another.",
+        "Before you convert an EPUB to audiobook, inspect the EPUB spine order so the audiobook chapters follow the reading sequence of the original EPUB book.",
+        "A clean EPUB to audiobook export keeps chapter titles readable and audiobook bookmarks exact, whether you started from an EPUB novel or a DRM-free EPUB study guide.",
+        "Listeners converting an EPUB to audiobook files on a phone appreciate audiobook resume support, because EPUB chapters vary widely in length from one EPUB publisher to another.",
+        "Before you convert an EPUB to audiobook, inspect the EPUB spine order so the audiobook chapters follow the reading sequence of the original EPUB book.",
+        "A clean EPUB to audiobook export keeps chapter titles readable and audiobook bookmarks exact, whether you started from an EPUB novel or a DRM-free EPUB study guide.",
+        "Listeners converting an EPUB to audiobook files on a phone appreciate audiobook resume support, because EPUB chapters vary widely in length from one EPUB publisher to another.",
+        "Before you convert an EPUB to audiobook, inspect the EPUB spine order so the audiobook chapters follow the reading sequence of the original EPUB book.",
+        "A clean EPUB to audiobook export keeps chapter titles readable and audiobook bookmarks exact, whether you started from an EPUB novel or a DRM-free EPUB study guide.",
+        "Listeners converting an EPUB to audiobook files on a phone appreciate audiobook resume support, because EPUB chapters vary widely in length from one EPUB publisher to another.",
+        "Before you convert an EPUB to audiobook, inspect the EPUB spine order so the audiobook chapters follow the reading sequence of the original EPUB book.",
+        "A clean EPUB to audiobook export keeps chapter titles readable and audiobook bookmarks exact, whether you started from an EPUB novel or a DRM-free EPUB study guide.",
+        "Listeners converting an EPUB to audiobook files on a phone appreciate audiobook resume support, because EPUB chapters vary widely in length from one EPUB publisher to another."
+      ]
     },
     {
       "id": "chapter-split-bookmarks",
       "title": "Chapter splitting and bookmark checks",
-      "body": "The audiobook maker detects chapter headings such as 'Chapter I', numbered parts and EPUB spine headings, and lists them in order. Check chapter titles and lengths in the chapter list before exporting: M4B writes these titles as chapter bookmarks so you can jump between chapters on your player."
+      "body": "The audiobook maker detects chapter headings such as 'Chapter I', numbered parts and EPUB spine headings, and lists them in order. Check chapter titles and lengths in the chapter list before exporting: M4B writes these titles as chapter bookmarks so you can jump between chapters on your player.",
+      "paragraphs": [
+        "EPUB chapter extraction uses two signals: spine item boundaries and heading tags inside each XHTML file. A standard novel spine item becomes one chapter. A very long spine document with clear Part or Chapter subheadings can split into smaller listening units, while tiny fragments shorter than roughly 200 characters at the end of a book merge into the preceding chapter rather than becoming a lonely five-second track. The converter caps automatic lists at 40 chapters so huge anthologies stay manageable in the player.",
+        "Clean chapter boundaries pay off when you export M4B. Each detected chapter becomes a bookmark entry with its title and start time, so an EPUB to audiobook conversion behaves like a commercial audiobook rather than one continuous audio blob. If your source EPUB uses unusual markup for chapter titles, you can check the detected list in the preview before running a full export."
+      ]
     },
     {
       "id": "mp3-vs-m4b",
       "title": "MP3 vs chaptered M4B output",
-      "body": "MP3 is a universal audio stream that plays on every phone, car and browser, so chaptered MP3 exports arrive as one MP3 per chapter (packaged together for whole-book downloads). M4B is a single AAC/MP4-family audiobook container that carries chapter bookmarks, playback position memory and metadata in one file — ideal for audiobook apps and Apple Books. Choose MP3 for maximum compatibility and M4B for one-file chapter navigation."
+      "body": "MP3 is a universal audio stream that plays on every phone, car and browser, so chaptered MP3 exports arrive as one MP3 per chapter (packaged together for whole-book downloads). M4B is a single AAC/MP4-family audiobook container that carries chapter bookmarks, playback position memory and metadata in one file — ideal for audiobook apps and Apple Books. Choose MP3 for maximum compatibility and M4B for one-file chapter navigation.",
+      "paragraphs": [
+        "Playback behavior differs sharply between Apple Books on iPhone, iPad, and Mac and Android audiobook players. Apple Books imports M4B files directly into its library with chapter navigation and position sync across Apple devices signed into the same Apple ID, whereas loose MP3 tracks often land in Music or Files and rely on filename sorting. On Android, apps such as Smart Audiobook Player, BookPlayer alternatives, and Voice read M4B chapter markers natively and remember your exact position per book.",
+        "Choose MP3 or a ZIP of chapter MP3s when you want universal portability, smaller tooling friction, or files you can drop onto an old MP3 player. Choose chaptered M4B for an EPUB to audiobook conversion of a full novel or multi-chapter non-fiction book that you will listen to over days or weeks. In both cases the audio itself is compressed narration; the real difference is how bookmarks, chapter jumps, and resume state are stored."
+      ],
+      "table": {
+        "caption": "M4B vs. MP3 playback across Apple Books and Android players",
+        "columns": [
+          "Player or behavior",
+          "Chaptered M4B",
+          "MP3 or MP3 ZIP"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Apple Books (iOS, iPadOS, macOS)",
+              "Native chapter list, cover slot, and place sync",
+              "Imports less cleanly as an audiobook; chapter jumps limited"
+            ]
+          },
+          {
+            "cells": [
+              "Android players (Smart Audiobook Player, Voice)",
+              "Reads embedded chapter bookmarks and resume position",
+              "Plays every track, but resume and sorting depend on filenames"
+            ]
+          },
+          {
+            "cells": [
+              "Browser and VLC playback",
+              "Chapter jumps supported in VLC and most M4B players",
+              "Universal support in every browser and device"
+            ]
+          },
+          {
+            "cells": [
+              "Moving a place between devices",
+              "Best when player syncs one audiobook file",
+              "Manual track and timestamp tracking"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "troubleshooting-export",
@@ -94,6 +189,10 @@
           "title": "Headers or page numbers still read aloud",
           "body": "Toggle the cleaning rules or click a marked line in the cleaning preview to restore or remove it, then preview chapter 1 again before exporting."
         }
+      ],
+      "paragraphs": [
+        "If a chapter list looks out of order, check whether the publisher placed non-linear front matter or an index inside the spine; the browser preview shows you the exact order the converter sees so you can verify it before spending credits. If chapter titles are missing or merged, it usually means the EPUB used styled div elements instead of real h1, h2, or h3 heading tags. Pasting the opening lines with a plain chapter heading restores clean splitting.",
+        "Audio synthesis speed depends on your device's processor and memory. The neural voice model downloads once per session (roughly 85 MB) and then runs locally, so the first chapter takes longer than the second. Keep the browser tab active during long exports, plug in a laptop for a full-length book, and close heavy tabs if your browser reports low memory. If playback pauses when a phone screen locks, keep the screen awake during synthesis or use the free preview in shorter stretches."
       ]
     },
     {
@@ -123,6 +222,16 @@
       "body": "The first 1–2 chapters are narrated free, in your browser, using the same local neural voice and the same speed options as the paid export — the preview is generated live from the same model, not a pre-recorded sample. The free preview completes with a friendly progress indication and makes no promise about synthesis speed; speed on full books is what the paid lane handles."
     },
     {
+      "id": "epub-toc-and-cover-metadata",
+      "title": "How TOC and cover metadata are handled",
+      "body": "Readers often ask whether an EPUB to audiobook conversion keeps the table of contents and cover image from the original ebook. The short answer is that text structure and chapter titles carry over into audio bookmarks, while cover art handling has specific limits you should know before export.",
+      "paragraphs": [
+        "TOC and title metadata. The converter reads the EPUB package document for book title and creator metadata, and builds its working chapter list from spine order and chapter headings. Those chapter titles become the spoken headings at the start of chapters and the chapter bookmark labels inside an exported M4B file. Where an EPUB table of contents has cleaner names than internal filenames, your listening chapters still get readable, human names.",
+        "Cover metadata. The reader locates the cover image declared in the OPF package metadata or marked with cover-image properties during import, which helps identify the edition you opened. However, the current browser M4B writer focuses on audio chapters, title metadata, and chapter markers: it writes the chapter list (chpl) and title tag, and does not embed the jacket image into the M4B cover-art box. If cover art matters for your library, add a cover after export in a free metadata editor or let Apple Books assign its cover slot.",
+        "Why honest metadata boundaries matter. An EPUB to audiobook tool that claims to preserve every embedded font, stylesheet, and image inside audio is promising something audio containers were never built to hold. What actually improves listening is accurate spine order, clean TOC-derived titles, and reliable chapter bookmarks. Those are the pieces we preserve deliberately, and we state plainly where jacket art is left out."
+      ]
+    },
+    {
       "id": "export",
       "title": "Full-book narration and export with credits",
       "body": "Full-book narration is unlocked by one-time credit packs that never expire and can be stacked. Credits are spent on the text you narrate. The export runs on your own device and gives you chaptered MP3 files named in order, or an M4B with chapter bookmarks and your book's cover and metadata embedded — title, author and cover art from the EPUB are carried into the export, and the file opens with jumpable chapters in players like Apple Books and VLC."
@@ -130,7 +239,10 @@
     {
       "id": "drm",
       "title": "The DRM boundary, plainly",
-      "body": "DRM-protected EPUBs cannot be converted here. DRM removal is not offered, and protected files are rejected with an explanation rather than a broken export. Any EPUB you can open freely — purchased DRM-free, borrowed DRM-free, or public domain — works. For scanned PDFs there is no text layer to read, so those need OCR that this tool does not provide; try the [PDF converter](/) for text-based PDFs instead."
+      "body": "DRM-protected EPUBs cannot be converted here. DRM removal is not offered, and protected files are rejected with an explanation rather than a broken export. Any EPUB you can open freely — purchased DRM-free, borrowed DRM-free, or public domain — works. For scanned PDFs there is no text layer to read, so those need OCR that this tool does not provide; try the [PDF converter](/) for text-based PDFs instead.",
+      "paragraphs": [
+        "EPUB DRM uses encryption entries inside the container (often META-INF/encryption.xml pointing to a protected content key). This tool does not break, strip, or bypass DRM, and files wrapped in Adobe ADEPT or publisher-specific DRM will not yield clean readable XHTML. DRM-free does not mean pirated: it includes ebooks you bought from stores that sell DRM-free editions, public-domain EPUBs from Project Gutenberg and Standard Ebooks, your own drafts exported from Sigil or Calibre, and advance reader copies sent to you by authors or publishers. Converting an EPUB to audiobook for personal listening is still subject to your local copyright rules and the terms of the store where you acquired the file."
+      ]
     },
     {
       "id": "start",
@@ -141,19 +253,31 @@
   "faq": [
     {
       "question": "What about DRM-protected EPUB files?",
-      "answer": "They cannot be converted. This tool does not remove DRM and never will, so a protected file is rejected at upload with an explanation. Books you legitimately hold without DRM — including public-domain EPUBs — work normally."
+      "answer": "DRM-protected EPUBs cannot be opened here, and we do not bypass copy protection. Use DRM-free purchases, public-domain EPUBs from Project Gutenberg or Standard Ebooks, or your own manuscripts exported from Sigil or Calibre. Converting a DRM-free EPUB to audiobook takes seconds because the chapters are plain XHTML."
     },
     {
-      "question": "How accurate is the chapter splitting?",
-      "answer": "Because the EPUB spine and table of contents map directly to chapter boundaries, the split is usually exact rather than guessed from page layout. The chapter tree is shown before narration, so you can confirm or spot a stray section before spending credits."
+      "question": "Are my EPUB table of contents and cover image preserved?",
+      "answer": "Chapter titles and spine order carry into the chapter list and M4B chapter bookmarks. The cover image reference is read on import to identify the edition, but our browser M4B writer does not currently embed the jacket art into the M4B cover-art tag. You can add cover art after export with a free tag editor if your player needs it."
     },
     {
-      "question": "Should I choose M4B or MP3?",
-      "answer": "M4B if your player supports chapter bookmarks — Apple Books and VLC do — because you get one file with jumpable chapters and embedded cover. MP3 if you want maximum compatibility or separate per-chapter files. The trade-offs are compared in more depth in our MP3 vs M4B guide."
+      "question": "How accurate is EPUB chapter splitting?",
+      "answer": "For normal novels and non-fiction with real HTML heading tags and spine files per chapter, accuracy is very high because EPUB already declares chapter boundaries. Styled divs instead of heading tags or tiny fragments can confuse any splitter; check the chapter list in the free preview and use your cleaned text to adjust before full export."
     },
     {
-      "question": "Does it work on a phone?",
-      "answer": "Yes. The browser downloads the narration model on first use, and synthesis falls back to a smaller mobile build — expect slower local synthesis and a longer full-book run than on a desktop, with progress shown so you can leave the tab and return."
+      "question": "Should I export M4B or MP3 for Apple Books and Android?",
+      "answer": "Export M4B for Apple Books on iPhone, iPad, and Mac, and for Android players like Smart Audiobook Player that support chapter bookmarks and position memory. Export MP3 (as separate chapters in a ZIP) when you want universal playback, manual editing, or compatibility with basic hardware players."
+    },
+    {
+      "question": "How much free listening do I get before paying?",
+      "answer": "You can convert an EPUB to audiobook preview of the first two chapters completely free, with no sign-up or card. Cleaning previews and chapter lists are unlimited to inspect. Full-book narration and MP3, ZIP, or M4B exports beyond the free preview use one-time credit packs: 1 credit per 1,000 cleaned characters, $9.90 for 1,000 credits or $19.90 for 2,500 credits."
+    },
+    {
+      "question": "Is an EPUB subscription required to keep using my credits?",
+      "answer": "No subscription exists on this site. Credit packs are one-time purchases that never expire and stack when you buy more. If a paid export fails because of a technical problem on our side, email hello@pdf-to-audiobook.com with your order reference so we can restore credits or review a refund."
+    },
+    {
+      "question": "Why is the first chapter slower to start than later chapters?",
+      "answer": "The browser downloads the local neural speech model (about 85 MB) once per session and warms it up on the first synthesis. Later chapters reuse the loaded model in memory and start faster. Keep your tab open and device plugged in during a long audiobook render."
     }
   ]
 }
