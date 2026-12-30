@@ -49,6 +49,8 @@ NEXT_PUBLIC_SITE_URL = "https://prj-00eda486-0b1-pdf-to-audioboo.shipsite-previe
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_00eda486-0b1"
 WAFFO_STORE_ID = "STO_4vGFcfQVPHTcv0zxwpLoFZ"
+WAFFO_PRODUCT_PACK_1000 = "PROD_7kuvpcwovqIEohb6sS40SP"
+WAFFO_PRODUCT_PACK_2500 = "PROD_5sTHPLbyFDhL6d4Y5czQ8X"
 
 [env.production]
 name = "pdf-to-audiobook"

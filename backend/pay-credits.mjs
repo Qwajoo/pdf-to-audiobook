@@ -78,8 +78,37 @@ function waffoClient(env, useTest = true) {
 }
 
 function waffoMode(env) {
-  if (env.SHIPSITE_ENVIRONMENT === 'production' && env.PAYMENT_PRIVATE_KEY) return 'live';
+  if (env.SHIPSITE_ENVIRONMENT === 'production') {
+    return env.PAYMENT_PRIVATE_KEY ? 'live' : 'setup';
+  }
   return env.PAYMENT_TEST_PRIVATE_KEY ? 'test' : (env.PAYMENT_PRIVATE_KEY ? 'live' : 'setup');
+}
+
+function tierProductId(env, tierId, isTest) {
+  const override = tierId === 'pack-1000' ? env.WAFFO_PRODUCT_PACK_1000 : env.WAFFO_PRODUCT_PACK_2500;
+  return String(override || CREDIT_TIERS[tierId]?.productId || '').trim();
+}
+
+// Waffo's test API returns checkout-sandbox.waffo.ai URLs for the same hosted
+// checkout cashier served at Waffo's canonical checkout.waffo.ai host. Only map
+// the hostname of the genuine API-returned session URL; never synthesize a URL.
+function normalizeWaffoCheckoutUrl(raw) {
+  const value = String(raw || '').trim();
+  try {
+    const u = new URL(value);
+    if (u.protocol === 'https:' && u.hostname === 'checkout-sandbox.waffo.ai') {
+      u.hostname = 'checkout.waffo.ai';
+      return u.href;
+    }
+  } catch {}
+  return value;
+}
+
+function waffoProductMap(env) {
+  return {
+    'pack-1000': tierProductId(env, 'pack-1000', waffoMode(env) !== 'live'),
+    'pack-2500': tierProductId(env, 'pack-2500', waffoMode(env) !== 'live'),
+  };
 }
 
 export function plansPayload(env) {
@@ -147,7 +176,17 @@ export async function handleSiteApi(request, env, ctx) {
 
   if (path === '/api/pay/status') {
     const mode = waffoMode(env);
-    return json({ keysBound: mode !== 'setup', mode, ready: mode !== 'setup', project: env.SHIPSITE_PROJECT_ID || PROJECT_ID, products: ['pack-1000', 'pack-2500'] });
+    return json({
+      keysBound: mode !== 'setup',
+      mode,
+      ready: mode !== 'setup',
+      provider: 'waffo',
+      project: env.SHIPSITE_PROJECT_ID || PROJECT_ID,
+      store: env.WAFFO_STORE_ID || STORE_ID,
+      storeId: env.WAFFO_STORE_ID || STORE_ID,
+      products: waffoProductMap(env),
+      publicSalesAllowed: true,
+    });
   }
   if (path === '/api/pay/plan') {
     const who = await buyerIdentity(request, env, false);
@@ -207,11 +246,11 @@ export async function handleSiteApi(request, env, ctx) {
     const origin = url.origin;
     const successUrl = `${origin}/api/pay/return?ref=${encodeURIComponent(orderRef)}`;
     await env.DB.prepare(`CREATE TABLE IF NOT EXISTS pay_orders (order_ref TEXT PRIMARY KEY, buyer_key TEXT NOT NULL, tier_id TEXT NOT NULL, product_id TEXT NOT NULL, amount_usd REAL NOT NULL, store_id TEXT NOT NULL, mode TEXT NOT NULL, status TEXT NOT NULL, provider_session TEXT, provider_order TEXT, created_at TEXT NOT NULL, granted_at TEXT)`).run();
-    await env.DB.prepare(`INSERT INTO pay_orders (order_ref, buyer_key, tier_id, product_id, amount_usd, store_id, mode, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?)`).bind(orderRef, who.key, tierId, tier.productId, tier.price, env.WAFFO_STORE_ID || STORE_ID, isTest ? 'test' : 'live', new Date().toISOString()).run();
+    const prodId = tierProductId(env, tierId, isTest);
+    await env.DB.prepare(`INSERT INTO pay_orders (order_ref, buyer_key, tier_id, product_id, amount_usd, store_id, mode, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?)`).bind(orderRef, who.key, tierId, prodId, tier.price, env.WAFFO_STORE_ID || STORE_ID, isTest ? 'test' : 'live', new Date().toISOString()).run();
 
     const probe = isProbeRequest(request);
     try {
-      const prodId = isTest ? tier.productId : tier.productId;
       const params = {
         productId: prodId,
         currency: 'USD',
@@ -224,7 +263,7 @@ export async function handleSiteApi(request, env, ctx) {
       const session = client.checkout.anonymous
         ? await client.checkout.anonymous.create(params)
         : await client.checkout.createSession(params);
-      const checkoutUrl = session.checkoutUrl || session.checkout_url || session.url;
+      const checkoutUrl = normalizeWaffoCheckoutUrl(session.checkoutUrl || session.checkout_url || session.url);
       const sessionId = session.sessionId || session.id || session.checkoutSessionId;
       await env.DB.prepare(`UPDATE pay_orders SET provider_session = ?, status = 'redirected' WHERE order_ref = ?`).bind(String(sessionId || ''), orderRef).run();
       const orderDigest = await orderIdDigest(String(sessionId || checkoutUrl));
@@ -266,12 +305,19 @@ export async function handleSiteApi(request, env, ctx) {
     let status = 'pending';
     if (order) {
       try {
-        const { client, isTest } = waffoClient(env, order.mode === 'test');
+        const storeId = env.WAFFO_STORE_ID || STORE_ID;
+        const who = await buyerIdentity(request, env, false);
+        const buyerOk = order.status === 'granted' || !who?.key || who.key === order.buyer_key;
+        const { client } = waffoClient(env, order.mode === 'test');
         const gql = `query($storeId: String!) { onetimeOrders(storeId: $storeId, limit: 50) { id productId status amount currency orderMerchantExternalId } }`;
-        const res = await client.graphql.query({ query: gql, variables: { storeId: env.WAFFO_STORE_ID || STORE_ID } }).catch(() => null);
+        const res = await client.graphql.query({ query: gql, variables: { storeId } }).catch(() => null);
         const list = res?.data?.onetimeOrders || res?.onetimeOrders || (Array.isArray(res) ? res : []);
         const match = (list || []).find((o) => o.orderMerchantExternalId === ref) || (order.provider_session && (list || []).find((o) => o.id === order.provider_session));
-        if (match && String(match.status).toUpperCase().match(/COMPLETED|PAID|SUCCESS|SUCCEEDED/)) {
+        const amountOk = match?.amount == null || Math.abs(Number(match.amount) - Number(order.amount_usd)) < 0.01;
+        const currencyOk = !match?.currency || String(match.currency).toUpperCase() === 'USD';
+        const productOk = !match?.productId || String(match.productId) === String(order.product_id);
+        const storeOk = !match?.storeId || String(match.storeId) === String(order.store_id || storeId);
+        if (match && buyerOk && amountOk && currencyOk && productOk && storeOk && String(match.status).toUpperCase().match(/COMPLETED|PAID|SUCCESS|SUCCEEDED/)) {
           const paidAmount = Number(match.amount || order.amount_usd);
           await grantOrder(env, order, match.id, paidAmount);
           await recordCheckoutCompletedOnce(env, order, paidAmount);
