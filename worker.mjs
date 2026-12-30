@@ -197,6 +197,7 @@ async function retainedStyle(request, response, env, ctx) {
 }
 
 import { handleSiteApi } from './backend/pay-credits.mjs';
+import { handleShipsiteAuth } from './lib/shipsite-auth.mjs';
 
 export default {
   async fetch(request, env, ctx) {
@@ -204,6 +205,10 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform-owned auth (Google sign-in through the shared bridge). It owns
+    // /api/auth/* when the bridge bindings are present and returns null otherwise.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
     // Site API (/api/*) is answered by the site's own backend module before
     // the assets layer; the assets layer would serve it as a 404 HTML page.
     if (new URL(request.url).pathname.startsWith("/api")) {

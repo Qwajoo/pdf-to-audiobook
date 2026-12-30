@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { SiteEvents } from "@/components/SiteEvents";
+import { AccountArea } from "@/components/AccountArea";
 
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const pathname = usePathname();
@@ -28,6 +29,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         </nav>
         <div className="site-header-end">
           <Link href="/#tool" className="ss-secondary ss-btn">Open the converter</Link>
+          <AccountArea pricingHref="/pricing/" />
         </div>
       </div>
       <SiteEvents />

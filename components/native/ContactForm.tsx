@@ -31,7 +31,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="ss-form" onSubmit={onSubmit}>
+    <form className="ss-form" data-shipsite-contact onSubmit={onSubmit}>
       <div className="ss-field">
         <label htmlFor="cf-name">Name</label>
         <input id="cf-name" name="name" type="text" autoComplete="name" />

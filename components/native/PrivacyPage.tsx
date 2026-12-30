@@ -1,8 +1,17 @@
-import SimplePage from "./SimplePage";
+import type { SiteConfig } from "@/lib/site-config";
+import PageShell from "./PageShell";
+import CopySections from "./CopySections";
 
-export default function PrivacyPage(props: {
+export default function PrivacyPage({
+  content,
+  config,
+}: {
   content: unknown;
-  config: import("@/lib/site-config").SiteConfig;
+  config: SiteConfig;
 }) {
-  return <SimplePage {...props} />;
+  return (
+    <PageShell config={config}>
+      <CopySections content={content} />
+    </PageShell>
+  );
 }
