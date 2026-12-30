@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Open a PDF or EPUB",
-          "body": "Choose a PDF with an existing text layer or an unprotected EPUB file. The converter reads the text and chapter structure locally in your browser, so even a long document stays under your control and opens straight into a working draft."
+          "body": "Choose a PDF with an existing text layer or an unprotected EPUB file. The converter reads the text and chapter structure locally in your browser, so even a long document stays under your control and opens straight into a working draft. Starting from an EPUB? The [EPUB to audiobook converter](/epub-to-audiobook/) is preset for it."
         },
         {
           "title": "Clean page noise automatically",

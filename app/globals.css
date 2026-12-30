@@ -62,6 +62,18 @@ a { color: var(--teal); }
   color: #f6f3ee;
 }
 
+.site-header .site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.site-header .site-nav-link {
+  padding: 0.5rem 0;
+  text-underline-offset: 4px;
+}
+
 .site-header a,
 .site-header .site-nav-link {
   color: #f6f3ee;

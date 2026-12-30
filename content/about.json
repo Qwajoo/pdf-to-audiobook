@@ -2,7 +2,7 @@
   "title": "PDF to Audiobook — About",
   "description": "About PDF to Audiobook: an independent site that cleans PDF and EPUB text and turns chapters into audiobooks, with a local in-browser workflow.",
   "h1": "About PDF to Audiobook",
-  "heroText": "PDF to Audiobook is an independent tool for turning books you own into clean, chaptered audio. It is built for readers who want a straightforward EPUB to audiobook or PDF conversion without manual cleanup of every page.",
+  "heroText": "PDF to Audiobook is an independent tool for turning books you own into clean, chaptered audio. It is built for readers who want a straightforward [EPUB to audiobook](/epub-to-audiobook/) or PDF conversion without manual cleanup of every page.",
   "ctas": [
     {
       "label": "Try the converter",

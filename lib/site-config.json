@@ -266,12 +266,27 @@
       "copyContractRef": "copy:eb3b76b3996abf0f85202409bc100b3e99def95bc57d8f98cc1862daecff7281",
       "verdict": "not_applicable",
       "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/epub-to-audiobook/",
+      "contentKey": "epub-to-audiobook",
+      "role": "tool_variant",
+      "title": "EPUB to Audiobook Converter — Free Preview & MP3/M4B",
+      "description": "Convert a DRM-free EPUB to audiobook audio in your browser. Chapters split automatically, headers and footnotes cleaned, listen free, export MP3 or chapter-marked M4B.",
+      "index": true,
+      "navLabel": "EPUB to Audiobook",
+      "lastModified": "2026-12-30",
+      "canonical": "/epub-to-audiobook/"
     }
   ],
   "nav": [
     {
       "label": "Converter",
       "href": "/"
+    },
+    {
+      "label": "EPUB to Audiobook",
+      "href": "/epub-to-audiobook/"
     },
     {
       "label": "Pricing",
@@ -1128,6 +1143,10 @@
         {
           "label": "PDF to Audiobook",
           "href": "/"
+        },
+        {
+          "label": "EPUB to Audiobook",
+          "href": "/epub-to-audiobook/"
         },
         {
           "label": "One-time credit packs",

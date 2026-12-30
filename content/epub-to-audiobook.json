@@ -1,0 +1,82 @@
+{
+  "title": "EPUB to Audiobook Converter — Free Preview & MP3/M4B",
+  "description": "Convert a DRM-free EPUB to audiobook audio in your browser. Chapters split automatically, headers and footnotes cleaned, listen free, export MP3 or chapter-marked M4B.",
+  "h1": "EPUB to Audiobook Converter",
+  "heroText": "Drop a DRM-free EPUB below and this page's workbench parses its chapters, cleans headers, footnotes and hyphenation, and plays a free neural preview of the first chapters — all locally in your browser, no sign-up. Full-book narration and MP3 or M4B export unlock with one-time credits.",
+  "ctas": [
+    {
+      "label": "Convert your EPUB",
+      "href": "/epub-to-audiobook/",
+      "primary": true
+    },
+    {
+      "label": "See credit packs",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Convert a PDF instead",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "workbench",
+      "title": "The converter, preset for EPUB",
+      "body": "This is the same first-screen workbench as the homepage, preset here to accept a DRM-free EPUB file. Your book is parsed locally in the browser — the spine and table of contents never leave your device — and the preview needs no account."
+    },
+    {
+      "id": "chapters",
+      "title": "Why EPUB detects chapters better than PDF",
+      "body": "A PDF is a stack of pages, so chapter boundaries have to be guessed from layout. An EPUB is structured: the spine defines the reading order and the table of contents maps directly onto the chapter tree. That structure is shown before narration starts, so you can verify the split is right before any credits are spent. Scanned or image-heavy files without a text layer still cannot be narrated, and no OCR is offered."
+    },
+    {
+      "id": "cleaning",
+      "title": "The cleaning preview, with a diff you can check",
+      "body": "Before anything is narrated, the workbench removes what breaks listening: repeated running headers and footers, footnote blocks, and broken end-of-line hyphenation that splits words mid-sentence. You see the original beside the cleaned text with what was removed highlighted, and each removal can be restored individually if a rule catches a line that was actually prose.",
+      "items": [
+        {
+          "title": "Sample: what gets removed from an EPUB chapter",
+          "body": "Removed: the repeated running header \"CHAPTER THREE — THE LONG ROAD\" at the top of every page, three footnote markers with their footnote block at the chapter end, and a hyphenated line break in \"mean-while\" that becomes one flowing word. Restorable item by item in the diff view."
+        }
+      ]
+    },
+    {
+      "id": "preview",
+      "title": "Free preview of the first chapters",
+      "body": "The first 1–2 chapters are narrated free, in your browser, using the same local neural voice and the same speed options as the paid export — the preview is generated live from the same model, not a pre-recorded sample. The free preview completes with a friendly progress indication and makes no promise about synthesis speed; speed on full books is what the paid lane handles."
+    },
+    {
+      "id": "export",
+      "title": "Full-book narration and export with credits",
+      "body": "Full-book narration is unlocked by one-time credit packs that never expire and can be stacked. Credits are spent on the text you narrate. The export runs on your own device and gives you chaptered MP3 files named in order, or an M4B with chapter bookmarks and your book's cover and metadata embedded — title, author and cover art from the EPUB are carried into the export, and the file opens with jumpable chapters in players like Apple Books and VLC."
+    },
+    {
+      "id": "drm",
+      "title": "The DRM boundary, plainly",
+      "body": "DRM-protected EPUBs cannot be converted here. DRM removal is not offered, and protected files are rejected with an explanation rather than a broken export. Any EPUB you can open freely — purchased DRM-free, borrowed DRM-free, or public domain — works. For scanned PDFs there is no text layer to read, so those need OCR that this tool does not provide; try the [PDF converter](/) for text-based PDFs instead."
+    },
+    {
+      "id": "start",
+      "title": "Ready to listen?",
+      "body": "Scroll back to the workbench, drop your DRM-free EPUB, and check the chapter tree and cleaning diff yourself. The preview is free and local — convert your EPUB now on this page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What about DRM-protected EPUB files?",
+      "answer": "They cannot be converted. This tool does not remove DRM and never will, so a protected file is rejected at upload with an explanation. Books you legitimately hold without DRM — including public-domain EPUBs — work normally."
+    },
+    {
+      "question": "How accurate is the chapter splitting?",
+      "answer": "Because the EPUB spine and table of contents map directly to chapter boundaries, the split is usually exact rather than guessed from page layout. The chapter tree is shown before narration, so you can confirm or spot a stray section before spending credits."
+    },
+    {
+      "question": "Should I choose M4B or MP3?",
+      "answer": "M4B if your player supports chapter bookmarks — Apple Books and VLC do — because you get one file with jumpable chapters and embedded cover. MP3 if you want maximum compatibility or separate per-chapter files. The trade-offs are compared in more depth in our MP3 vs M4B guide."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The browser downloads the narration model on first use, and synthesis falls back to a smaller mobile build — expect slower local synthesis and a longer full-book run than on a desktop, with progress shown so you can leave the tab and return."
+    }
+  ]
+}
