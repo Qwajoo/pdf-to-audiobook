@@ -1,83 +1,119 @@
 "use client";
 
 import { useEffect } from "react";
-import siteConfig from "@/lib/site-config.json";
+import { siteConfig } from "@/lib/site-config";
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
+    clarity?: {
+      (...args: unknown[]): void;
+      q?: unknown[];
+    };
   }
 }
 
-/**
- * Loads the owner's configured analytics tags in production builds only.
- * Renders nothing; every script is appended once to document.head in an effect.
- */
-export default function AnalyticsTags() {
+function hasScript(src: string): boolean {
+  return Array.from(document.head.querySelectorAll("script[src]")).some(
+    (el) => el.getAttribute("src") === src,
+  );
+}
+
+function appendScript(src: string, attributes?: Record<string, string>): void {
+  if (hasScript(src)) return;
+  const script = document.createElement("script");
+  script.src = src;
+  script.async = true;
+  script.defer = true;
+  for (const [name, value] of Object.entries(attributes ?? {})) {
+    script.setAttribute(name, value);
+  }
+  document.head.appendChild(script);
+}
+
+export function AnalyticsTags() {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
-    const tags = siteConfig.analyticsTags;
+    const tags = siteConfig.analyticsTags as
+      | {
+          ga4?: string;
+          clarity?: string;
+          gtm?: string;
+          cloudflare?: string;
+          plausible?: { src?: string; domain?: string };
+        }
+      | undefined;
     if (!tags) return;
 
-    const mountScript = (key: string, src: string, attrs?: Record<string, string>) => {
-      if (document.querySelector(`script[data-shipsite-analytics="${key}"]`)) return;
-      if (document.querySelector(`script[src="${src}"]`)) return;
-      const script = document.createElement("script");
-      script.src = src;
-      script.async = true;
-      script.setAttribute("data-shipsite-analytics", key);
-      for (const [name, value] of Object.entries(attrs ?? {})) {
-        script.setAttribute(name, value);
+    try {
+      const ga4 = typeof tags.ga4 === "string" ? tags.ga4.trim() : "";
+      const ga4Src = `https://www.googletagmanager.com/gtag/js?id=${ga4}`;
+      if (ga4 && !hasScript(ga4Src)) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer!.push(arguments);
+        };
+        window.gtag("js", new Date());
+        window.gtag("config", ga4);
+        appendScript(ga4Src);
       }
-      document.head.appendChild(script);
-    };
-
-    if (tags.ga4) {
-      const ga4 = tags.ga4;
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = window.gtag || function () {
-        window.dataLayer?.push(arguments);
-      };
-      window.gtag("js", new Date());
-      window.gtag("config", ga4);
-      mountScript("ga4", `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`);
+    } catch {
+      // Analytics must never block page use.
     }
 
-    if (tags.clarity) {
-      const clarityId = tags.clarity;
-      window.clarity = window.clarity || function () {
-        (window.clarity!.q = window.clarity!.q || []).push(arguments);
-      };
-      mountScript("clarity", `https://www.clarity.ms/tag/${encodeURIComponent(clarityId)}`);
+    try {
+      const clarityId = typeof tags.clarity === "string" ? tags.clarity.trim() : "";
+      const claritySrc = `https://www.clarity.ms/tag/${clarityId}`;
+      if (clarityId && !hasScript(claritySrc)) {
+        window.clarity =
+          window.clarity ||
+          function () {
+            (window.clarity!.q = window.clarity!.q || []).push(arguments);
+          };
+        appendScript(claritySrc);
+      }
+    } catch {
+      // Analytics must never block page use.
     }
 
-    if ("gtm" in tags && typeof (tags as { gtm?: string }).gtm === "string" && (tags as { gtm?: string }).gtm) {
-      const gtm = (tags as { gtm: string }).gtm;
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-      mountScript("gtm", `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtm)}`);
+    try {
+      const gtm = typeof tags.gtm === "string" ? tags.gtm.trim() : "";
+      const gtmSrc = `https://www.googletagmanager.com/gtm.js?id=${gtm}`;
+      if (gtm && !hasScript(gtmSrc)) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+        appendScript(gtmSrc);
+      }
+    } catch {
+      // Analytics must never block page use.
     }
 
-    if ("cloudflare" in tags && typeof (tags as { cloudflare?: string }).cloudflare === "string" && (tags as { cloudflare?: string }).cloudflare) {
-      const token = (tags as { cloudflare: string }).cloudflare;
-      mountScript("cloudflare", "https://static.cloudflareinsights.com/beacon.min.js", {
-        "data-cf-beacon": JSON.stringify({ token }),
-      });
+    try {
+      const cfToken = typeof tags.cloudflare === "string" ? tags.cloudflare.trim() : "";
+      const cfSrc = "https://static.cloudflareinsights.com/beacon.min.js";
+      if (cfToken && !hasScript(cfSrc)) {
+        appendScript(cfSrc, { "data-cf-beacon": JSON.stringify({ token: cfToken }) });
+      }
+    } catch {
+      // Analytics must never block page use.
     }
 
-    if ("plausible" in tags && tags.plausible && typeof tags.plausible === "object") {
-      const plausible = tags.plausible as { src?: string; domain?: string };
-      try {
-        if (plausible.src && new URL(plausible.src).protocol === "https:" && plausible.domain) {
-          mountScript("plausible", plausible.src, { "data-domain": plausible.domain });
+    try {
+      const plausibleSrc = tags.plausible?.src;
+      if (typeof plausibleSrc === "string" && plausibleSrc.trim()) {
+        const url = new URL(plausibleSrc);
+        if (url.protocol === "https:") {
+          const domain = tags.plausible?.domain || url.hostname;
+          appendScript(plausibleSrc, { "data-domain": domain });
         }
-      } catch {
-        // Invalid Plausible URL: skip.
       }
+    } catch {
+      // Skip invalid Plausible URLs; analytics must never block page use.
     }
   }, []);
 
   return null;
 }
+
+export default AnalyticsTags;
