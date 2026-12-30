@@ -54,6 +54,7 @@ export default function HomePage({
         <section className="ss-hero ss-lines" id="tool">
           <div className="ss-hero-head">
             <h1>{h1}</h1>
+            <p className="ss-hero-hint">Drop a PDF or EPUB below — or load the sample — and press Convert to hear chapter 1 free.</p>
           </div>
           <div className="ss-hero-tool">
             <ToolClient ui={ui ?? {}} />

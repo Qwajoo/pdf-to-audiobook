@@ -1,5 +1,6 @@
 "use client";
 
+import { encodeM4b } from "@/lib/tool/m4b";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   buildFromPages,
@@ -96,6 +97,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const ttsRef = useRef<any>(null);
   const synthed = useRef<Set<number>>(new Set());
+  const paidRunsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     fetch("/api/credits").then((r) => r.ok ? r.json() : null).then((j) => {
@@ -273,6 +275,52 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
     setBusyExport(null);
   }, [audio, chapterVoice, consume, out, t]);
 
+  const exportM4b = useCallback(async () => {
+    if (!out) return;
+    setBusyExport("m4b");
+    setError(null);
+    const runKey = `m4b:${out.chapters.map((c) => c.text.length).join(",")}`;
+    try {
+      const kbps = Number((document.getElementById("bitrate") as HTMLSelectElement)?.value ?? "128");
+      const paidAll = paidRunsRef.current.has(runKey);
+      const blobs: Uint8Array[] = [];
+      const marks: { title: string; startMs: number; endMs: number }[] = [];
+      let ms = 0;
+      for (let i = 0; i < out.chapters.length; i++) {
+        if (i >= FREE_CHAPTERS && !paidAll && !synthed.current.has(i)) {
+          if (!(await consume(Math.ceil(out.chapters[i].text.length / CHARS_PER_CREDIT)))) { setBusyExport(null); return; }
+          paidRunsRef.current.add(runKey);
+        }
+        if (!ttsRef.current) ttsRef.current = await loadTTS();
+        setSynthProgress(`${i + 1}/${out.chapters.length}`);
+        const samples = await synthesize(ttsRef.current, out.chapters[i].text, chapterVoice(i), Number(rateRef.current?.value ?? "1"));
+        synthed.current.add(i);
+        const blob = await encodeMp3(samples, kbps);
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        const durMs = Math.max(1000, Math.round((samples.length / 24000) * 1000));
+        marks.push({ title: out.chapters[i].title, startMs: ms, endMs: ms + durMs });
+        ms += durMs;
+        blobs.push(bytes);
+      }
+      setSynthProgress(null);
+      const total = blobs.reduce((n, x) => n + x.byteLength, 0);
+      const merged = new Uint8Array(total);
+      let off = 0;
+      for (const x of blobs) { merged.set(x, off); off += x.byteLength; }
+      const url = URL.createObjectURL(encodeM4b(merged, marks, src?.title ?? "Audiobook"));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${slug(src?.title ?? "audiobook")}.m4b`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      paidRunsRef.current.delete(runKey);
+    } catch {
+      setSynthProgress(null);
+      setError(t("toolErrorExport", "The export failed before finishing. Your draft is untouched — try again."));
+    }
+    setBusyExport(null);
+  }, [chapterVoice, consume, out, src, t]);
+
   const exportZip = useCallback(async () => {
     if (!out) return;
     setBusyExport("zip");
@@ -386,8 +434,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
           </div>
         </div>
 
-        <div className="ss-result" data-tool-output="" data-state={runState}>
-          <div className="ss-action">
+        <div className="ss-action">
             <button
               type="button"
               className="ss-primary"
@@ -398,6 +445,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
               {runLabel}
             </button>
           </div>
+        <div className="ss-result" data-tool-output="" data-state={runState}>
           {runState === "idle" && <p className="ss-tool-idle">{t("toolStatusIdle", "No document yet. The result appears here after you run the cleaner.")}</p>}
           {runState === "working" && (
             <div>
@@ -498,6 +546,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
                 <button type="button" className="ss-secondary" aria-busy={busyExport === "zip" || undefined} onClick={() => void exportZip()}>
                   {busyExport === "zip" ? `Preparing ${synthProgress ?? ""}…` : t("toolDownloadFull", "Download full audiobook (ZIP of MP3s)")}
                 </button>
+                <button type="button" className="ss-secondary" aria-busy={busyExport === "m4b" || undefined} onClick={() => void exportM4b()}>Download M4B</button>
                 {typeof credits === "number" && credits > 0 && <span className="ss-credits-note">{credits.toLocaleString("en-US")} credits left</span>}
               </div>
               {limit && (

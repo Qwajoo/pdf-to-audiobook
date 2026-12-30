@@ -108,11 +108,6 @@ export default function PricingPage({
             {comparison.body ? <div className="ss-prose"><p>{renderCopy(comparison.body)}</p></div> : null}
             {comparison.table?.rows?.length ? (
               <div className="ss-table-wrap">
-                {comparison.table.lastCheckedAt ? (
-                  <p className="ss-table-note">
-                    Last checked <time dateTime={comparison.table.lastCheckedAt}>{comparison.table.lastCheckedAt}</time>
-                  </p>
-                ) : null}
                 <table className="ss-table">
                   {comparison.table.caption ? <caption>{comparison.table.caption}</caption> : null}
                   {comparison.table.columns?.length ? (

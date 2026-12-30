@@ -45,14 +45,28 @@ function patchVoiceFetch() {
 
 export async function loadTTS(onStatus?: (msg: string) => void): Promise<Kokoro> {
   patchVoiceFetch();
-  const mod: any = await import(/* webpackIgnore: true */ CDN);
-  const webgpu = typeof navigator !== "undefined" && "gpu" in navigator;
+  let mod: any;
+  try {
+    mod = await import(/* webpackIgnore: true */ CDN);
+  } catch {
+    throw new Error("The speech script could not load from the network. Check your connection and try again.");
+  }
+  if (!mod?.KokoroTTS?.from_pretrained) {
+    throw new Error("The speech script loaded but its speech runtime is missing. Reload the page and try again.");
+  }
+  let webgpu = false;
+  if (typeof navigator !== "undefined" && "gpu" in navigator) {
+    try { webgpu = Boolean(await (navigator as any).gpu.requestAdapter()); } catch { webgpu = false; }
+  }
   onStatus?.("Loading the voice model…");
-  const tts = await mod.KokoroTTS.from_pretrained(MODEL, {
-    dtype: "q8",
-    device: webgpu ? "webgpu" : "wasm",
-  });
-  return tts;
+  try {
+    return await mod.KokoroTTS.from_pretrained(MODEL, { dtype: "q8", device: webgpu ? "webgpu" : "wasm" });
+  } catch (err) {
+    if (webgpu) {
+      try { return await mod.KokoroTTS.from_pretrained(MODEL, { dtype: "q8", device: "wasm" }); } catch {}
+    }
+    throw new Error("The local voice model or WebAssembly runtime could not load. Check your connection (model weights download once) and retry.");
+  }
 }
 
 function chunkText(text: string, max = 300): string[] {

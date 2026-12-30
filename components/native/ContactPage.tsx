@@ -13,10 +13,6 @@ export default function ContactPage({
   return (
     <PageShell config={config}>
       <DocPage content={content} />
-      <p className="shell">
-        Email us directly at{" "}
-        <a href="mailto:hello@pdf-to-audiobook.com">hello@pdf-to-audiobook.com</a>, or use the form below.
-      </p>
       <ContactForm />
     </PageShell>
   );

@@ -1,89 +1,80 @@
 import type { SiteConfig } from "@/lib/site-config";
 import PageShell from "./PageShell";
+import ToolClient from "./ToolClient";
 import { renderCopy } from "./prose";
 
 type Cta = { label: string; href: string; primary?: boolean };
+type Item = { title?: string; body?: string };
 type Section = {
   id: string;
   title?: string;
+  heading?: string;
   body?: string;
-  items?: { title?: string; body: string }[];
+  paragraphs?: string[];
+  items?: Item[];
+  table?: { caption?: string; columns?: string[]; rows?: (string | number)[][] };
 };
+type FaqItem = { question: string; answer: string };
 
-export default function EpubToAudiobookPage({
-  content,
-  config,
-}: {
-  content: unknown;
-  config: SiteConfig;
-}) {
-  const c = content as {
-    h1?: string;
-    title?: string;
-    heroText?: string;
-    ctas?: Cta[];
-    sections?: Section[];
-    faq?: { question: string; answer: string }[];
-  };
-  const h1 = c.h1 ?? c.title;
+function Table({ t }: { t: NonNullable<Section["table"]> }) {
+  return (
+    <div className="ss-scroll">
+      <table>
+        {t.caption ? <caption>{t.caption}</caption> : null}
+        {t.columns?.length ? <thead><tr>{t.columns.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead> : null}
+        {t.rows?.length ? <tbody>{t.rows.map((r, ri) => <tr key={ri}>{r.map((c, ci) => <td key={ci}>{String(c)}</td>)}</tr>)}</tbody> : null}
+      </table>
+    </div>
+  );
+}
 
+export default function EpubToAudiobookPage({ content, config }: { content: unknown; config: SiteConfig }) {
+  const c = content as { h1?: string; heroText?: string; ctas?: Cta[]; sections?: Section[]; faq?: FaqItem[] };
+  const primary = c.ctas?.find((x) => x.primary) ?? c.ctas?.[0];
   return (
     <PageShell config={config}>
-      <div className="ss-page">
-        <header className="ss-doc-head">
-          <h1>{h1}</h1>
-          {c.heroText ? <p className="ss-lede">{renderCopy(c.heroText)}</p> : null}
-          {c.ctas?.length ? (
-            <p className="ss-cta-row">
-              {c.ctas.map((cta) => (
-                <a
-                  key={cta.label}
-                  className={cta.primary ? "ss-primary" : "ss-secondary"}
-                  href={cta.href}
-                  data-shipsite-cta
-                >
-                  {cta.label}
-                </a>
-              ))}
-            </p>
-          ) : null}
-        </header>
+      <section id="tool" className="ss-hero-tool epub-hero">
+        <div className="ss-lines ss-hero-head">
+          <h1>{c.h1 ?? "EPUB to Audiobook Converter"}</h1>
+          <p className="ss-hero-hint">Drop an EPUB or PDF below — or load the editable sample — to clean, preview and export chaptered audio free.</p>
+        </div>
+        <div className="epub-tool-wrap">
+          <ToolClient ui={{}} />
+        </div>
+      </section>
 
-        {(c.sections ?? []).map((s) => (
-          <section key={s.id} id={s.id} className="ss-section">
-            {s.title ? <h2>{s.title}</h2> : null}
-            {s.body ? (
-              <div className="ss-prose">
-                <p>{renderCopy(s.body)}</p>
-              </div>
-            ) : null}
+      {(c.sections ?? []).map((s) => (
+        <section key={s.id} id={s.id} className="ss-section">
+          <div className="ss-section-inner">
+            <h2>{s.title ?? s.heading}</h2>
+            {s.body ? <p>{renderCopy(s.body)}</p> : null}
+            {s.paragraphs?.map((p, i) => <p key={i}>{renderCopy(p)}</p>)}
             {s.items?.length ? (
-              <dl className="ss-items">
-                {s.items.map((item) => (
-                  <div key={item.title ?? item.body.slice(0, 24)} className="ss-item">
-                    {item.title ? <dt>{renderCopy(item.title)}</dt> : null}
-                    <dd>{renderCopy(item.body)}</dd>
-                  </div>
-                ))}
-              </dl>
+              <ul>{s.items.map((it, i) => <li key={i}>{it.title ? <strong>{it.title}: </strong> : null}{it.body ? renderCopy(it.body) : null}</li>)}</ul>
             ) : null}
-          </section>
-        ))}
+            {s.table ? <Table t={s.table} /> : null}
+            {primary ? <p><a className="ss-btn ss-primary" href="#tool">Open the audiobook maker above</a></p> : null}
+          </div>
+        </section>
+      ))}
 
-        {c.faq?.length ? (
-          <section className="ss-section ss-faq">
+      {c.faq?.length ? (
+        <section id="faq" className="ss-section">
+          <div className="ss-section-inner">
             <h2>Frequently asked questions</h2>
-            <dl>
-              {c.faq.map((f) => (
-                <div key={f.question}>
-                  <dt>{f.question}</dt>
-                  <dd>{renderCopy(f.answer)}</dd>
-                </div>
-              ))}
+            <dl className="ss-faq">
+              {c.faq.map((f) => <div key={f.question} className="ss-faq-item"><dt>{f.question}</dt><dd>{renderCopy(f.answer)}</dd></div>)}
             </dl>
-          </section>
-        ) : null}
-      </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="ss-section ss-closing">
+        <div className="ss-section-inner ss-closing-inner">
+          <p>Ready to make your own chaptered audiobook? Add an EPUB or PDF and convert it right here.</p>
+          <p><a className="ss-btn ss-primary" href="#tool">Make an audiobook now</a></p>
+        </div>
+      </section>
     </PageShell>
   );
 }

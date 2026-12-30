@@ -20,6 +20,83 @@
   ],
   "sections": [
     {
+      "id": "audiobook-maker-workbench",
+      "title": "Audiobook maker workbench (upload or load a sample right here)",
+      "body": "Use this browser-based audiobook maker to parse PDF and EPUB locally, strip running headers, footers and footnotes, split chapters automatically, preview neural voices and export MP3 or chaptered M4B. Drop a DRM-free EPUB or PDF into the workbench above, or load the editable sample chapter to test cleaning and narration before touching your own file."
+    },
+    {
+      "id": "three-step-workflow",
+      "title": "The three-step workflow from document to audiobook",
+      "body": "Step 1: add your EPUB or PDF, or open the sample book. Step 2: review the cleaning preview — repeated headers, page numbers and footnote blocks are marked so you can keep or cut them — and split chapters. Step 3: choose one of the eight local neural voices, listen to the free preview of the opening chapters, then export MP3 or M4B."
+    },
+    {
+      "id": "cleaning-before-after",
+      "title": "Real before-and-after cleaning example",
+      "table": {
+        "caption": "Editable sample passage from Alice's Adventures in Wonderland",
+        "columns": [
+          "Passage element",
+          "Raw extracted text",
+          "Cleaned narration text"
+        ],
+        "rows": [
+          [
+            "Running header",
+            "CHAPTER IV. THE QUEEN'S CROQUET-GROUND 47",
+            "Removed from narration"
+          ],
+          [
+            "Page number",
+            "48",
+            "Removed from narration"
+          ],
+          [
+            "Hyphenated line break",
+            "croquet-\nground",
+            "Joined as croquet-ground"
+          ],
+          [
+            "Narration paragraph",
+            "Alice was not a bit hurt, and she jumped up on to her feet in a moment.",
+            "Kept verbatim and read aloud"
+          ]
+        ]
+      },
+      "body": "Compare raw PDF/EPUB extraction with the cleaned narration text in the live preview above; the same rules run on your own document."
+    },
+    {
+      "id": "chapter-split-bookmarks",
+      "title": "Chapter splitting and bookmark checks",
+      "body": "The audiobook maker detects chapter headings such as 'Chapter I', numbered parts and EPUB spine headings, and lists them in order. Check chapter titles and lengths in the chapter list before exporting: M4B writes these titles as chapter bookmarks so you can jump between chapters on your player."
+    },
+    {
+      "id": "mp3-vs-m4b",
+      "title": "MP3 vs chaptered M4B output",
+      "body": "MP3 is a universal audio stream that plays on every phone, car and browser, so chaptered MP3 exports arrive as one MP3 per chapter (packaged together for whole-book downloads). M4B is a single AAC/MP4-family audiobook container that carries chapter bookmarks, playback position memory and metadata in one file — ideal for audiobook apps and Apple Books. Choose MP3 for maximum compatibility and M4B for one-file chapter navigation."
+    },
+    {
+      "id": "troubleshooting-export",
+      "title": "Common audiobook maker problems and export fixes",
+      "items": [
+        {
+          "title": "A scanned PDF has no selectable text",
+          "body": "The parser reads text layers locally; if a PDF page is only an image, run OCR on the file first or paste the chapter text into the editor."
+        },
+        {
+          "title": "The voice script or model could not load",
+          "body": "Neural voices download from your browser on first use. Check your connection and press Play or Retry again — the file, edits and last result stay in place."
+        },
+        {
+          "title": "Export stopped part-way",
+          "body": "Keep the page open and press the export button again. Your file, chapter edits and last finished result are preserved, and a failed export does not charge credits a second time for the retry."
+        },
+        {
+          "title": "Headers or page numbers still read aloud",
+          "body": "Toggle the cleaning rules or click a marked line in the cleaning preview to restore or remove it, then preview chapter 1 again before exporting."
+        }
+      ]
+    },
+    {
       "id": "workbench",
       "title": "The converter, preset for EPUB",
       "body": "This is the same first-screen workbench as the homepage, preset here to accept a DRM-free EPUB file. Your book is parsed locally in the browser — the spine and table of contents never leave your device — and the preview needs no account."
