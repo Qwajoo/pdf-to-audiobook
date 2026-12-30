@@ -199,6 +199,7 @@ async function retainedStyle(request, response, env, ctx) {
 }
 
 import { handleSiteApi } from './backend/pay-credits.mjs';
+import { handleSiteEvents } from './backend/events.mjs';
 import { handleShipsiteAuth } from './lib/shipsite-auth.mjs';
 
 export default {
@@ -213,7 +214,16 @@ export default {
     if (authResponse) return authResponse;
     // Site API (/api/*) is answered by the site's own backend module before
     // the assets layer; the assets layer would serve it as a 404 HTML page.
-    if (new URL(request.url).pathname.startsWith("/api")) {
+    const apiPath = new URL(request.url).pathname;
+    if (apiPath.startsWith("/api")) {
+      if (apiPath === "/api/_site/events" || apiPath === "/api/_site/events/") {
+        const eventResponse = await handleSiteEvents(request, env, ctx);
+        const eventHeaders = new Headers(eventResponse.headers);
+        eventHeaders.set("X-Content-Type-Options", "nosniff");
+        eventHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+        if (env.CF_VERSION_METADATA?.id) eventHeaders.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+        return new Response(eventResponse.body, { status: eventResponse.status, statusText: eventResponse.statusText, headers: eventHeaders });
+      }
       const api = await handleSiteApi(request, env, ctx);
       if (api) {
         const apiHeaders = new Headers(api.headers);

@@ -1,4 +1,5 @@
 import { WaffoPancake, verifyWebhook } from '@waffo/pancake-ts';
+import { handleSiteEvents, isProbeRequest, orderIdDigest, recordServerEventSafe } from './events.mjs';
 
 export const CREDIT_TIERS = {
   'pack-1000': { tierId: 'pack-1000', productId: 'PROD_7kuvpcwovqIEohb6sS40SP', price: 9.9, credits: 1000, label: '1,000 Credits' },
@@ -22,7 +23,6 @@ async function ensureTables(env) {
   await env.DB.batch([
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, email TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', topic TEXT NOT NULL DEFAULT '', body TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')))`),
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS contacts (id TEXT PRIMARY KEY, email TEXT NOT NULL, subject TEXT NOT NULL DEFAULT '', message TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')))`),
-    env.DB.prepare(`CREATE TABLE IF NOT EXISTS shipsite_funnel_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL DEFAULT '', props TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL DEFAULT (datetime('now')))`),
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, email TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', topic TEXT NOT NULL DEFAULT '', message TEXT NOT NULL, path TEXT NOT NULL DEFAULT '', payload TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL DEFAULT (datetime('now')))`),
     env.DB.prepare(`ALTER TABLE shipsite_contact_messages ADD COLUMN path TEXT NOT NULL DEFAULT ''`),
     env.DB.prepare(`ALTER TABLE shipsite_contact_messages ADD COLUMN payload TEXT NOT NULL DEFAULT '{}'`),
@@ -116,13 +116,9 @@ export async function handleSiteApi(request, env, ctx) {
   }
 
 
-  // Events & analytics from kit
-  if (path === '/api/_site/events' && request.method === 'POST') {
-    await ensureTables(env);
-    const body = await request.json().catch(() => ({}));
-    const id = randomToken(12);
-    await env.DB.prepare(`INSERT INTO shipsite_funnel_events (id, name, path, props, created_at) VALUES (?, ?, ?, ?, ?)`).bind(id, String(body.name || 'event'), String(body.path || '/'), JSON.stringify(body.props || {}).slice(0, 4000), new Date().toISOString()).run().catch(() => null);
-    return json({ ok: true });
+  // First-party events: always shipsite_events (env.DB) via the shared helper.
+  if (path === '/api/_site/events') {
+    return handleSiteEvents(request, env, ctx);
   }
 
   if (path === '/api/contact' || path === '/api/contact/') {
@@ -213,6 +209,7 @@ export async function handleSiteApi(request, env, ctx) {
     await env.DB.prepare(`CREATE TABLE IF NOT EXISTS pay_orders (order_ref TEXT PRIMARY KEY, buyer_key TEXT NOT NULL, tier_id TEXT NOT NULL, product_id TEXT NOT NULL, amount_usd REAL NOT NULL, store_id TEXT NOT NULL, mode TEXT NOT NULL, status TEXT NOT NULL, provider_session TEXT, provider_order TEXT, created_at TEXT NOT NULL, granted_at TEXT)`).run();
     await env.DB.prepare(`INSERT INTO pay_orders (order_ref, buyer_key, tier_id, product_id, amount_usd, store_id, mode, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?)`).bind(orderRef, who.key, tierId, tier.productId, tier.price, env.WAFFO_STORE_ID || STORE_ID, isTest ? 'test' : 'live', new Date().toISOString()).run();
 
+    const probe = isProbeRequest(request);
     try {
       const prodId = isTest ? tier.productId : tier.productId;
       const params = {
@@ -221,8 +218,8 @@ export async function handleSiteApi(request, env, ctx) {
         orderMerchantExternalId: orderRef,
         successUrl,
         cancelUrl: `${origin}/pricing/?checkout=cancelled`,
-        orderMetadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || PROJECT_ID, shipsite_tier_id: tierId, order_ref: orderRef },
-        metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || PROJECT_ID, shipsite_tier_id: tierId, order_ref: orderRef },
+        orderMetadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || PROJECT_ID, shipsite_tier_id: tierId, order_ref: orderRef, ...(probe ? { probe: 1 } : {}) },
+        metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || PROJECT_ID, shipsite_tier_id: tierId, order_ref: orderRef, ...(probe ? { probe: 1 } : {}) },
       };
       const session = client.checkout.anonymous
         ? await client.checkout.anonymous.create(params)
@@ -230,6 +227,28 @@ export async function handleSiteApi(request, env, ctx) {
       const checkoutUrl = session.checkoutUrl || session.checkout_url || session.url;
       const sessionId = session.sessionId || session.id || session.checkoutSessionId;
       await env.DB.prepare(`UPDATE pay_orders SET provider_session = ?, status = 'redirected' WHERE order_ref = ?`).bind(String(sessionId || ''), orderRef).run();
+      const orderDigest = await orderIdDigest(String(sessionId || checkoutUrl));
+      const cookies = parseCookies(request);
+      const rawRef = url.searchParams.get('sfr') || cookies.shipsite_ref || '';
+      const ref = /^[0-9a-f]{16}$/.test(rawRef) ? rawRef : '';
+      const tagRe = /^[a-z0-9][a-z0-9_.-]{0,39}$/;
+      const offerParam = url.searchParams.get('offer') || '';
+      const variantParam = url.searchParams.get('variant') || '';
+      const momentParam = url.searchParams.get('moment') || '';
+      const checkoutProps = {
+        plan_id: tierId,
+        offer_id: tagRe.test(offerParam) ? offerParam : tierId,
+        order_id: orderDigest,
+        provider: 'waffo',
+        ...(tagRe.test(variantParam) ? { variant: variantParam } : {}),
+        ...(['wait', 'limit', 'result', 'export', 'return', 'page'].includes(momentParam) ? { moment: momentParam } : {}),
+        ...(ref ? { ref } : {}),
+        ...(isTest ? { test: true } : {}),
+      };
+      await ensureOrderEventColumns(env);
+      await env.DB.prepare(`UPDATE pay_orders SET event_order_id = ?, event_props = ? WHERE order_ref = ?`)
+        .bind(orderDigest, JSON.stringify(checkoutProps), orderRef).run();
+      await recordServerEventSafe(env, 'checkout_started', checkoutProps, { path: url.pathname, probe });
       const headers = { location: checkoutUrl };
       if (who.headers['set-cookie']) headers['set-cookie'] = who.headers['set-cookie'];
       if (url.searchParams.get('format') === 'json' || request.headers.get('accept')?.includes('application/json')) {
@@ -253,7 +272,9 @@ export async function handleSiteApi(request, env, ctx) {
         const list = res?.data?.onetimeOrders || res?.onetimeOrders || (Array.isArray(res) ? res : []);
         const match = (list || []).find((o) => o.orderMerchantExternalId === ref) || (order.provider_session && (list || []).find((o) => o.id === order.provider_session));
         if (match && String(match.status).toUpperCase().match(/COMPLETED|PAID|SUCCESS|SUCCEEDED/)) {
-          await grantOrder(env, order, match.id, Number(match.amount || order.amount_usd));
+          const paidAmount = Number(match.amount || order.amount_usd);
+          await grantOrder(env, order, match.id, paidAmount);
+          await recordCheckoutCompletedOnce(env, order, paidAmount);
           status = 'paid';
         } else {
           status = match ? String(match.status).toLowerCase() : 'pending';
@@ -282,7 +303,28 @@ export async function handleSiteApi(request, env, ctx) {
         const order = ref ? await env.DB.prepare(`SELECT * FROM pay_orders WHERE order_ref = ?`).bind(ref).first() : null;
         if (order) {
           const storeOk = !data.storeId || data.storeId === (env.WAFFO_STORE_ID || STORE_ID);
-          if (storeOk) await grantOrder(env, order, String(data.orderId || data.id || ref), Number(data.amount || data.total || order.amount_usd));
+          if (storeOk) {
+            const amount = Number(data.amount || data.total || order.amount_usd);
+            await recordCheckoutCompletedOnce(env, order, amount);
+            await grantOrder(env, order, String(data.orderId || data.id || ref), amount);
+          }
+        }
+      } else if (type.includes('refund')) {
+        const order = ref ? await env.DB.prepare(`SELECT * FROM pay_orders WHERE order_ref = ?`).bind(ref).first() : null;
+        if (order && order.status === 'granted') {
+          const storeOk = !data.storeId || data.storeId === (env.WAFFO_STORE_ID || STORE_ID);
+          const refundStatus = String(data.status || 'succeeded').toLowerCase();
+          if (storeOk && !/fail|pend|cancel/.test(refundStatus)) {
+            await ensureOrderEventColumns(env);
+            const claim = await env.DB.prepare(`UPDATE pay_orders SET refunded_at = ? WHERE order_ref = ? AND refunded_at IS NULL`)
+              .bind(new Date().toISOString(), order.order_ref).run();
+            if ((claim?.meta?.changes ?? 0) > 0) {
+              const props = { ...(parseStoredProps(order.event_props)), provider: 'waffo', order_id: order.event_order_id || '', tier: order.tier_id, amount_usd: Number(data.refundAmount || data.amount || order.amount_usd) };
+              if (!props.order_id && order.provider_session) props.order_id = await orderIdDigest(order.provider_session);
+              delete props.plan_id;
+              await recordServerEventSafe(env, 'refund', props, { path: '/api/pay/webhook', probe: Boolean(props.probe) });
+            }
+          }
         }
       }
       return json({ received: true });
@@ -298,14 +340,65 @@ export async function handleSiteApi(request, env, ctx) {
   return null;
 }
 
+let orderEventColsReady = false;
+function parseStoredProps(raw) {
+  try { const v = JSON.parse(raw || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch { return {}; }
+}
+async function ensureOrderEventColumns(env) {
+  if (orderEventColsReady) return;
+  await env.DB.prepare(`ALTER TABLE pay_orders ADD COLUMN event_order_id TEXT`).run().catch(() => null);
+  await env.DB.prepare(`ALTER TABLE pay_orders ADD COLUMN event_props TEXT`).run().catch(() => null);
+  await env.DB.prepare(`ALTER TABLE pay_orders ADD COLUMN checkout_completed_at TEXT`).run().catch(() => null);
+  await env.DB.prepare(`ALTER TABLE pay_orders ADD COLUMN refunded_at TEXT`).run().catch(() => null);
+  orderEventColsReady = true;
+}
+
+async function recordCheckoutCompletedOnce(env, order, paidAmount) {
+  await ensureOrderEventColumns(env);
+  const fresh = await env.DB.prepare(`SELECT checkout_completed_at FROM pay_orders WHERE order_ref = ?`).bind(order.order_ref).first().catch(() => null);
+  if (fresh?.checkout_completed_at) return;
+  const claim = await env.DB.prepare(`UPDATE pay_orders SET checkout_completed_at = ? WHERE order_ref = ? AND checkout_completed_at IS NULL`)
+    .bind(new Date().toISOString(), order.order_ref).run();
+  if ((claim?.meta?.changes ?? 0) === 0) return;
+  const saved = parseStoredProps(order.event_props);
+  const props = {
+    plan: order.tier_id,
+    amount_usd: Number(paidAmount || order.amount_usd),
+    provider: 'waffo',
+    order_id: order.event_order_id || (order.provider_session ? await orderIdDigest(order.provider_session) : ''),
+    ...(order.mode === 'test' ? { test: true } : {}),
+    ...(saved.offer_id ? { offer_id: saved.offer_id } : {}),
+    ...(saved.variant ? { variant: saved.variant } : {}),
+    ...(saved.moment ? { moment: saved.moment } : {}),
+    ...(saved.ref ? { ref: saved.ref } : {}),
+  };
+  await recordServerEventSafe(env, 'checkout_completed', props, { path: '/api/pay/webhook', probe: Boolean(saved.probe) });
+}
+
 async function grantOrder(env, order, providerOrderId, paidAmount) {
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS credit_usage (ref TEXT PRIMARY KEY, buyer_key TEXT NOT NULL, credits_used INTEGER NOT NULL, created_at TEXT NOT NULL)`).run();
-  const already = await env.DB.prepare(`SELECT status FROM pay_orders WHERE order_ref = ?`).bind(order.order_ref).first();
-  if (already?.status === 'granted') return;
+  await ensureOrderEventColumns(env);
   const credits = CREDIT_TIERS[order.tier_id]?.credits || 0;
   if (!credits) return;
+  const now = new Date().toISOString();
+  const claim = await env.DB.prepare(`UPDATE pay_orders SET status = 'granted', provider_order = ?, granted_at = ? WHERE order_ref = ? AND status != 'granted'`).bind(String(providerOrderId || ''), now, order.order_ref).run();
+  if ((claim?.meta?.changes ?? 0) === 0) return;
   const ledgerId = `led_${order.order_ref}`;
-  await env.DB.prepare(`INSERT OR IGNORE INTO credit_ledger (id, buyer_key, order_ref, tier_id, credits_total, credits_remaining, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(ledgerId, order.buyer_key, order.order_ref, order.tier_id, credits, credits, new Date().toISOString()).run();
-  await env.DB.prepare(`INSERT INTO credit_accounts (buyer_key, balance, updated_at) VALUES (?, ?, ?) ON CONFLICT(buyer_key) DO UPDATE SET balance = balance + excluded.balance, updated_at = excluded.updated_at`).bind(order.buyer_key, credits, new Date().toISOString()).run();
-  await env.DB.prepare(`UPDATE pay_orders SET status = 'granted', provider_order = ?, granted_at = ? WHERE order_ref = ?`).bind(String(providerOrderId || ''), new Date().toISOString(), order.order_ref).run();
+  await env.DB.prepare(`INSERT OR IGNORE INTO credit_ledger (id, buyer_key, order_ref, tier_id, credits_total, credits_remaining, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(ledgerId, order.buyer_key, order.order_ref, order.tier_id, credits, credits, now).run();
+  await env.DB.prepare(`INSERT INTO credit_accounts (buyer_key, balance, updated_at) VALUES (?, ?, ?) ON CONFLICT(buyer_key) DO UPDATE SET balance = balance + excluded.balance, updated_at = excluded.updated_at`).bind(order.buyer_key, credits, now).run();
+
+  const saved = parseStoredProps(order.event_props);
+  const orderDigest = order.event_order_id || (order.provider_session ? await orderIdDigest(order.provider_session) : '');
+  const purchaseProps = {
+    ...(saved.offer_id ? { offer_id: saved.offer_id } : {}),
+    ...(saved.variant ? { variant: saved.variant } : {}),
+    ...(saved.moment ? { moment: saved.moment } : {}),
+    ...(saved.ref ? { ref: saved.ref } : {}),
+    ...(order.mode === 'test' ? { test: true } : {}),
+    provider: 'waffo',
+    order_id: orderDigest,
+    tier: order.tier_id,
+    amount_usd: Number(paidAmount || order.amount_usd),
+  };
+  await recordServerEventSafe(env, 'purchase', purchaseProps, { path: '/api/pay/webhook', probe: Boolean(saved.probe) });
 }
