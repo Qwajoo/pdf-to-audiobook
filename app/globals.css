@@ -428,10 +428,10 @@ a { color: var(--teal); }
 .ss-primary:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 
 .ss-primary[aria-disabled="true"] {
-  background: var(--btn-nr);
-  border-color: var(--btn-nr-border);
-  color: var(--btn-nr-ink);
-  cursor: default;
+  background: var(--btn);
+  border-color: var(--btn-border);
+  color: var(--btn-ink);
+  cursor: pointer;
 }
 
 .ss-secondary {
