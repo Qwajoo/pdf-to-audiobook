@@ -1174,5 +1174,9 @@
       ]
     }
   ],
-  "footerNote": "PDF to Audiobook is an independent tool, not affiliated with any publisher, bookstore or audiobook player. Your documents and narration stay in your browser; convert only files you own or have permission to use."
+  "footerNote": "PDF to Audiobook is an independent tool, not affiliated with any publisher, bookstore or audiobook player. Your documents and narration stay in your browser; convert only files you own or have permission to use.",
+  "analyticsTags": {
+    "ga4": "G-LH2L9NMR5P",
+    "clarity": "100wu07uyyi"
+  }
 }
