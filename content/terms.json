@@ -13,8 +13,8 @@
   "sections": [
     {
       "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the service only on documents you own or are licensed to convert. You must not use PDF to Audiobook for unlawful material or to infringe copyright.",
+      "title": "Acceptable Use Policy",
+      "body": "Use the service only on documents you own or are licensed to convert. You must not use PDF to Audiobook for unlawful material or to infringe copyright. Text-to-speech synthesis on this site is powered by the open-weight Kokoro-82M model (onnx-community/Kokoro-82M-v1.0-ONNX via kokoro-js). Generating all six of the following categories of content is strictly prohibited: (1) adult, sexually explicit, pornographic, or NSFW content; (2) violence and graphic gore; (3) hate speech and harassment; (4) child sexual abuse or exploitation material (CSAM); (5) deepfakes, impersonation, or unauthorized voice cloning of real individuals; and (6) copyright, trademark, and intellectual property infringement.",
       "items": [
         {
           "title": "Prohibited conduct",
@@ -23,6 +23,18 @@
         {
           "title": "Your content responsibility",
           "body": "You retain rights in your source documents and are responsible for holding the permissions needed to create audiobook copies."
+        },
+        {
+          "title": "User Reporting Channel",
+          "body": "Users can report abusive or infringing generated audio by emailing hello@pdf-to-audiobook.com or submitting the [contact form](/contact/). Please include the audio or order reference and a short description of the suspected violation. Every report is acknowledged and reviewed within 48 hours."
+        },
+        {
+          "title": "Content Moderation",
+          "body": "The platform handles moderation through automated safety checks together with manual review of abuse reports and cloud narration jobs. In-browser preview synthesis runs locally on the user's device and preview audio stays on that device, whereas cloud narration and export jobs are subject to platform review. Content flagged by automated safety checks or reported through the user reporting channel is manually reviewed to confirm whether it violates this policy."
+        },
+        {
+          "title": "Enforcement Actions",
+          "body": "When a violation is confirmed, enforcement actions go beyond account suspension or termination and include deletion and removal of generated audio outputs, plus forfeiture and zeroing of remaining unused credit pack balances without refund. Where required by law, we also report illegal content, including child sexual abuse or exploitation material (CSAM), to relevant authorities and law-enforcement bodies. Refunds that apply where we are at fault rather than for user breach follow our [refund policy](/refund-policy/)."
         }
       ]
     },

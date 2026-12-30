@@ -14,7 +14,7 @@
     {
       "id": "how-it-works",
       "title": "How a result is made",
-      "body": "The tool reads the text layer of your PDF or DRM-free EPUB and cleans it automatically in your browser. You inspect the cleaning preview before listening.",
+      "body": "The tool reads the text layer of your PDF or DRM-free EPUB and cleans it automatically in your browser. You inspect the cleaning preview before listening. Text-to-speech synthesis is powered by the open-weight Kokoro-82M model (onnx-community/Kokoro-82M-v1.0-ONNX via kokoro-js), which provides fixed preset voices.",
       "items": [
         {
           "title": "Automatic cleanup",
@@ -41,7 +41,7 @@
         },
         {
           "title": "No DRM unlocking or voice imitation",
-          "body": "Files protected by DRM are not supported, and the tool offers preset neural narration rather than imitating a specific person's voice."
+          "body": "Files protected by DRM are not supported, and the tool offers preset Kokoro-82M narration rather than imitating a specific person's voice."
         }
       ]
     },

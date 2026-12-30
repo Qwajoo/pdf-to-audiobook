@@ -28,7 +28,7 @@
     {
       "id": "plans",
       "title": "Credit packs",
-      "body": "Choose the one-time pack that matches the length of the books you want to narrate. Every pack is a single charge with no recurring renewal.",
+      "body": "Choose the one-time pack that matches the length of the books you want to narrate. Every pack is a single charge with no recurring renewal. Text-to-speech synthesis is powered by the open-weight Kokoro-82M model (onnx-community/Kokoro-82M-v1.0-ONNX via kokoro-js), using fixed preset voices.",
       "items": [
         {
           "title": "1,000 Credits — $9.90 once",
