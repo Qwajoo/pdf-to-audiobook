@@ -28,7 +28,7 @@
     {
       "id": "plans",
       "title": "Credit packs",
-      "body": "Choose the one-time pack that matches the length of the books you want to narrate. Every pack is a single charge with no recurring renewal.",
+      "body": "Choose the one-time pack that matches the length of the books you want to narrate. Every pack is a single charge with no recurring renewal. Narration uses Kokoro-82M (onnx-community/Kokoro-82M-v1.0-ONNX, an open-weight 82M-parameter TTS model running via kokoro-js on ONNX Runtime Web / WebGPU & WebAssembly, with 8 preset voices). Paid credits unlock full-book MP3 and chaptered M4B export beyond the free two-chapter preview. Reproduce the voice quality free first: on the [home page](/), press \"Load sample book\" (Alice's Adventures in Wonderland sample) and listen before paying.",
       "items": [
         {
           "title": "1,000 Credits — $9.90 once",
@@ -104,8 +104,12 @@
   ],
   "faq": [
     {
-      "question": "Is PDF to Audiobook a subscription?",
-      "answer": "No. Credit packs are one-time purchases charged once at checkout. There is no recurring monthly fee and nothing to cancel after purchase. Your card is not billed again for the same pack."
+      "question": "Is PDF to Audiobook a subscription, and do I need to cancel?",
+      "answer": "No. Credit packs are one-time purchases charged once at checkout. There is no recurring monthly fee, no auto-renewal and nothing to cancel after purchase. Your card is not billed again for the same pack."
+    },
+    {
+      "question": "How do refunds work if a credit pack does not work for me?",
+      "answer": "Refunds are reviewed case by case under our Refund Policy: duplicate or mistaken charges are refunded once verified, and if a verified site fault prevents you from using purchased credits and we cannot fix it, unused credit value is eligible. Consumed credits are not refundable unless required by consumer law or caused by a verified service defect. Request a refund via the [refund page](/refund/) or hello@pdf-to-audiobook.com; approved refunds go back to your original payment method. Credits forfeited for breaching our [Terms](/terms/) acceptable use rules are not refunded."
     },
     {
       "question": "Can I try cleaning a PDF before paying?",

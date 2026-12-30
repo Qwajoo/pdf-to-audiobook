@@ -20,6 +20,7 @@ import {
   formatDuration,
 } from "@/lib/tool/tts";
 import { LimitCard, type PaywallOffer } from "@/components/Paywall";
+import { ReviewInvitation } from "@/components/ToolResults";
 
 export type ToolUi = Record<string, string>;
 
@@ -103,6 +104,8 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
     }).catch(() => {});
   }, []);
 
+  const [exportedDelivered, setExportedDelivered] = useState(false);
+
   const clean = useCallback((s: Src, footnote: string) => {
     setRunState("working");
     setError(null);
@@ -135,6 +138,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
     setSrc(s);
     setSampleNote(sample);
     setAudio(null);
+    setExportedDelivered(false);
     synthed.current = new Set();
     clean(s, footRef.current?.value ?? "strip");
   }, [clean, t]);
@@ -267,6 +271,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
       a.href = URL.createObjectURL(blob);
       a.download = `${slug(out.chapters[i].title)}-${i + 1}.mp3`;
       a.click();
+      setExportedDelivered(true);
     } catch (e) {
       setError(t("toolErrorExport", "The export failed before finishing. Your draft is untouched — try again."));
     }
@@ -298,6 +303,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
       a.href = URL.createObjectURL(blob);
       a.download = `${slug(src?.title ?? "audiobook")}.zip`;
       a.click();
+      setExportedDelivered(true);
     } catch (e) {
       setSynthProgress(null);
       setError(t("toolErrorExport", "The export failed before finishing. Your draft is untouched — try again."));
@@ -510,6 +516,15 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
                   workaround={t("payWorkaround", "Free: keep listening to the first 2 chapters here.")}
                 />
               )}
+              <ReviewInvitation
+                delivery={!src?.sample && (audio !== null || exportedDelivered) ? "own-delivered" : "pending"}
+                label="How did your audiobook turn out? Send us feedback"
+              >
+                <p>
+                  We read every note on cleaning accuracy, voice choice and export quality. Tell us what worked or what got in your way on our{" "}
+                  <a href="/contact/">contact page</a> or by email at hello@pdf-to-audiobook.com. Sending feedback is optional and never affects your credits or files.
+                </p>
+              </ReviewInvitation>
             </div>
           )}
         </div>
