@@ -55,6 +55,33 @@ p { text-wrap: pretty; }
 
 a { color: var(--teal); }
 
+/* ---------- chrome (site-header / site-footer) ---------- */
+
+.site-header {
+  background: #1d1713;
+  color: #f6f3ee;
+}
+
+.site-header a,
+.site-header .site-nav-link {
+  color: #f6f3ee;
+}
+
+.site-header .site-nav-link:hover,
+.site-header a:hover { color: #f0b64c; }
+
+.site-footer {
+  background: #1d1713;
+  color: #cfc8c0;
+}
+
+.site-footer a,
+.site-footer .site-footer-note a {
+  color: #e8e3db;
+}
+
+.site-footer a:hover { color: #ffffff; }
+
 /* ---------- chrome ---------- */
 
 .ss-chrome {

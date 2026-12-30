@@ -102,6 +102,17 @@ export async function handleSiteApi(request, env, ctx) {
   const path = url.pathname.replace(/\/+$/, '');
   if (!path.startsWith('/api')) return null;
 
+  // Sign-in config: the platform bridge answers these when its bindings exist
+  // (handleShipsiteAuth runs before us); until then answer directly so pages
+  // never see a 500.
+  if (path === '/api/auth/config' && request.method === 'GET') {
+    return json({ sign_in_ready: false, unified_broker: true, provider: 'google' });
+  }
+  if (path === '/api/auth/me' && request.method === 'GET') {
+    return json({ user: null });
+  }
+
+
   // Events & analytics from kit
   if (path === '/api/_site/events' && request.method === 'POST') {
     await ensureTables(env);
