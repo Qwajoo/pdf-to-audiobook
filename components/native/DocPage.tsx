@@ -90,13 +90,16 @@ function SectionBody({ s }: { s: DocSection }) {
               </thead>
             ) : null}
             <tbody>
-              {(s.table.rows ?? []).map((row, i) => (
+              {(s.table.rows ?? []).map((row, i) => {
+                const cells = Array.isArray(row) ? row : (row as { cells?: unknown[] }).cells ?? [];
+                return (
                 <tr key={i}>
-                  {row.map((cell, j) => (
+                  {cells.map((cell, j) => (
                     <td key={j}>{renderCopy(String(cell))}</td>
                   ))}
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

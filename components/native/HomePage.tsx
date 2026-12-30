@@ -174,9 +174,11 @@ function SectionTable({ table }: { table: SectionTableData }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((row, i) => (
+          {rows.map((row, i) => {
+            const cells = (Array.isArray(row) ? row : (row as { cells?: unknown[] }).cells ?? []) as string[];
+            return (
             <tr key={i}>
-              {row.map((cell, j) =>
+              {cells.map((cell, j) =>
                 j === 0 ? (
                   <th key={j} scope="row">
                     {cell}
@@ -186,7 +188,8 @@ function SectionTable({ table }: { table: SectionTableData }) {
                 )
               )}
             </tr>
-          ))}
+            );
+          })}
         </tbody>
       </table>
     </div>
