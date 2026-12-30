@@ -816,6 +816,34 @@ a { color: var(--teal); }
   .ss-action .ss-primary { width: 100%; }
 }
 
+/* First-screen tool visibility: dropzone and primary action in view. */
+.ss-hero-band { padding: 16px 0 22px; }
+.ss-hero-tool .ss-drop { min-block-size: 10rem; padding: 14px 12px; }
+.ss-hero-tool .ss-drop-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ss-inputs .ss-action { margin-block: 6px 10px; }
+.ss-inputs .ss-action .ss-primary {
+  min-block-size: 48px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  border-color: var(--btn-border);
+}
+.ss-inputs .ss-action .ss-primary:hover:not(:disabled) { background: var(--btn-hover); }
+
+@container (min-width: 64rem) {
+  .ss-hero-tool .ss-drop { min-block-size: 11rem; }
+}
+
+@media (max-width: 760px) {
+  .ss-hero-band { padding: 10px 0 14px; }
+  .ss-hero-band h1 { font-size: 23px; margin: 0; }
+  .ss-hero-band .ss-lede { font-size: 14px; line-height: 1.35; }
+  .ss-hero-tool .ss-drop { min-block-size: 8.5rem; padding: 12px 10px; gap: 6px; }
+  .ss-hero-tool .ss-drop-icon { display: none; }
+  .ss-inputs .ss-paste textarea { min-block-size: 3.5rem; }
+  .ss-tiny-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ss-tiny-fields .ss-field { min-width: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
