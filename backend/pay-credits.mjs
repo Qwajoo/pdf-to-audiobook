@@ -1,8 +1,8 @@
 import { WaffoPancake, verifyWebhook } from '@waffo/pancake-ts';
 
 export const CREDIT_TIERS = {
-  'pack-1000': { tierId: 'pack-1000', productId: 'PROD_1Oe0XKYQ9twMvsdQd92o03', altProductId: 'PROD_7kuvpcwovqIEohb6sS40SP', price: 9.9, credits: 1000, label: '1,000 Credits' },
-  'pack-2500': { tierId: 'pack-2500', productId: 'PROD_5aX5InOr3kLrrL2DhpjHUl', price: 19.9, credits: 2500, label: '2,500 Credits' },
+  'pack-1000': { tierId: 'pack-1000', productId: 'PROD_7kuvpcwovqIEohb6sS40SP', price: 9.9, credits: 1000, label: '1,000 Credits' },
+  'pack-2500': { tierId: 'pack-2500', productId: 'PROD_5sTHPLbyFDhL6d4Y5czQ8X', price: 19.9, credits: 2500, label: '2,500 Credits' },
 };
 const TIER_ALIASES = { 'credits-1000': 'pack-1000', 'credits-2500': 'pack-2500', 'pack-1000': 'pack-1000', 'pack-2500': 'pack-2500' };
 const STORE_ID = 'STO_4vGFcfQVPHTcv0zxwpLoFZ';
@@ -23,6 +23,9 @@ async function ensureTables(env) {
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, email TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', topic TEXT NOT NULL DEFAULT '', body TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')))`),
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS contacts (id TEXT PRIMARY KEY, email TEXT NOT NULL, subject TEXT NOT NULL DEFAULT '', message TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')))`),
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS shipsite_funnel_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL DEFAULT '', props TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL DEFAULT (datetime('now')))`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, email TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', topic TEXT NOT NULL DEFAULT '', message TEXT NOT NULL, path TEXT NOT NULL DEFAULT '', payload TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL DEFAULT (datetime('now')))`),
+    env.DB.prepare(`ALTER TABLE shipsite_contact_messages ADD COLUMN path TEXT NOT NULL DEFAULT ''`),
+    env.DB.prepare(`ALTER TABLE shipsite_contact_messages ADD COLUMN payload TEXT NOT NULL DEFAULT '{}'`),
   ]).catch(() => null);
 }
 
@@ -125,19 +128,23 @@ export async function handleSiteApi(request, env, ctx) {
   if (path === '/api/contact' || path === '/api/contact/') {
     if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
     await ensureTables(env);
-    const form = await request.formData().catch(() => null);
-    const data = form ? Object.fromEntries(form.entries()) : await request.json().catch(() => ({}));
+    const isJson = (request.headers.get('content-type') || '').includes('application/json');
+    const data = isJson ? (await request.json().catch(() => ({}))) : Object.fromEntries((await request.formData().catch(() => new FormData())).entries());
     const email = String(data.email || '').trim();
     const message = String(data.message || data.body || '').trim();
     const name = String(data.name || '').trim();
     const topic = String(data.topic || data.subject || 'General question').trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ ok: false, error: 'invalid_email', message: 'Enter a valid email address so we can reply.' }, 400);
     if (message.length < 10) return json({ ok: false, error: 'message_too_short', message: 'Write a little more detail (at least 10 characters).' }, 400);
-    const id = randomToken(16);
+    const msgId = `msg_${randomToken(8)}`;
     const now = new Date().toISOString();
-    await env.DB.prepare(`INSERT INTO messages (id, email, name, topic, body, created_at) VALUES (?, ?, ?, ?, ?, ?)`).bind(id, email, name, topic, message, now).run();
-    await env.DB.prepare(`INSERT INTO contacts (id, email, subject, message, created_at) VALUES (?, ?, ?, ?, ?)`).bind(id, email, topic, message, now).run();
-    return json({ ok: true, stored: true, id, message: 'Your message is stored. We reply to the email address you gave us.' });
+    const payload = JSON.stringify({ name, email, message, topic });
+    const pagePath = String(data.path || '/contact/').slice(0, 200);
+    await env.DB.prepare(`INSERT INTO messages (id, email, name, topic, body, created_at) VALUES (?, ?, ?, ?, ?, ?)`).bind(msgId, email, name, topic, message, now).run();
+    await env.DB.prepare(`INSERT INTO contacts (id, email, subject, message, created_at) VALUES (?, ?, ?, ?, ?)`).bind(msgId, email, topic, message, now).run();
+    await env.DB.prepare(`INSERT INTO shipsite_contact_messages (id, email, name, topic, message, path, payload, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(msgId, email, name, topic, message, pagePath, payload, now).run();
+    return json({ ok: true, stored: true, id: msgId, message: 'Your message is stored. We reply to the email address you gave us.' });
   }
 
   await ensureTables(env);
@@ -204,7 +211,7 @@ export async function handleSiteApi(request, env, ctx) {
     const origin = url.origin;
     const successUrl = `${origin}/api/pay/return?ref=${encodeURIComponent(orderRef)}`;
     await env.DB.prepare(`CREATE TABLE IF NOT EXISTS pay_orders (order_ref TEXT PRIMARY KEY, buyer_key TEXT NOT NULL, tier_id TEXT NOT NULL, product_id TEXT NOT NULL, amount_usd REAL NOT NULL, store_id TEXT NOT NULL, mode TEXT NOT NULL, status TEXT NOT NULL, provider_session TEXT, provider_order TEXT, created_at TEXT NOT NULL, granted_at TEXT)`).run();
-    await env.DB.prepare(`INSERT INTO pay_orders (order_ref, buyer_key, tier_id, product_id, amount_usd, store_id, mode, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?)`).bind(orderRef, who.key, tierId, tier.productId, tier.price, STORE_ID, isTest ? 'test' : 'live', new Date().toISOString()).run();
+    await env.DB.prepare(`INSERT INTO pay_orders (order_ref, buyer_key, tier_id, product_id, amount_usd, store_id, mode, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?)`).bind(orderRef, who.key, tierId, tier.productId, tier.price, env.WAFFO_STORE_ID || STORE_ID, isTest ? 'test' : 'live', new Date().toISOString()).run();
 
     try {
       const prodId = isTest ? tier.productId : tier.productId;
@@ -242,7 +249,7 @@ export async function handleSiteApi(request, env, ctx) {
       try {
         const { client, isTest } = waffoClient(env, order.mode === 'test');
         const gql = `query($storeId: String!) { onetimeOrders(storeId: $storeId, limit: 50) { id productId status amount currency orderMerchantExternalId } }`;
-        const res = await client.graphql.query({ query: gql, variables: { storeId: STORE_ID } }).catch(() => null);
+        const res = await client.graphql.query({ query: gql, variables: { storeId: env.WAFFO_STORE_ID || STORE_ID } }).catch(() => null);
         const list = res?.data?.onetimeOrders || res?.onetimeOrders || (Array.isArray(res) ? res : []);
         const match = (list || []).find((o) => o.orderMerchantExternalId === ref) || (order.provider_session && (list || []).find((o) => o.id === order.provider_session));
         if (match && String(match.status).toUpperCase().match(/COMPLETED|PAID|SUCCESS|SUCCEEDED/)) {
@@ -274,7 +281,7 @@ export async function handleSiteApi(request, env, ctx) {
       if (type === 'order.completed' || type === 'order.paid' || type === 'payment.succeeded') {
         const order = ref ? await env.DB.prepare(`SELECT * FROM pay_orders WHERE order_ref = ?`).bind(ref).first() : null;
         if (order) {
-          const storeOk = !data.storeId || data.storeId === STORE_ID;
+          const storeOk = !data.storeId || data.storeId === (env.WAFFO_STORE_ID || STORE_ID);
           if (storeOk) await grantOrder(env, order, String(data.orderId || data.id || ref), Number(data.amount || data.total || order.amount_usd));
         }
       }

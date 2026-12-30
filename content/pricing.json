@@ -9,14 +9,14 @@
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
-      "product": "credits-1000"
+      "product": "pack-1000"
     },
     {
       "label": "Buy 2,500 Credits",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "credits-2500"
+      "product": "pack-2500"
     },
     {
       "label": "Try the free converter",

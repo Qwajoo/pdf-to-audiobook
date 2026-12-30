@@ -391,6 +391,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
             <button
               type="button"
               className="ss-primary"
+              data-jtbd-action
               aria-disabled={hasInput ? undefined : "true"}
               onClick={() => { if (hasInput) { pasteRef.current?.value.trim() ? runPaste() : out ? clean(src!, footRef.current?.value ?? "strip") : src ? clean(src, footRef.current?.value ?? "strip") : fileRef.current?.click(); } else { onIdlePrimary(); } }}
             >
