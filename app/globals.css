@@ -70,6 +70,15 @@ a { color: var(--teal); }
 .site-header .site-nav-link:hover,
 .site-header a:hover { color: #f0b64c; }
 
+.site-header .ss-btn,
+.site-header a.ss-secondary.ss-btn {
+  color: #f6f3ee;
+  background: transparent;
+  border-color: #f6f3ee;
+}
+.site-header .ss-btn:hover,
+.site-header a.ss-secondary.ss-btn:hover { background: #2e2620; }
+
 .site-footer {
   background: #1d1713;
   color: #cfc8c0;
