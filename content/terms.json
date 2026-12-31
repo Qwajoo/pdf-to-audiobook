@@ -13,31 +13,39 @@
   "sections": [
     {
       "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the service only on documents you own or are licensed to convert. The following six categories of use are prohibited on PDF to Audiobook, and any of them may lead to moderation or enforcement action as described below.",
+      "title": "Acceptable Use Policy (AUP) & Content Standards",
+      "body": "Use the service only on documents you own or are licensed to convert. The following six categories of content and use are prohibited on PDF to Audiobook; additional prohibited uses follow them. Any breach may lead to moderation or enforcement action as described below.",
       "items": [
         {
-          "title": "1. Child sexual abuse material (CSAM) and child sexual exploitation and abuse (CSAE)",
+          "title": "1. Pornographic, sexually explicit or NSFW content",
+          "body": "You must not upload, convert, narrate or distribute adult, pornographic, sexually explicit or otherwise NSFW content, or content that is illegal, non-consensual or obscene."
+        },
+        {
+          "title": "2. Graphic violence, gore, or promotion of violence",
+          "body": "You must not use the service for graphic violence or gore, terrorist content, violent extremism, incitement to violence, or content that promotes or glorifies self-harm or suicide."
+        },
+        {
+          "title": "3. Hate speech, harassment, or incitement to hatred or discrimination",
+          "body": "You must not generate narration for hate speech, harassment of individuals or groups, incitement to hatred or discrimination, or defamatory material."
+        },
+        {
+          "title": "4. Child sexual abuse material (CSAM) and child sexual exploitation and abuse (CSAE)",
           "body": "You must never upload, convert, narrate or distribute child sexual abuse material or any content that sexually exploits or endangers children. Reports of CSAM are escalated immediately to law enforcement and, where required, to child-protection hotlines."
         },
         {
-          "title": "2. Terrorism, violent extremism and self-harm promotion",
-          "body": "You must not use the service for terrorist content, violent extremism, incitement to violence, or content that promotes or glorifies self-harm or suicide."
+          "title": "5. Deepfakes, impersonation, or unauthorized voice cloning of real individuals",
+          "body": "You must not create deepfakes, deceptive impersonations of real people or organisations, or clone or imitate the voice of an identifiable person without their authorization, such as to fake a statement or endorsement."
         },
         {
-          "title": "3. Hate speech, harassment, defamation and illegal sexual content",
-          "body": "You must not generate narration for hate speech, harassment of individuals or groups, defamatory material, or illegal and non-consensual sexual content."
+          "title": "6. Copyright, trademark, and DRM infringement",
+          "body": "You must not convert documents you have no rights or permission to use, infringe copyright or trademark in the source material or its names and branding, or circumvent DRM or other technical protection measures."
         },
         {
-          "title": "4. Fraud, deceptive impersonation and scams",
-          "body": "You must not use the service for fraud, scams, deceptive impersonation of real people or organisations, or to misrepresent generated narration as the real voice of an identifiable person, such as to fake a statement or endorsement."
+          "title": "7. Fraud, scams and deception",
+          "body": "You must not use the service for fraud or scams, or otherwise misrepresent generated narration as genuine human-made material in a way that deceives listeners."
         },
         {
-          "title": "5. Copyright infringement and DRM circumvention",
-          "body": "You must not convert documents you have no rights or permission to use, circumvent DRM or other technical protection measures, or otherwise infringe copyright in the source material."
-        },
-        {
-          "title": "6. Malware, phishing, control circumvention and unlawful activity",
+          "title": "8. Malware, phishing, control circumvention and unlawful activity",
           "body": "You must not upload malicious files, distribute malware or phishing content, bypass usage limits, payment checks or other service controls, or use the service for any unlawful activity."
         },
         {

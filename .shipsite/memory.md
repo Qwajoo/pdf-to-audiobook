@@ -17,6 +17,7 @@ _(none yet)_
 - 2026-12-29 · 收费与实现口径：本地 Kokoro-82M 浏览器合成 + 一次性积分包 $9.90/1,000 与 $19.90/2,500，积分永不过期、可叠加，绝不写 180 天或订阅；整本 MP3/ZIP/M4B 导出必须由服务端验权，免费层只放前两章试听与清洗预览。 — why: 站长拍板「保留收费，换实现方式」及冻结事实表；P26/P27/P38 要求付费导出真拦截且免费价值真实可用。 (from run_d89f5738-7de-design)
 
 ## Open issues
+- 2026-12-31 · Resolved: preview and production /api/pay/status both report keysBound=true (test on preview, live on production) with correct Waffo products; checkout URLs normalized to checkout.waffo.ai. The previously open payment-re — why: check_site_setup on this run showed keysBound=true in both environments; the earlier open issue blocked 2 QA rounds. (from run_8a306d55-fd4)
 - 2026-12-30 · QA keeps finding: commerce:site-payment-redirect: Preview /api/pay/status reports keysBound=false. Trace worker.mjs and imports to /api/pay/checkout and /api/pay/status. Both must use Waffo with PAYMENT_TEST_MERCHANT_ID  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_5f46d90c-e1c-infra-qa)
 
 ## Lessons
