@@ -28,7 +28,7 @@
     {
       "id": "plans",
       "title": "Credit packs",
-      "body": "Choose the one-time pack that matches the length of the books you want to narrate. Every pack is a single charge with no recurring renewal.",
+      "body": "Choose the one-time pack that matches the length of the books you want to narrate. Every pack is a single charge with no recurring renewal. Narration on every pack runs on the open-weights Kokoro-82M text-to-speech model (onnx-community/Kokoro-82M-v1.0-ONNX, via kokoro-js) locally in your browser through ONNX/WebAssembly — source documents are not uploaded to third-party text-to-speech APIs, and no voice cloning is used.",
       "items": [
         {
           "title": "1,000 Credits — $9.90 once",
@@ -110,6 +110,10 @@
     {
       "question": "Can I try cleaning a PDF before paying?",
       "answer": "Yes. The free in-browser preview on the [PDF to Audiobook home page](/) lets you clean headers, footers, page numbers and footnotes and inspect the result before spending anything. Paid credits are only needed for the larger narration allowance."
+    },
+    {
+      "question": "Which text-to-speech model generates the narration?",
+      "answer": "Narration uses Kokoro-82M, an open-weights text-to-speech model (onnx-community/Kokoro-82M-v1.0-ONNX, run via kokoro-js). It runs locally in your browser through ONNX/WebAssembly: source documents are not uploaded to third-party text-to-speech APIs, and the service does not clone voices."
     },
     {
       "question": "What happens if a file cannot be narrated?",
