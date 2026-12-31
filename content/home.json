@@ -17,6 +17,66 @@
   ],
   "sections": [
     {
+      "id": "best-way-to-convert-pdf-to-audiobook",
+      "title": "What is the best way to convert a PDF to an audiobook?",
+      "body": "The best way to convert a PDF to an audiobook is to clean the text layer of a text-based PDF (or a DRM-free EPUB) first, removing repeated headers, footers, page numbers, footnotes and line-break hyphens, and then split it into chapters. Narrate the cleaned chapters in order and export them as chaptered MP3 tracks or a bookmarked M4B file so playback skips by chapter rather than by page. This PDF to audiobook tool does that locally in the browser, with a free cleaning-diff preview and free first-2-chapters listening before one-time credit packs for full-book export.",
+      "paragraphs": [
+        "Worked example (a hypothetical arithmetic illustration with stated assumptions, not a measured benchmark): assume a 250-page text PDF repeats a 7-word running header on every page plus a page number counted as 1–2 spoken tokens, and narration runs at 150 spoken words per minute with one token counting as one spoken word."
+      ],
+      "table": {
+        "caption": "Before vs. after page-noise arithmetic for a hypothetical 250-page PDF",
+        "columns": [
+          "Element",
+          "Calculation",
+          "Result"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Running headers",
+              "250 pages × 7 header words",
+              "1,750 spoken words removed"
+            ],
+            "status": "working",
+            "recordKey": "example-header-tokens"
+          },
+          {
+            "cells": [
+              "Page numbers",
+              "250 pages × 1–2 page-number tokens",
+              "250–500 spoken tokens removed"
+            ],
+            "status": "working",
+            "recordKey": "example-pagenumber-tokens"
+          },
+          {
+            "cells": [
+              "Total junk text",
+              "1,750 + 250 = 2,000 to 1,750 + 500 = 2,250",
+              "About 2,000–2,250 spoken tokens removed"
+            ],
+            "status": "working",
+            "recordKey": "example-total-tokens"
+          },
+          {
+            "cells": [
+              "Junk narration avoided",
+              "2,000 ÷ 150 ≈ 13.3 minutes to 2,250 ÷ 150 = 15 minutes",
+              "Roughly 13–15 minutes less junk narration"
+            ],
+            "status": "working",
+            "recordKey": "example-minutes-saved"
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Why rejoining hyphens also changes the audio",
+          "body": "Page headers and numbers add junk narration, while end-of-line hyphenation breaks real words: turning \"informa-\" and \"tion\" back into \"information\" keeps the voice from mispronouncing two fragments. The same clean-first method applies to unprotected ebooks, covered step by step in our [EPUB to audiobook converter](/epub-to-audiobook/)."
+        }
+      ]
+    },
+    {
       "id": "how-it-works",
       "title": "How it works",
       "body": "Drop in a document and the work happens on your own device from start to finish. Your source file is not uploaded to a remote server, and each stage gives you something you can check before moving on. Use it to convert PDF to audiobook narration, turn an ebook to MP3 for an offline player, export a PDF to M4B with chapter bookmarks, or read PDF aloud while you follow the cleaned text.",
