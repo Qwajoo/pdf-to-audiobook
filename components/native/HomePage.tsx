@@ -1,5 +1,5 @@
 import { Faq, Points } from "@/components/Layout";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { renderCopy } from "./prose";
@@ -52,7 +52,7 @@ export default function HomePage({
         Skip to content
       </a>
       <SiteHeader config={config} />
-      <main id="main">
+      <main id="main" className="ss-home">
         <section className="ss-hero ss-lines" id="tool">
           <div className="ss-hero-head">
             <h1>{h1}</h1>
@@ -63,34 +63,32 @@ export default function HomePage({
           </div>
         </section>
 
-        {sections.map((section) => (
-          <section key={section.id} id={section.id} className="ss-section">
-            <div className="ss-container">
-              <h2>{section.title}</h2>
-              {section.body ? (
-                <div className="ss-flow">
-                  <p>{renderCopy(section.body)}</p>
-                </div>
-              ) : null}
-              {section.paragraphs?.length ? (
-                <div className="ss-flow">
-                  {section.paragraphs.map((para, i) => (
-                    <p key={i}>{renderCopy(para)}</p>
-                  ))}
-                </div>
-              ) : null}
-              {section.steps?.length ? (
-                <Points ordered items={section.steps.map(item => ({ title: item.title, text: renderCopy(item.body) }))} />
-              ) : null}
-              {section.items?.length ? (
-                <Points items={section.items.map(item => ({ title: item.title, text: renderCopy(item.body) }))} />
-              ) : null}
-              {section.table ? (
-                <SectionTable table={section.table as SectionTableData} />
-              ) : null}
-            </div>
-          </section>
-        ))}
+        {sections.map((section) => {
+          const flow: ReactNode[] = [];
+          if (section.body) flow.push(<p key="body">{renderCopy(section.body)}</p>);
+          section.paragraphs?.forEach((para, i) => flow.push(<p key={`p${i}`}>{renderCopy(para)}</p>));
+          return (
+            <section key={section.id} id={section.id} className="ss-section">
+              <div className="ss-container">
+                <h2>{section.title}</h2>
+                {flow.length ? (
+                  <div className="ss-flow ss-home-flow">
+                    <div className="ss-grid" style={{ "--min": "21rem" } as CSSProperties}>
+                      {flow}
+                    </div>
+                  </div>
+                ) : null}
+                {section.steps?.length ? (
+                  <Points ordered items={section.steps.map(item => ({ title: item.title, text: renderCopy(item.body) }))} />
+                ) : null}
+                {section.items?.length ? (
+                  <Points items={section.items.map(item => ({ title: item.title, text: renderCopy(item.body) }))} />
+                ) : null}
+                {section.table ? <SectionTable table={section.table as SectionTableData} /> : null}
+              </div>
+            </section>
+          );
+        })}
 
         {c.faq?.length ? (
           <section id="faq" className="ss-section ss-section-muted">

@@ -861,3 +861,16 @@ a { color: var(--teal); }
 }
 .ss-preview-grid { display: grid; grid-template-columns: repeat(2, minmax(240px, 1fr)); gap: 12px; }
 @media (max-width: 700px) { .ss-preview-grid { grid-template-columns: 1fr; } }
+
+/* ---------- home: compact section rhythm (1440px page length) ---------- */
+
+/* One spacing token between home sections: margin-top off, one shared
+   padding token instead of the kit's full section scale, and a tighter
+   gap between a section's heading and its body. */
+.ss-home > .ss-section { margin-top: 0; padding-block: var(--space-m-l); }
+.ss-home .ss-section > .ss-container { gap: var(--space-m); }
+
+/* A section's paragraphs take the kit's grid so the same facts read in fewer
+   rows on a wide screen and stack back into one column on a phone. */
+.ss-home .ss-home-flow > .ss-grid { --gutter: var(--space-m); }
+.ss-home .ss-home-flow > .ss-grid > p { margin: 0; }
