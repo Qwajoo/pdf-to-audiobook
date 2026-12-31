@@ -19,236 +19,170 @@
     {
       "id": "best-way-to-convert-pdf-to-audiobook",
       "title": "What is the best way to convert a PDF to an audiobook?",
-      "body": "The best way to convert a PDF to an audiobook is to clean the text layer of a text-based PDF (or a DRM-free EPUB) first, removing repeated headers, footers, page numbers, footnotes and line-break hyphens, and then split it into chapters. Narrate the cleaned chapters in order and export them as chaptered MP3 tracks or a bookmarked M4B file so playback skips by chapter rather than by page. This PDF to audiobook tool does that locally in the browser, with a free cleaning-diff preview and free first-2-chapters listening before one-time credit packs for full-book export.",
+      "body": "The best way to convert a PDF to an audiobook is to clean the text layer before any voice reads a word, then narrate chapter by chapter with a preview you can inspect. A careless PDF to an audiobook conversion reads running headers, page numbers and broken line endings aloud, so the first job of a reliable PDF to an audiobook tool is text repair rather than voice selection. In this converter, a PDF to an audiobook project starts on your own device: drop the file, check the cleaning diff, and hear the opening chapters free.",
       "paragraphs": [
-        "Worked example (a hypothetical arithmetic illustration with stated assumptions, not a measured benchmark): assume a 250-page text PDF repeats a 7-word running header on every page plus a page number counted as 1–2 spoken tokens, and narration runs at 150 spoken words per minute with one token counting as one spoken word."
-      ],
-      "table": {
-        "caption": "Before vs. after page-noise arithmetic for a hypothetical 250-page PDF",
-        "columns": [
-          "Element",
-          "Calculation",
-          "Result"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Running headers",
-              "250 pages × 7 header words",
-              "1,750 spoken words removed"
-            ],
-            "status": "working",
-            "recordKey": "example-header-tokens"
-          },
-          {
-            "cells": [
-              "Page numbers",
-              "250 pages × 1–2 page-number tokens",
-              "250–500 spoken tokens removed"
-            ],
-            "status": "working",
-            "recordKey": "example-pagenumber-tokens"
-          },
-          {
-            "cells": [
-              "Total junk text",
-              "1,750 + 250 = 2,000 to 1,750 + 500 = 2,250",
-              "About 2,000–2,250 spoken tokens removed"
-            ],
-            "status": "working",
-            "recordKey": "example-total-tokens"
-          },
-          {
-            "cells": [
-              "Junk narration avoided",
-              "2,000 ÷ 150 ≈ 13.3 minutes to 2,250 ÷ 150 = 15 minutes",
-              "Roughly 13–15 minutes less junk narration"
-            ],
-            "status": "working",
-            "recordKey": "example-minutes-saved"
-          }
-        ]
-      },
-      "items": [
-        {
-          "title": "Why rejoining hyphens also changes the audio",
-          "body": "Page headers and numbers add junk narration, while end-of-line hyphenation breaks real words: turning \"informa-\" and \"tion\" back into \"information\" keeps the voice from mispronouncing two fragments. The same clean-first method applies to unprotected ebooks, covered step by step in our [EPUB to audiobook converter](/epub-to-audiobook/)."
-        }
+        "Many documents also arrive with hyphenated line endings, footnote blocks and isolated numbers sitting between paragraphs. A good PDF to an audiobook workflow repairs those breaks and separates notes from the body prose so sentences flow naturally again. When you compare a PDF to an audiobook made without cleanup against one built after diff review, the difference shows up in fewer false starts, cleaner transitions and far less skipping with a finger on the player. That makes converting a PDF to audiobook listening something you can judge with your ears, not guess from a progress bar.",
+        "Once the text reads cleanly, the second half of a PDF to an audiobook job is chapter structure and export format. Automatic chapter detection groups the cleaned prose under the headings found in the document, and you can rename chapters or merge small fragments before narration begins. From there you can listen in the browser or export MP3 and M4B files with chapter bookmarks. People comparing a PDF to audiobook converter with a simple screen reader usually notice that chaptered files are far easier to resume on a phone, in a car or on a dedicated player during a long commute.",
+        "Think of the workflow as four small checks rather than one giant upload. First, open a text-based PDF and confirm the sample page shows real selectable characters rather than a flat picture of a page. Second, watch the cleaning preview strip repeated running headers and standalone page numbers, because those lines ruin the rhythm when a narrator reads straight through from page to audiobook format. Third, look at where automatic chapter breaks land so a prologue or appendix does not swallow half the book. Fourth, press play on the opening chapter and listen for hyphenated line breaks, strange acronyms, or footnote markers. When those four checks pass, turning a pdf to clean narration tracks is usually a single afternoon of listening rather than a weekend of manual editing."
       ]
     },
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Drop in a document and the work happens on your own device from start to finish. Your source file is not uploaded to a remote server, and each stage gives you something you can check before moving on. Use it to convert PDF to audiobook narration, turn an ebook to MP3 for an offline player, export a PDF to M4B with chapter bookmarks, or read PDF aloud while you follow the cleaned text.",
+      "body": "The whole path from source document to finished audiobook runs in four visible stages, and you stay in control at each step. Your source PDF is parsed locally with pdf.js rather than sent to a remote upload queue, so the text layer and cleaning rules can be inspected on your screen within seconds of dropping the file.",
       "steps": [
         {
-          "title": "Open a PDF or EPUB",
-          "body": "Choose a PDF with an existing text layer or an unprotected EPUB file. The converter reads the text and chapter structure locally in your browser, so even a long document stays under your control and opens straight into a working draft. Starting from an EPUB? The [EPUB to audiobook converter](/epub-to-audiobook/) is preset for it."
+          "title": "Add a file or paste text",
+          "body": "Drag a PDF or EPUB into the dropzone, choose a file from disk, or paste a passage directly into the editor. A built-in sample lets you test PDF to audiobook narration immediately without hunting for a document first."
         },
         {
-          "title": "Clean page noise automatically",
-          "body": "Repeated running headers and footers, standalone page numbers, footnote blocks and broken end-of-line hyphenation are stripped or rejoined in one pass. Automatic chapter detection groups headings and contents entries into an ordered chapter tree ready for narration."
+          "title": "Review the cleaning diff",
+          "body": "Toggle each cleaning rule on or off and compare original lines with cleaned narration text side by side. If a rule removes a line you want to hear, switch it off and press Re-apply cleaning to update the preview."
         },
         {
-          "title": "Check the cleaning diff",
-          "body": "The cleaning preview lines up the original page beside the cleaned text so you can see exactly what was removed. If a margin note or heading was cut by mistake, Restore puts that passage back and updates the character count at once."
+          "title": "Check chapters and listen",
+          "body": "Review the detected chapter list, adjust boundaries where a heading was missed, and press play on chapter 1 or 2. The browser loads the local voice model once per session and then synthesizes speech on your machine."
         },
         {
-          "title": "Listen, then export",
-          "body": "Hear your chapters spoken by a local neural voice, then generate offline files when you are ready. Full-book narration and downloads use your browser's processing power rather than a per-minute cloud queue."
+          "title": "Export MP3 or M4B",
+          "body": "When the preview sounds right, export individual MP3 tracks or package the full book as chaptered files. Full-book export uses credits and runs with server verification so paid voice and packaging entitlements are honoured."
         }
+      ],
+      "paragraphs": [
+        "Because each stage feeds the next one visibly, moving from PDF to an audiobook playback never requires blind trust in an automatic pipeline. You can stop after cleaning, listen to a single scene, or re-run extraction with different rules for a difficult scan without starting over.",
+        "Because parsing and voice synthesis happen on your own machine, the path from pdf to playable audio depends mostly on document length and device speed. A short academic paper with clean typography can be cleaned and previewed in seconds, while a 400-page scanned manual with complex columns needs OCR first and benefits from a desktop browser with several gigabytes of free memory. You can keep working in another tab while a chapter renders, and any cleaning rule you toggle updates the preview without charging credits. That makes experimenting with heading detection or footnote removal low risk: you bring chapters to audiobook length only after the text on screen reads the way a person would read it aloud."
       ]
     },
     {
       "id": "cleaning-proof",
       "title": "Why cleaning changes listening",
-      "body": "Raw PDF text is built for a printed page, not for the ear. A reader that treats every line as prose ends up speaking the book title, page number and footnote citations between every paragraph.",
-      "items": [
-        {
-          "title": "Running headers and footers",
-          "body": "A line like \"Principles of Economics · Chapter 4\" repeated at the top of 180 pages becomes 180 interruptions. The cleaner looks for short strings that recur in the same page position and removes them as a group rather than hunting them one by one."
-        },
-        {
-          "title": "Footnotes and page numbers",
-          "body": "Standalone page numerals and bottom-of-page reference notes are separated from body sentences. Citations such as superscript numbers lose their surrounding footnote block, so a sentence stops halfway through to read a publisher's address aloud."
-        },
-        {
-          "title": "Hyphenated words and line breaks",
-          "body": "Print layouts split words at the right margin, leaving fragments like \"informa-\" and \"tion\" on separate lines. Rejoining those splits before text-to-speech synthesis keeps the voice from pronouncing each half as a separate, broken word."
-        },
-        {
-          "title": "Honest limits on messy layouts",
-          "body": "Two-column journals, sidebars and tables can interleave lines in the raw text stream. Automatic rules handle common page furniture well, but you should still skim the diff on a complex page and use Restore where a layout rule guessed wrong."
-        }
-      ],
+      "body": "A print layout is designed for the eye, not for a narrator reading straight through. The same short running header can appear at the top of hundreds of pages, and a footnote can split a sentence right before its verb. Cleaning rules look for those repeated and structural patterns so a PDF to an audiobook narration follows the argument instead of the paper geometry. The preview shows both versions together, which keeps PDF to audiobook cleanup honest and reversible.",
       "table": {
-        "caption": "Examples of text changes you can inspect before narration",
+        "caption": "Common PDF noise and what cleaned narration keeps",
         "columns": [
-          "Raw PDF text",
-          "Cleaned narration text",
-          "What changed"
+          "Pattern in source",
+          "What raw narration does",
+          "Cleaned result"
         ],
         "rows": [
-          {
-            "cells": [
-              "\"Microeconomics  118\" at page top",
-              "Removed from body text",
-              "Repeated header and page number stripped"
-            ],
-            "status": "working",
-            "recordKey": "clean-header-118"
-          },
-          {
-            "cells": [
-              "\"elastic-\" + new line + \"ity\"",
-              "\"elasticity\"",
-              "Line-break hyphen rejoined into one word"
-            ],
-            "status": "working",
-            "recordKey": "clean-hyphen-elasticity"
-          },
-          {
-            "cells": [
-              "\"demand rose¹\" followed by footnote block",
-              "\"demand rose\" with note body excluded",
-              "Footnote body separated from sentence"
-            ],
-            "status": "working",
-            "recordKey": "clean-footnote-block"
-          }
+          [
+            "Running headers and book titles",
+            "Repeats the book title at the top of every page",
+            "Repeated header and page number stripped, leaving one continuous paragraph"
+          ],
+          [
+            "Standalone page numbers",
+            "Reads a bare number between every few sentences",
+            "Number line removed while surrounding sentences rejoin"
+          ],
+          [
+            "Hyphenated line breaks",
+            "Pronounces half a word, pauses, then reads the rest",
+            "Hyphenation repair joins the split word back into normal prose"
+          ],
+          [
+            "Footnote blocks",
+            "Drops citation numbers and notes into the middle of dialogue",
+            "Footnote block separated from body paragraphs for smoother flow"
+          ],
+          [
+            "Table of contents leaders",
+            "Reads strings of dots or repeated section numbers",
+            "Dotted leaders trimmed while real headings remain as chapter labels"
+          ]
         ]
-      }
+      },
+      "paragraphs": [
+        "Not every document deserves aggressive cleanup. A poetry collection, a legal transcript or a technical manual with numbered equations may rely on line breaks that a novel should discard. That is why every rule has its own toggle and why the cleaning proof stays on screen until you are satisfied. A careful PDF to audiobook edit keeps the words that carry meaning and removes only the scaffolding left behind by print layout. You can also compare a single page range at a time when testing a large PDF to an audiobook for later listening."
+      ]
     },
     {
       "id": "audio-formats-and-chapters",
       "title": "MP3 or M4B for your audiobook",
-      "body": "Both export formats come from the same cleaned chapter tree and carry cover art and basic title tags. The difference is whether you want separate chapter files or one bookmarked audiobook file.",
+      "body": "The right export format depends on where you listen. An MP3 track plays almost everywhere, from a laptop music folder to a car stereo USB port, and a zip bundle keeps a batch of tracks together for download. An M4B file is designed specifically for long spoken works: it stores chapter markers, cover art and title metadata inside one file so compatible players remember where you stopped. For a long PDF to audiobook export, that bookmark support saves a lot of manual rewinding. Pick the format your player handles best, then take one chapter to audiobook playback on your commute before rendering the full audiobook; a clean audiobook bookmark list makes an audiobook library far easier to browse.",
+      "paragraphs": [
+        "If you prefer to pick specific scenes rather than follow a book from start to finish, exporting MP3 files chapter by chapter gives you small, portable files you can rename and tag yourself. If you want the feel of a commercial audiobook on a phone or dedicated player, M4B packaging keeps the whole PDF to audiobook library entry tidy with ordered chapter bookmarks. Both options are produced from the same cleaned chapter text and the same local narration, so choosing one format over the other never changes the wording your voice reads."
+      ],
       "items": [
         {
-          "title": "Chapter markers you can jump between",
-          "body": "An M4B file stores chapter markers inside the container, so tapping next chapter skips to the next detected heading instead of the next five-minute slice. If your player ignores M4B bookmarks, the chaptered MP3 ZIP gives you a separate track for every chapter."
+          "title": "Chaptered M4B",
+          "body": "One file with embedded chapter bookmarks and cover art, suited to players that support audiobook resume and chapter skipping."
         },
         {
-          "title": "Files you keep without an app",
-          "body": "Exports are ordinary audio files with no proprietary player lock-in. Move them to a phone, tablet or dedicated audio player over USB or cloud storage, and keep listening offline without reopening this site."
+          "title": "MP3 chapters and zip",
+          "body": "Separate tracks for players, editing software or custom playlists, plus a single archive when you download many chapters together."
+        },
+        {
+          "title": "Consistent chapter titles",
+          "body": "Headings confirmed in the chapter list carry into bookmarks and file names, turning a messy PDF to audiobook draft into an orderly listening library."
         }
-      ],
-      "table": {
-        "caption": "Choose the download shape that fits your player",
-        "columns": [
-          "Format",
-          "What you download",
-          "Chapters and metadata",
-          "Best fit"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Chaptered MP3 (ZIP)",
-              "One MP3 file per chapter inside a ZIP archive",
-              "Separate files sorted by chapter; title and track tags included",
-              "Players and phones that handle folders of MP3 files well"
-            ],
-            "status": "working",
-            "recordKey": "format-mp3-zip"
-          },
-          {
-            "cells": [
-              "Chaptered M4B",
-              "A single .m4b audiobook file",
-              "Embedded chapter markers, cover art and tags in one file",
-              "Audiobook players that show chapter lists and remember position"
-            ],
-            "status": "working",
-            "recordKey": "format-m4b-single"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "free-limits-and-file-suitability",
       "title": "What free covers and which files work",
-      "body": "Free access is built to prove the cleaning and voice quality on your own material before you spend anything. The practical boundary is set by the document itself as much as by the price.",
+      "body": "Free use is meant to prove quality on your own material before money enters the picture. You can open a file with no sign-up, inspect the cleaning preview, review detected chapters and play chapters 1–2 free. Full-book narration and full-length export are metered with one-time credit packs rather than a monthly subscription. One credit covers 1,000 cleaned characters, and packs never expire or expire by subscription date: your balance simply stays on the account until you spend it.",
+      "paragraphs": [
+        "Text-based documents produce the cleanest PDF to audiobook results because their characters can be extracted directly and mapped to lines. Scanned PDFs that contain only page images have no text layer to read, so they need optical character recognition before a voice can narrate them. Password-protected files must be unlocked in the reader that created them, and fixed-layout pages with multi-column sidebars may need manual column checks in the diff preview. Complex tables and mathematical notation are converted to linear text, which a spoken voice reads best when sentences around them are written as prose.",
+        "For larger books, test ten representative pages from the middle rather than judging only page one. Front matter is often cleaner than body pages, while chapter openings, footnote-heavy sections and appendices reveal how rules behave under real conditions. That short trial tells you whether PDF to audiobook cleanup fits a specific book and roughly how many credits its cleaned character count will require."
+      ],
       "items": [
         {
-          "title": "Documents that convert cleanly",
-          "body": "Lecture slides exported to PDF, papers, reports and novels with a selectable text layer work best, along with DRM-free EPUB files whose publisher supplied clean chapter headings. Text that you can highlight with a cursor is text the cleaner can read."
+          "title": "Free preview without an account",
+          "body": "Browser parsing, cleaning toggles, chapter review and playback of chapters 1–2 work before you create a login or enter payment details."
         },
         {
-          "title": "Scanned pages and protected ebooks",
-          "body": "A scanned PDF made of page photos has no text layer, and this converter does not run optical character recognition, so run OCR first and export a searchable PDF. Ebooks locked by store copy protection cannot be opened; use an unprotected file you are allowed to convert."
+          "title": "One-time credit packs",
+          "body": "Paid options start with 1,000 credits for $9.90 and 2,500 credits for $19.90 on our [pricing page](/pricing/). Packs stack and never expire, and server-verified full-book export unlocks with your balance."
         },
         {
-          "title": "Speed on phones and older laptops",
-          "body": "Neural narration is computed on your hardware, which keeps your document private but makes long books slower on a low-memory phone than on a desktop. Keep the browser tab open during synthesis and close heavy apps if memory runs tight."
-        },
-        {
-          "title": "How it compares with listening subscriptions",
-          "body": "Many online rivals charge for ongoing listening time or monthly character quotas: FreeTTS ties larger PDF allowances and audiobook batch exports to paid tiers ([FreeTTS pricing](https://freetts.org/pricing), read 2026-12-30), while CastReader focuses on in-app listening rather than downloadable MP3 files ([CastReader pricing](https://castreader.com/pricing), read 2026-12-30). Here, [one-time credit packs](/pricing/) buy the full-book files: balances never expire, packs stack, and there is no monthly bill."
+          "title": "Honest file boundaries",
+          "body": "DRM-protected files and image-only scans are outside what a text extractor can read directly, and the tool says so before export rather than returning silent audio."
         }
+      ]
+    },
+    {
+      "id": "voices-and-pacing",
+      "title": "Voices, pacing, and pronunciation habits",
+      "body": "Narration sounds natural when sentences are complete and punctuation is intact. Local Kokoro-82M neural synthesis runs in the browser with ONNX weights, using WebGPU when available and WASM otherwise, so voice quality depends heavily on clean prose. Abbreviations, Roman numerals and stray citation brackets can trip any synthetic voice. Reviewing a short passage in the preview before a long render lets you catch awkward spellings early in a PDF to audiobook session.",
+      "paragraphs": [
+        "Hyphenation repair and paragraph joining matter here as much as voice choice. When a line ends in a split word and the next page begins with the remainder, a joined sentence gives the synthesizer proper context for intonation. Removing orphan footnote numerals also stops the voice from dropping its pitch mid-sentence. If a proper name or technical term is consistently mispronounced, you can adjust its spelling in the pasted text workflow for that passage, listen again, and keep a small note of what worked. Over time those small checks turn a rough PDF to audiobook draft into narration that holds up for hours of listening.",
+        "Good narration pacing is less about picking the flashiest voice and more about matching the voice to the density of the prose. Dense philosophy or economics chapters often sound clearest at a slightly slower rate with a warm, even tone, whereas a narrative memoir or business story can carry a brisker pace. Before you export an entire book, listen to one page with heavy numbers and one page of dialogue side by side. If the reader stumbles on units, symbols, or abbreviations, expand them in the cleaned text so each sentence flows naturally into audiobook cadence instead of forcing a mechanical pause after every line break."
+      ]
+    },
+    {
+      "id": "privacy-and-local-processing",
+      "title": "Local processing, drafts, and file privacy",
+      "body": "Private manuscripts, work reports and personal annotations do not need to sit on a stranger's server just to be heard aloud. Text extraction, cleaning and browser narration happen on your device, and your original PDF is not stored by the converter. A local recovery draft may keep recent text in browser storage for seven days so an accidental tab close does not erase your place, and you can clear it sooner.",
+      "paragraphs": [
+        "When you choose full-book export, credits are checked and consumed on the server for the exact characters exported, which protects both the free preview and your paid balance. The difference between local preview and paid packaging is visible in the interface before you commit to a download. That separation also means you can test PDF to audiobook cleanup on a confidential chapter with confidence, verify every removed line yourself, and only spend credits on material you have already approved. If a document behaves unexpectedly or you want help checking a cleaning rule, reach the team through our [contact page](/contact/)."
       ]
     }
   ],
   "faq": [
     {
-      "question": "How are credits counted for a full-book export?",
-      "answer": "One credit covers up to 1,000 cleaned characters from the chapters you select, rounded up once per export selection rather than per chapter. A 380,000-character selection uses 380 credits. Any balance left over stays on your account for your next book, and buying another pack adds to the same balance."
+      "question": "Can I turn a PDF into an audiobook without signing up?",
+      "answer": "Yes. Drop a file into the tool and use local cleaning, chapter review and free playback of chapters 1–2 without creating an account. An account is only needed when you buy credits or use paid export features tied to a balance."
     },
     {
-      "question": "Is my draft still here if I close the tab or pay later?",
-      "answer": "The cleaned text, chapter list and your Restore choices are saved in this browser's local storage under a draft identifier for 7 days, then cleared automatically. Your original PDF is never stored by the site. Returning from checkout on the same browser reopens that draft so you can export without cleaning again. See the [privacy policy](/privacy/) for details."
+      "question": "Does the converter strip page numbers and headers automatically?",
+      "answer": "It detects repeated running headers, footers and standalone page numbers and proposes their removal in a cleaning diff. Each rule can be toggled independently, and Re-apply cleaning updates the narration text before you listen."
     },
     {
-      "question": "Can I ask for a refund if an export fails?",
-      "answer": "If a technical fault on our side stops a paid export from being delivered and retrying does not fix it, the affected credits are returned or refunded. Unused credit packs can also be refunded within 7 days of purchase. The full eligibility rules and request steps are on the [refund policy](/refund-policy/) page."
+      "question": "What is the difference between MP3 and chaptered M4B?",
+      "answer": "MP3 gives you separate audio tracks that play on nearly any device. M4B bundles chapters, bookmarks and cover metadata into a single file, which makes resuming a long book on compatible players much easier."
     },
     {
-      "question": "What am I allowed to do with the audiobook I make?",
-      "answer": "Convert books, papers and documents you own or have permission to use, and listen to the exported files for your own study, commute or offline reading. Do not upload someone else's paid audiobook output to a public site or redistribute copyrighted recordings. Our [terms of service](/terms/) cover acceptable use."
+      "question": "How many credits does a full book use?",
+      "answer": "One credit covers 1,000 cleaned characters, so a book of 600,000 characters costs about 600 credits to export. The credit packs on the pricing page list exact pack sizes and one-time prices."
     },
     {
-      "question": "What should I do if a chapter comes out garbled?",
-      "answer": "First open the cleaning preview for that chapter and restore any heading or paragraph the automatic pass removed. If the source text itself is jumbled because of multi-column reading order or missing character encoding, the export will reflect that source text. You can send the document type and the page number through our [contact page](/contact/) so we can look at the cleaning rule."
+      "question": "Can you convert a scanned PDF from a flatbed scanner?",
+      "answer": "A scan saved as images has no embedded text layer for the browser parser to extract. Run optical character recognition first to create a text-based PDF, then check the cleaning diff for recognition mistakes before listening."
+    },
+    {
+      "question": "Where are my source files and recovery drafts kept?",
+      "answer": "Parsing and cleaning run locally in your browser. Recovery drafts stay in this browser's local storage for seven days and are cleared automatically after that, while full-book export only processes the cleaned text you submit."
     }
   ],
   "schema": {
