@@ -27,6 +27,10 @@
         {
           "title": "Where it runs",
           "body": "Cleaning and narration preparation run locally in a modern desktop browser, so large files need a current version of Chrome, Edge or Safari and enough memory. Scanned PDFs without a text layer cannot be cleaned this way."
+        },
+        {
+          "title": "The narration model",
+          "body": "Narration is generated with Kokoro-82M, an open-weights text-to-speech model (onnx-community/Kokoro-82M-v1.0-ONNX, run via kokoro-js). It runs locally in your browser through ONNX/WebAssembly, so source documents are not uploaded to third-party text-to-speech APIs, and the tool does not clone voices."
         }
       ]
     },
@@ -41,7 +45,7 @@
         },
         {
           "title": "No DRM unlocking or voice imitation",
-          "body": "Files protected by DRM are not supported, and the tool offers preset neural narration rather than imitating a specific person's voice."
+          "body": "Files protected by DRM are not supported, and the tool offers the fixed Kokoro-82M preset narration rather than imitating a specific person's voice."
         }
       ]
     },

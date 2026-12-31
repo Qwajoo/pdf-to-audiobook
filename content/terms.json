@@ -14,17 +14,57 @@
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Use the service only on documents you own or are licensed to convert. You must not use PDF to Audiobook for unlawful material or to infringe copyright.",
+      "body": "Use the service only on documents you own or are licensed to convert. The following six categories of use are prohibited on PDF to Audiobook, and any of them may lead to moderation or enforcement action as described below.",
       "items": [
         {
-          "title": "Prohibited conduct",
-          "body": "Do not probe or overload the service, bypass usage limits or payment checks, upload malicious files, or misrepresent generated audio as another person's work without rights."
+          "title": "1. Child sexual abuse material (CSAM) and child sexual exploitation and abuse (CSAE)",
+          "body": "You must never upload, convert, narrate or distribute child sexual abuse material or any content that sexually exploits or endangers children. Reports of CSAM are escalated immediately to law enforcement and, where required, to child-protection hotlines."
+        },
+        {
+          "title": "2. Terrorism, violent extremism and self-harm promotion",
+          "body": "You must not use the service for terrorist content, violent extremism, incitement to violence, or content that promotes or glorifies self-harm or suicide."
+        },
+        {
+          "title": "3. Hate speech, harassment, defamation and illegal sexual content",
+          "body": "You must not generate narration for hate speech, harassment of individuals or groups, defamatory material, or illegal and non-consensual sexual content."
+        },
+        {
+          "title": "4. Fraud, deceptive impersonation and scams",
+          "body": "You must not use the service for fraud, scams, deceptive impersonation of real people or organisations, or to misrepresent generated narration as the real voice of an identifiable person, such as to fake a statement or endorsement."
+        },
+        {
+          "title": "5. Copyright infringement and DRM circumvention",
+          "body": "You must not convert documents you have no rights or permission to use, circumvent DRM or other technical protection measures, or otherwise infringe copyright in the source material."
+        },
+        {
+          "title": "6. Malware, phishing, control circumvention and unlawful activity",
+          "body": "You must not upload malicious files, distribute malware or phishing content, bypass usage limits, payment checks or other service controls, or use the service for any unlawful activity."
         },
         {
           "title": "Your content responsibility",
           "body": "You retain rights in your source documents and are responsible for holding the permissions needed to create audiobook copies."
         }
       ]
+    },
+    {
+      "id": "abuse-reporting",
+      "title": "Reporting Abuse, Moderation, and Enforcement",
+      "body": "If you believe content or an account violates these terms — including a rightsholder reporting copyright infringement or anyone reporting CSAM, CSAE or another severe violation — email hello@pdf-to-audiobook.com with the page or order involved, a description of the violation and, for copyright claims, the work you own. Every report receives a manual review by a human within 1–2 business days.",
+      "items": [
+        {
+          "title": "Moderation and enforcement actions",
+          "body": "Depending on severity, we may restrict or remove the offending content or access, issue a warning, suspend an account temporarily, or terminate an account permanently. For abusive purchases or accounts, we may also forfeit abusive access (including credits) where permitted by law."
+        },
+        {
+          "title": "Law enforcement and mandatory reporting",
+          "body": "We cooperate with valid law-enforcement requests and make mandatory reports where the law requires them, including for child sexual abuse material or other severe illegal activity. We may preserve relevant records for these purposes."
+        }
+      ]
+    },
+    {
+      "id": "narration-model",
+      "title": "Narration model disclosure",
+      "body": "Narration is generated with Kokoro-82M, an open-weights text-to-speech model (onnx-community/Kokoro-82M-v1.0-ONNX, run in the browser via kokoro-js). The model runs locally in your browser through ONNX/WebAssembly: source documents are not uploaded to third-party text-to-speech APIs, and the service does not clone voices."
     },
     {
       "id": "credits-and-billing",
