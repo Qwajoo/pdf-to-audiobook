@@ -341,7 +341,12 @@ export async function handleSiteApi(request, env, ctx) {
     const raw = await request.text();
     const sig = request.headers.get('x-waffo-signature') || '';
     try {
-      const event = verifyWebhook(raw, sig);
+      const sigMode = waffoMode(env) === 'test' ? 'test' : 'prod';
+      // process.env is not populated in a Workers runtime, so pass the
+      // documented WAFFO_WEBHOOK_*_PUBLIC_KEY overrides explicitly; without
+      // one, verify against Waffo's built-in key for the mode.
+      const sigKey = (sigMode === 'test' ? env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY : env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY) || env.WAFFO_WEBHOOK_PUBLIC_KEY;
+      const event = verifyWebhook(raw, sig, sigKey ? { publicKey: sigKey } : { environment: sigMode });
       const data = event?.data || event?.payload || {};
       const ref = data.orderMerchantExternalId || data.order_metadata?.order_ref || data.orderMetadata?.order_ref;
       const type = String(event.event || event.type || '');
@@ -349,8 +354,17 @@ export async function handleSiteApi(request, env, ctx) {
         const order = ref ? await env.DB.prepare(`SELECT * FROM pay_orders WHERE order_ref = ?`).bind(ref).first() : null;
         if (order) {
           const storeOk = !data.storeId || data.storeId === (env.WAFFO_STORE_ID || STORE_ID);
-          if (storeOk) {
-            const amount = Number(data.amount || data.total || order.amount_usd);
+          // Reject conflicting bindings: the signed event must match this
+          // project's saved checkout (project, tier, amount, currency) or the
+          // order stays ungranted.
+          const md = data.orderMetadata || data.order_metadata || {};
+          const projOk = !md.shipsite_project_id || md.shipsite_project_id === (env.SHIPSITE_PROJECT_ID || PROJECT_ID);
+          const tierOk = !md.shipsite_tier_id || md.shipsite_tier_id === order.tier_id;
+          const rawAmount = data.amount != null ? Number(data.amount) : (data.total != null ? Number(data.total) : null);
+          const amountOk = rawAmount == null || (Number.isFinite(rawAmount) && Math.abs(rawAmount - Number(order.amount_usd)) < 0.01);
+          const currencyOk = !data.currency || String(data.currency).toUpperCase() === 'USD';
+          if (storeOk && projOk && tierOk && amountOk && currencyOk) {
+            const amount = rawAmount != null && Number.isFinite(rawAmount) ? rawAmount : Number(order.amount_usd);
             await recordCheckoutCompletedOnce(env, order, amount);
             await grantOrder(env, order, String(data.orderId || data.id || ref), amount);
           }
