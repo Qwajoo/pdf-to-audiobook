@@ -1,3 +1,4 @@
+import { Faq, Points } from "@/components/Layout";
 import type { ReactNode } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
@@ -64,38 +65,25 @@ export default function HomePage({
 
         {sections.map((section) => (
           <section key={section.id} id={section.id} className="ss-section">
-            <div className="ss-section-inner">
+            <div className="ss-container">
               <h2>{section.title}</h2>
               {section.body ? (
-                <div className="ss-prose">
+                <div className="ss-flow">
                   <p>{renderCopy(section.body)}</p>
                 </div>
               ) : null}
               {section.paragraphs?.length ? (
-                <div className="ss-prose">
+                <div className="ss-flow">
                   {section.paragraphs.map((para, i) => (
                     <p key={i}>{renderCopy(para)}</p>
                   ))}
                 </div>
               ) : null}
               {section.steps?.length ? (
-                <ol className="ss-steps">
-                  {section.steps.map((step, i) => (
-                    <li key={i}>
-                      <strong>{step.title}</strong> — {renderCopy(step.body)}
-                    </li>
-                  ))}
-                </ol>
+                <Points ordered items={section.steps.map(item => ({ title: item.title, text: renderCopy(item.body) }))} />
               ) : null}
               {section.items?.length ? (
-                <div className="ss-items">
-                  {section.items.map((item) => (
-                    <div key={item.title} className="ss-item">
-                      <h3>{item.title}</h3>
-                      <p>{renderCopy(item.body)}</p>
-                    </div>
-                  ))}
-                </div>
+                <Points items={section.items.map(item => ({ title: item.title, text: renderCopy(item.body) }))} />
               ) : null}
               {section.table ? (
                 <SectionTable table={section.table as SectionTableData} />
@@ -106,23 +94,16 @@ export default function HomePage({
 
         {c.faq?.length ? (
           <section id="faq" className="ss-section ss-section-muted">
-            <div className="ss-section-inner">
+            <div className="ss-container">
               <h2>Frequently asked questions</h2>
-              <dl className="ss-faq">
-                {c.faq.map((f) => (
-                  <div key={f.question} className="ss-faq-item">
-                    <dt>{f.question}</dt>
-                    <dd>{renderCopy(f.answer)}</dd>
-                  </div>
-                ))}
-              </dl>
+              <Faq items={c.faq.map(f => ({ question: f.question, answer: renderCopy(f.answer) }))} />
             </div>
           </section>
         ) : null}
 
         {cta ? (
           <section className="ss-section ss-closing">
-            <div className="ss-section-inner ss-closing-inner">
+            <div className="ss-container ss-closing-inner">
               <h2>{cta.label}</h2>
               <p className="ss-cta-row">
                 <a className="ss-btn ss-primary ss-cta-link" href="#tool">
