@@ -161,6 +161,14 @@
           },
           {
             "@type": "Question",
+            "name": "Which text-to-speech model generates the narration?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Narration uses Kokoro-82M, an open-weights text-to-speech model (onnx-community/Kokoro-82M-v1.0-ONNX, run via kokoro-js). It runs locally in your browser through ONNX/WebAssembly: source documents are not uploaded to third-party text-to-speech APIs, and the service does not clone voices."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "What happens if a file cannot be narrated?",
             "acceptedAnswer": {
               "@type": "Answer",
