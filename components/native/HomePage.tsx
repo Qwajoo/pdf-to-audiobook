@@ -8,6 +8,7 @@ type Section = {
   id: string;
   title: string;
   body?: string;
+  paragraphs?: string[];
   steps?: { title: string; body: string }[];
   items?: { title: string; body: string }[];
   table?: unknown;
@@ -40,9 +41,9 @@ export default function HomePage({
     ctas?: Cta[];
   };
   const h1 = c.h1 ?? c.title;
-  const intro = c.sections?.[0];
-  const rest = (c.sections ?? []).slice(1);
+  const sections = c.sections ?? [];
   const cta = c.ctas?.[0];
+  const secondary = c.ctas?.find((x) => !x.primary);
 
   return (
     <>
@@ -59,33 +60,20 @@ export default function HomePage({
           <div className="ss-hero-tool">
             <ToolClient ui={ui ?? {}} />
           </div>
-          {intro ? (
-            <div className="ss-hero-intro">
-              <p>{renderCopy(intro.body ?? "")}</p>
-              <p className="ss-cta-row">
-                {c.ctas?.map((cta) =>
-                  cta.primary ? (
-                    <a key={cta.href} className="ss-btn ss-primary ss-cta-link" href={cta.href}>
-                      {cta.label}
-                    </a>
-                  ) : (
-                    <a key={cta.href} className="ss-cta-link ss-quiet-link" href={cta.href}>
-                      {cta.label}
-                    </a>
-                  )
-                )}
-              </p>
-            </div>
-          ) : null}
         </section>
 
-        {rest.map((section) => (
+        {sections.map((section) => (
           <section key={section.id} id={section.id} className="ss-section">
             <div className="ss-section-inner">
               <h2>{section.title}</h2>
               {section.body ? (
                 <div className="ss-prose">
-                  {section.body.split("\n\n").map((para, i) => (
+                  <p>{renderCopy(section.body)}</p>
+                </div>
+              ) : null}
+              {section.paragraphs?.length ? (
+                <div className="ss-prose">
+                  {section.paragraphs.map((para, i) => (
                     <p key={i}>{renderCopy(para)}</p>
                   ))}
                 </div>
@@ -136,10 +124,15 @@ export default function HomePage({
           <section className="ss-section ss-closing">
             <div className="ss-section-inner ss-closing-inner">
               <h2>{cta.label}</h2>
-              <p>
-                <a className="ss-btn ss-primary ss-cta-link" href={cta.href}>
+              <p className="ss-cta-row">
+                <a className="ss-btn ss-primary ss-cta-link" href="#tool">
                   {cta.label}
                 </a>
+                {secondary ? (
+                  <a className="ss-cta-link ss-quiet-link" href={secondary.href}>
+                    {secondary.label}
+                  </a>
+                ) : null}
               </p>
             </div>
           </section>
@@ -152,19 +145,19 @@ export default function HomePage({
 
 type SectionTableData = {
   columns?: string[];
-  rows?: (string | number)[][];
+  rows?: unknown[];
+  caption?: string;
   [k: string]: unknown;
 };
 
-
-
-function SectionTable({ table }: { table: SectionTableData }) {
+function SectionTable({ table }: { table: SectionTableData }): ReactNode {
   const columns = table.columns ?? [];
   const rows = table.rows ?? [];
   if (!columns.length || !rows.length) return null;
   return (
     <div className="ss-scroll">
       <table className="ss-table">
+        {table.caption ? <caption>{table.caption}</caption> : null}
         <thead>
           <tr>
             {columns.map((col) => (
@@ -176,19 +169,19 @@ function SectionTable({ table }: { table: SectionTableData }) {
         </thead>
         <tbody>
           {rows.map((row, i) => {
-            const cells = (Array.isArray(row) ? row : (row as { cells?: unknown[] }).cells ?? []) as string[];
+            const cells = (Array.isArray(row) ? row : (row as { cells?: unknown[] })?.cells ?? []) as string[];
             return (
-            <tr key={i}>
-              {cells.map((cell, j) =>
-                j === 0 ? (
-                  <th key={j} scope="row">
-                    {cell}
-                  </th>
-                ) : (
-                  <td key={j}>{cell}</td>
-                )
-              )}
-            </tr>
+              <tr key={i}>
+                {cells.map((cell, j) =>
+                  j === 0 ? (
+                    <th key={j} scope="row">
+                      {renderCopy(String(cell))}
+                    </th>
+                  ) : (
+                    <td key={j}>{renderCopy(String(cell))}</td>
+                  )
+                )}
+              </tr>
             );
           })}
         </tbody>

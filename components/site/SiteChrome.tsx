@@ -12,7 +12,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     <header className="site-header">
       <div className="shell site-header-row">
         <Link href="/" className="brand" aria-label="PDF to Audiobook home">
-          <img className="brand-logo" src={config.brandLogo ?? "/brand/icon.svg"} alt="" width={28} height={28} />
+          <img className="brand-logo" src={config.brandLogo ?? "/brand/icon.svg"} alt="PDF to Audiobook logo" width={28} height={28} />
           <span className="brand-name">PDF to Audiobook</span>
         </Link>
         <nav className="site-nav" aria-label="Primary">
