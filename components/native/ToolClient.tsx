@@ -97,7 +97,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const ttsRef = useRef<any>(null);
   const synthed = useRef<Set<number>>(new Set());
-  const paidRunsRef = useRef<Set<string>>(new Set());
+  const paidChaptersRef = useRef<Set<number>>(new Set());
 
   useEffect(() => {
     fetch("/api/credits").then((r) => r.ok ? r.json() : null).then((j) => {
@@ -138,6 +138,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
     setSampleNote(sample);
     setAudio(null);
     synthed.current = new Set();
+    paidChaptersRef.current = new Set();
     clean(s, footRef.current?.value ?? "strip");
   }, [clean, t]);
 
@@ -185,6 +186,19 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
 
   const chapterVoice = useCallback((i: number) => voices[i] ?? voiceRef.current?.value ?? "af_heart", [voices]);
 
+  const ensureTTS = useCallback(async (): Promise<boolean> => {
+    if (ttsRef.current) return true;
+    try {
+      ttsRef.current = await loadTTS();
+      setTtsState("ready");
+      return true;
+    } catch {
+      setTtsState("error");
+      setError(t("toolErrorEngineLoad", "The voice engine could not load. Check your connection and try again — your file and edits are untouched."));
+      return false;
+    }
+  }, [t]);
+
   const speakChapter = useCallback(async (i: number) => {
     if (!out) return;
     const same = audio?.chapter === i;
@@ -196,10 +210,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
     setTtsState((s) => (s === "ready" ? s : "loading"));
     setError(null);
     try {
-      if (!ttsRef.current) {
-        ttsRef.current = await loadTTS();
-      }
-      setTtsState("ready");
+      if (!(await ensureTTS())) return;
       setSynthProgress(t("toolWorking", "Cleaning and splitting chapters…"));
       const speed = Number(rateRef.current?.value ?? "1");
       const samples = await synthesize(ttsRef.current, out.chapters[i].text, chapterVoice(i), speed,
@@ -214,7 +225,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
       setTtsState("error");
       setError(t("toolErrorSpeech", "The voice engine could not load. Check your connection and try the chapter again."));
     }
-  }, [audio, chapterVoice, out, t]);
+  }, [audio, chapterVoice, ensureTTS, out, t]);
 
   const consume = useCallback(async (chars: number): Promise<boolean> => {
     try {
@@ -251,17 +262,20 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
           samples = new Float32Array(n);
           for (let k = 0; k < n; k++) samples[k] = view.getInt16(44 + k * 2, true) / 32768;
         } else {
-          if (!ttsRef.current) ttsRef.current = await loadTTS();
-          setTtsState("ready");
+          if (!(await ensureTTS())) { setBusyExport(null); return; }
           samples = await synthesize(ttsRef.current, out.chapters[i].text, chapterVoice(i), Number(rateRef.current?.value ?? "1"));
           synthed.current.add(i);
         }
       } else {
         const chars = out.chapters[i].text.length;
-        if (!(await consume(Math.ceil(chars / CHARS_PER_CREDIT)))) { setBusyExport(null); return; }
-        if (!ttsRef.current) ttsRef.current = await loadTTS();
+        if (!paidChaptersRef.current.has(i)) {
+          if (!(await consume(Math.ceil(chars / CHARS_PER_CREDIT)))) { setBusyExport(null); return; }
+          paidChaptersRef.current.add(i);
+        }
+        if (!(await ensureTTS())) { setBusyExport(null); return; }
         samples = await synthesize(ttsRef.current, out.chapters[i].text, chapterVoice(i), Number(rateRef.current?.value ?? "1"));
         synthed.current.add(i);
+        paidChaptersRef.current.delete(i);
       }
       const kbps = Number((document.getElementById("bitrate") as HTMLSelectElement)?.value ?? "128");
       const blob = await encodeMp3(samples!, kbps);
@@ -273,28 +287,27 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
       setError(t("toolErrorExport", "The export failed before finishing. Your draft is untouched — try again."));
     }
     setBusyExport(null);
-  }, [audio, chapterVoice, consume, out, t]);
+  }, [audio, chapterVoice, consume, ensureTTS, out, t]);
 
   const exportM4b = useCallback(async () => {
     if (!out) return;
     setBusyExport("m4b");
     setError(null);
-    const runKey = `m4b:${out.chapters.map((c) => c.text.length).join(",")}`;
     try {
       const kbps = Number((document.getElementById("bitrate") as HTMLSelectElement)?.value ?? "128");
-      const paidAll = paidRunsRef.current.has(runKey);
       const blobs: Uint8Array[] = [];
       const marks: { title: string; startMs: number; endMs: number }[] = [];
       let ms = 0;
       for (let i = 0; i < out.chapters.length; i++) {
-        if (i >= FREE_CHAPTERS && !paidAll && !synthed.current.has(i)) {
+        if (i >= FREE_CHAPTERS && !synthed.current.has(i) && !paidChaptersRef.current.has(i)) {
           if (!(await consume(Math.ceil(out.chapters[i].text.length / CHARS_PER_CREDIT)))) { setBusyExport(null); return; }
-          paidRunsRef.current.add(runKey);
+          paidChaptersRef.current.add(i);
         }
-        if (!ttsRef.current) ttsRef.current = await loadTTS();
+        if (!(await ensureTTS())) { setBusyExport(null); return; }
         setSynthProgress(`${i + 1}/${out.chapters.length}`);
         const samples = await synthesize(ttsRef.current, out.chapters[i].text, chapterVoice(i), Number(rateRef.current?.value ?? "1"));
         synthed.current.add(i);
+        paidChaptersRef.current.delete(i);
         const blob = await encodeMp3(samples, kbps);
         const bytes = new Uint8Array(await blob.arrayBuffer());
         const durMs = Math.max(1000, Math.round((samples.length / 24000) * 1000));
@@ -313,30 +326,38 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
       a.download = `${slug(src?.title ?? "audiobook")}.m4b`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
-      paidRunsRef.current.delete(runKey);
     } catch {
       setSynthProgress(null);
       setError(t("toolErrorExport", "The export failed before finishing. Your draft is untouched — try again."));
     }
     setBusyExport(null);
-  }, [chapterVoice, consume, out, src, t]);
+  }, [chapterVoice, consume, ensureTTS, out, src, t]);
 
   const exportZip = useCallback(async () => {
     if (!out) return;
     setBusyExport("zip");
     setError(null);
+    let JSZipCtor: any;
     try {
-      const JSZip = (await import("jszip")).default;
-      const zip = new JSZip();
+      JSZipCtor = (await import("jszip")).default;
+    } catch {
+      setBusyExport(null);
+      setError(t("toolErrorPackLoad", "The ZIP packager could not load. Check your connection and try again — your file and edits are untouched."));
+      return;
+    }
+    try {
+      const zip = new JSZipCtor();
       const kbps = Number((document.getElementById("bitrate") as HTMLSelectElement)?.value ?? "128");
       for (let i = 0; i < out.chapters.length; i++) {
-        if (i >= FREE_CHAPTERS && !synthed.current.has(i)) {
+        if (i >= FREE_CHAPTERS && !synthed.current.has(i) && !paidChaptersRef.current.has(i)) {
           if (!(await consume(Math.ceil(out.chapters[i].text.length / CHARS_PER_CREDIT)))) { setBusyExport(null); return; }
+          paidChaptersRef.current.add(i);
         }
-        if (!ttsRef.current) ttsRef.current = await loadTTS();
+        if (!(await ensureTTS())) { setBusyExport(null); return; }
         setSynthProgress(`${i + 1}/${out.chapters.length}`);
         const samples = await synthesize(ttsRef.current, out.chapters[i].text, chapterVoice(i), Number(rateRef.current?.value ?? "1"));
         synthed.current.add(i);
+        paidChaptersRef.current.delete(i);
         const blob = await encodeMp3(samples, kbps);
         zip.file(`${String(i + 1).padStart(2, "0")} ${slug(out.chapters[i].title)}.mp3`, blob);
       }
@@ -351,7 +372,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
       setError(t("toolErrorExport", "The export failed before finishing. Your draft is untouched — try again."));
     }
     setBusyExport(null);
-  }, [chapterVoice, consume, out, src, t]);
+  }, [chapterVoice, consume, ensureTTS, out, src, t]);
 
   const removed = out?.removed ?? [];
 
@@ -439,7 +460,6 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
               type="button"
               className="ss-primary"
               data-jtbd-action
-              aria-disabled={hasInput ? undefined : "true"}
               onClick={() => { if (hasInput) { pasteRef.current?.value.trim() ? runPaste() : out ? clean(src!, footRef.current?.value ?? "strip") : src ? clean(src, footRef.current?.value ?? "strip") : fileRef.current?.click(); } else { onIdlePrimary(); } }}
             >
               {runLabel}
@@ -549,6 +569,9 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
                 <button type="button" className="ss-secondary" aria-busy={busyExport === "m4b" || undefined} onClick={() => void exportM4b()}>Download M4B</button>
                 {typeof credits === "number" && credits > 0 && <span className="ss-credits-note">{credits.toLocaleString("en-US")} credits left</span>}
               </div>
+              <p className="ss-export-example">
+                {t("exportExample", "What 1,000 credits delivers — about 1,000,000 credit characters (roughly a 200–300 page book) narrated offline into chaptered MP3 ZIP or a single M4B with chapter bookmarks, from the cleaned text you already previewed and auditioned free in chapters 1–2.")}
+              </p>
               {limit && (
                 <LimitCard
                   offer={OFFER}
