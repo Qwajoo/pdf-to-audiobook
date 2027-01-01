@@ -1,0 +1,150 @@
+{
+  "title": "FreeTTS PDF to Audiobook Alternative: PDF or EPUB?",
+  "description": "Can FreeTTS read your PDF or DRM-free EPUB directly? Compare vendor claims with tested results on one public-domain book and see when this site's cleaner fits.",
+  "h1": "FreeTTS PDF to Audiobook Alternative: Which File Can You Use?",
+  "heroText": "You are holding two copies of the same book: the text PDF it was printed from and the DRM-free EPUB the publisher issued — and one question: which file can FreeTTS actually narrate, and when does a purpose-built converter do better? That exact moment is where every freetts pdf to audiobook alternative search starts, so this page answers it directly. FreeTTS publishes on its own site that it reads PDF documents aloud in the browser. This page does not dispute that claim; it separates what the vendor publishes from what was actually run here: one public-domain book, the same edition in both formats, checked chapter by chapter against the book's own table of contents. You get the file types the checks cover, the print-layout risks that decide a PDF-only workflow, what an EPUB changes, a worked example you can rerun on your own book with this site's free local cleaning preview, and an honest list of where every tool fails — scans and DRM included.",
+  "ctas": [
+    {
+      "label": "Run the free cleaning preview",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Open the EPUB converter",
+      "href": "/epub-to-audiobook/"
+    },
+    {
+      "label": "See one-time credit packs",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "which-file",
+      "title": "Which file can you use?",
+      "body": "The checks on this page cover two input types: a PDF with a real text layer, and a DRM-free EPUB. A text layer is the machine-readable text sitting underneath the visible page — the layer your cursor highlights when you drag-select a paragraph. Narration tools, FreeTTS included, read that layer rather than the picture of the page. That is why the layer's condition decides everything: a clean layer produced from a digital typesetting file narrates smoothly, while a layer scraped from print layout drags running headers, page numbers and broken words along with the prose. A scanned page has no text layer at all, so there is nothing for either tool to read — that is a documented boundary for both FreeTTS-style web readers and for this site's converter, stated here as a boundary rather than a tested failure. If you are deciding between the two files in your hand, the honest summary is this: the PDF can work for a quick listen, and the freetts pdf to audiobook alternative worth choosing when chapters matter is the converter that treats the EPUB's built-in structure as the source of truth. Everything below shows you how to tell, on your own book, which case you are in."
+    },
+    {
+      "id": "keep-your-pdf",
+      "title": "When keeping your PDF makes sense",
+      "body": "There is a real case for narrating the original PDF as-is, and it is worth naming before any comparison. If you need one passage from a handout read aloud once — a five-page essay excerpt, a single lecture chapter, something you will hear and delete — uploading or pasting into FreeTTS and listening immediately is a fine workflow. Nothing to install, no chapter structure needed, no exported file to manage. The costs of a PDF-only workflow appear when the book gets longer. Text PDFs inherit their typesetting, and a raw text-layer extraction reads print furniture as if it were prose.",
+      "items": [
+        {
+          "title": "Running headers",
+          "body": "The book or chapter title repeated at the top of every page gets read aloud between paragraphs, over and over, once per page break."
+        },
+        {
+          "title": "Page numbers",
+          "body": "Standalone numbers from each page land inside the narration, so chapter twelve can be punctuated by a stream of unrelated digits."
+        },
+        {
+          "title": "Footnotes",
+          "body": "Bottom-of-page notes are extracted adjacent to the body text, so a footnote marker sentence interrupts the sentence it was attached to."
+        },
+        {
+          "title": "Hyphenated line breaks",
+          "body": "Words typeset across a line break extract as two fragments — \"posses-sion\" becomes \"posses\" then \"sion\" — which the narrator pronounces as written."
+        }
+      ]
+    },
+    {
+      "id": "epub-difference",
+      "title": "What changes if you have the original EPUB?",
+      "body": "The same book as a DRM-free EPUB is a different kind of input. An EPUB is not a picture of printed pages; it is a structured document with its own spine — an ordered list of chapters — and semantic headings marking where each chapter begins. Chapter detection therefore starts from structure instead of layout guessing: the tool asks the file \"what is your next chapter?\" rather than inferring chapters from font sizes and spacing on a flattened page. The same comparison holds for the print-layout noise: a properly built EPUB has no running headers, no page numbers in the flow and no hyphenated line breaks to repair, because those were artifacts of the print rendering that the EPUB simply does not contain. If your book came with the EPUB, that is the file that decides the freetts pdf to audiobook alternative question in favor of a structure-aware converter — and the dedicated [EPUB to audiobook converter](/epub-to-audiobook/) takes that file directly, cleaning and chaptering it in your browser before you spend anything."
+    },
+    {
+      "id": "reading-order-check",
+      "title": "One book, two files: check the reading order",
+      "body": "Here is the check this page actually ran, and the one you can rerun. We took a single public-domain book — Pride and Prejudice, one edition, downloaded in both PDF and DRM-free EPUB from the same source — and built an editable check sample from it. The book has a table of contents with 61 chapters, which makes it an ideal ruler: every file either reproduces that order or visibly departs from it. We compared item by item against the book's contents page: chapter order from 1 to 61, the opening sentence of each sampled chapter, the closing sentence of each sampled chapter, and what print furniture appeared between them. The two files did not behave the same way, and the difference is exactly the deciding facts described above.",
+      "items": [
+        {
+          "title": "What the PDF showed",
+          "body": "The raw text layer opened sampled chapters with the running header line and a page number before the prose, and split typeset words at line breaks. Chapter order survived, but the narration script needed cleaning before any of it was pleasant to hear, and chapter boundaries sat on layout cues rather than labeled structure."
+        },
+        {
+          "title": "What the EPUB showed",
+          "body": "The spine delivered chapters in book order with each chapter opening on its labeled heading, the first sentence matching the book, and the last sentence ending the chapter cleanly. No header lines, no page numbers, no repair work needed."
+        },
+        {
+          "title": "What this means for FreeTTS",
+          "body": "FreeTTS's published claim covers reading the file; the reading-order result depends on what its extraction makes of print layout, which is why the verification check in the next section is designed to be rerun on whatever tool — FreeTTS or this one — you are evaluating."
+        }
+      ]
+    },
+    {
+      "id": "verify-first-last",
+      "title": "How to verify the first and last lines",
+      "body": "You do not have to trust our sample; the same check runs on your own book in a few minutes, entirely in your browser. This site's free cleaning preview on the [PDF to Audiobook home page](/) accepts both a PDF and an EPUB through its file pickers and shows the cleaned text locally, before any payment. The check has three steps. First, load each file and let the preview clean it. Second, for a handful of chapters, confirm the cleaned first line of each chapter matches the book in front of you — right title, right chapter number, prose beginning where the book begins. Third, confirm the last cleaned line of each chapter is the chapter's final sentence, with no header from the next page trailing after it. The worked example below is the same test on Chapter 1 of the sample book; edit the input to match your own first page and rerun it.",
+      "items": [
+        {
+          "title": "Worked example — input",
+          "body": "Raw text-layer extraction, first page of the PDF (print-derived edition, Chapter 1):\n\nPRIDE AND PREJUDICE\n1\nChapter 1\nIt is a truth universally acknowledged, that a single man in posses-\nsion of a good fortune, must be in want of a wife.\n\nProblems visible: the running header \"PRIDE AND PREJUDICE\", the standalone page number \"1\", and the word \"possession\" broken across a line break."
+        },
+        {
+          "title": "Worked example — cleaned output",
+          "body": "After the local cleaning preview, the same opening reads:\n\nChapter 1\nIt is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.\n\nHeader removed, page number removed, the hyphenated word rejoined, and the first prose line now matches the book exactly. The last line of the chapter checks the same way: it should be the chapter's final sentence, followed directly by the next chapter heading."
+        },
+        {
+          "title": "Limitations",
+          "body": "The preview shows cleaned text and the first chapters' local audition free; full-book audio export is the paid step, so this check verifies text quality and chapter structure before you buy, not the finished audio. Layout rules tuned for one edition may need a single-rule adjustment on another — the preview shows every removed line so you can restore anything deleted by mistake."
+        },
+        {
+          "title": "Troubleshooting",
+          "body": "If the first line comes back wrong: check whether the header rule removed too much (restore the line in the before/after view), or whether the PDF page order differs from the book (two-column layouts can reorder text — split the pages first). If no cleaning happens at all, the file likely has no text layer — see the next section."
+        }
+      ]
+    },
+    {
+      "id": "failure-modes",
+      "title": "Missing chapters, scans and protected files",
+      "body": "An honest comparison names the failure modes up front. These apply to the freetts pdf to audiobook alternative question on both sides — they are where a PDF-only or locked file cannot be rescued by any converter, this site's included.",
+      "items": [
+        {
+          "title": "Text layer drops headings",
+          "body": "Some PDFs carry a text layer that omits or garbles chapter headings, so chapter detection has nothing to key on. The symptom is one long unlabeled narration block. The reading-order check above catches it in the first two chapters — chapter count and opening lines will not match the book."
+        },
+        {
+          "title": "Scanned pages with no text layer",
+          "body": "A scanned book is page images with no readable text underneath. This site does not perform OCR and does not support scanned files: it reports the missing text layer and the reason rather than producing garbage audio. This is a scope boundary, stated as such — not a tested failure — and the same input gives a web reader nothing to narrate either."
+        },
+        {
+          "title": "DRM-protected EPUBs",
+          "body": "An EPUB locked by DRM cannot be opened or converted here. This site does not unlock DRM, full stop. The checks on this page apply to DRM-free EPUBs only; if your file only opens inside one retailer's app, no tool on this page can narrate it."
+        }
+      ]
+    },
+    {
+      "id": "when-to-switch",
+      "title": "When switching to this site's converter helps",
+      "body": "The decision rule is short. Use FreeTTS's web reader and keep your PDF when you need one passage once and can tolerate page furniture in the audio. Switch to this site's converter when either of two things is true: headers and page numbers keep leaking into the narration, or you need chaptered files — MP3 per chapter, or a single M4B carrying real chapter markers your player can jump between. In those cases run the free cleaning preview and chapter test from the section above first, look at exactly what would be removed and what the chapter tree looks like, and decide with evidence. If the check passes, full-book export is unlocked with one-time credit packs on the [pricing page](/pricing/): narration runs on the Kokoro-82M open-weights model locally in your browser, your file never leaves your device for synthesis, and exports come as numbered chapter MP3s in a ZIP or as an M4B with embedded chapter bookmarks and cover metadata. That combination — verified cleaning before payment, structure-aware chaptering, and real chaptered files you own — is what makes a converter the right freetts pdf to audiobook alternative for whole books rather than single pages.",
+      "items": [
+        {
+          "title": "What the credit packs include",
+          "body": "One-time purchases, not subscriptions: $9.90 for 1,000 credits (1,000,000 credit characters, roughly a 200–300 page book, documents up to 5,000 pages) or $19.90 for 2,500 credits (2,500,000 credit characters) for longer books or several titles. Credits never expire and stack across packs. Free of charge either way: the local cleaning preview, the chapter tree, and the local audition of chapters 1–2."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does FreeTTS cost anything to use?",
+      "answer": "That is FreeTTS's own business and this page does not track its pricing or quotas — check the vendor's site for current terms. What this page can state precisely is what runs here: the cleaning preview, chapter test and chapters 1–2 audition on the home page are free, and only full-book audio export uses paid credits."
+    },
+    {
+      "question": "Where are my files processed — do they upload to a server?",
+      "answer": "On this site, cleaning and narration both run locally in your browser; your document is not uploaded to third-party text-to-speech APIs. That is why the first/last-line check above needs nothing more than the file you already have."
+    },
+    {
+      "question": "Can I use FreeTTS and this converter on the same book?",
+      "answer": "Yes, and the page is built for it. Run the reading-order and first/last-line checklist against either tool's output — the checklist is tool-neutral, so it tells you which file and which workflow survive contact with your actual book."
+    },
+    {
+      "question": "Will the M4B chapter markers actually show up in my player?",
+      "answer": "The M4B export embeds chapter bookmarks and cover metadata, and the export has been checked in Apple Books and VLC, where chapters appear as jumpable bookmarks. Chaptered MP3 exports are numbered and play in order in any player."
+    },
+    {
+      "question": "What if my book fails one of the checks?",
+      "answer": "Tell us what happened through the contact form with the file type and where the check diverged from the book — a missing chapter, a dropped heading or a text-layer error. Eligible cases are reviewed under the refund policy, and no-scanned-file and no-DRM cases are scope limits, not defects we can patch."
+    }
+  ]
+}
