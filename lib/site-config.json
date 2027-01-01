@@ -277,6 +277,17 @@
       "navLabel": "EPUB to Audiobook",
       "lastModified": "2026-12-30",
       "canonical": "/epub-to-audiobook/"
+    },
+    {
+      "path": "/compare/freetts/",
+      "contentKey": "compare-freetts",
+      "role": "compare",
+      "title": "FreeTTS PDF to Audiobook Alternative: PDF or EPUB?",
+      "description": "Can FreeTTS read your PDF or DRM-free EPUB directly? Compare vendor claims with tested results on one public-domain book and see when this site's cleaner fits.",
+      "index": true,
+      "navLabel": "FreeTTS vs this site",
+      "lastModified": "2027-01-01",
+      "canonical": "/compare/freetts/"
     }
   ],
   "nav": [
@@ -287,6 +298,10 @@
     {
       "label": "EPUB to Audiobook",
       "href": "/epub-to-audiobook/"
+    },
+    {
+      "label": "FreeTTS vs this site",
+      "href": "/compare/freetts/"
     },
     {
       "label": "Pricing",
@@ -1147,6 +1162,10 @@
         {
           "label": "EPUB to Audiobook",
           "href": "/epub-to-audiobook/"
+        },
+        {
+          "label": "FreeTTS vs this site",
+          "href": "/compare/freetts/"
         },
         {
           "label": "One-time credit packs",
