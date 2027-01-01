@@ -237,9 +237,12 @@ export async function handleSiteApi(request, env, ctx) {
     const planParam = url.searchParams.get('plan') || url.searchParams.get('tier') || 'pack-1000';
     const tierId = TIER_ALIASES[planParam];
     if (!tierId || !CREDIT_TIERS[tierId]) return json({ ok: false, error: 'unknown_plan', message: 'Unknown credit pack.' }, 400);
+    const tier = CREDIT_TIERS[tierId];
+    if (!(Number(tier.price) > 0)) return json({ ok: false, error: 'missing_price', message: 'This plan has no price configured.' }, 400);
+    const intervalParam = String(url.searchParams.get('period') || url.searchParams.get('interval') || url.searchParams.get('billing') || 'one_time').toLowerCase();
+    if (!['one_time', 'onetime', 'once'].includes(intervalParam)) return json({ ok: false, error: 'wrong_interval', message: 'Credit packs are one-time purchases; there is no subscription period.' }, 400);
     const mode = waffoMode(env);
     if (mode === 'setup') return json({ ok: false, error: 'payments_not_configured', message: 'Payment checkout is not connected yet.' }, 503);
-    const tier = CREDIT_TIERS[tierId];
     const { client, isTest } = waffoClient(env, mode === 'test');
     const who = await buyerIdentity(request, env, true);
     const orderRef = `ord_${randomToken(14)}`;

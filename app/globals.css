@@ -703,7 +703,15 @@ a { color: var(--teal); }
   vertical-align: top;
 }
 
-.ss-table th { background: var(--tonal); font-weight: 600; }
+.ss-table th { background: var(--tonal); font-weight: 600; min-inline-size: 9.5rem; }
+
+.ss-export-example {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-inline-size: 68ch;
+}
 
 /* pricing cards */
 
