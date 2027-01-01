@@ -64,7 +64,7 @@ export default function EpubToAudiobookPage({ content, config }: { content: unkn
   const primary = c.ctas?.find((x) => x.primary) ?? c.ctas?.[0];
   return (
     <PageShell config={config}>
-      <section id="tool" className="ss-hero-tool epub-hero">
+      <section id="workbench" className="ss-hero-tool epub-hero">
         <div className="ss-lines ss-hero-head">
           <h1>{c.h1 ?? "EPUB to Audiobook Converter"}</h1>
           <p className="ss-hero-hint">Drop an EPUB or PDF below — or load the editable sample — to clean, preview and export chaptered audio free.</p>
@@ -120,12 +120,12 @@ export default function EpubToAudiobookPage({ content, config }: { content: unkn
         </section>
       ) : null}
 
-      <section className="ss-section ss-closing">
+      <section id="start" className="ss-section ss-closing">
         <div className="ss-section-inner ss-closing-inner">
           <h2>Start listening to your EPUB</h2>
           <p>Ready to make your own chaptered audiobook? Add an EPUB or PDF above and hear the first two chapters free.</p>
           <p className="ss-cta-row">
-            <a className="ss-btn ss-primary" href="#tool">
+            <a className="ss-btn ss-primary" href="#workbench">
               {primary ? primary.label : "Make an audiobook now"}
             </a>
           </p>

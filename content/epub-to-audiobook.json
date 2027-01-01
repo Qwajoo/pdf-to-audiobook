@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "chapter-splitting-and-toc",
+      "id": "chapters",
       "title": "Chapter splitting, TOC depth, and bookmarks",
       "body": "Most EPUB files describe their contents twice: once as a navigation document or NCX table and again through heading tags inside the chapters themselves. When those two disagree, a listener ends up with missing tracks or dozens of tiny tracks named only by numbers. Good EPUB into audiobook chaptering prefers the declared navigation tree where it matches the spine, then falls back to clear top-level headings when a table is flat or incomplete. Nested sub-sections can be kept in the text without forcing every short subsection into its own audio file.",
       "paragraphs": [
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "id": "before-and-after-cleaning",
+      "id": "cleaning",
       "title": "Before-and-after cleaning preview you can verify",
       "body": "EPUB markup is usually cleaner than print PDF layout, yet ebooks converted from other formats still carry noise. Superscript footnote numbers, page-break anchors left by a publisher's print conversion, empty anchor tags and duplicate table of contents links all find their way into narration text. A reliable EPUB into audiobook cleaner separates those artifacts from prose and shows the difference line by line. If an inline link or italic phrase matters to meaning, you see it preserved rather than silently deleted.",
       "table": {
@@ -122,7 +122,7 @@
       ]
     },
     {
-      "id": "free-preview-and-credit-math",
+      "id": "preview",
       "title": "Free preview, voice synthesis, and credit math",
       "body": "You can test EPUB to audiobook quality without an account by loading a file and playing the first two chapters free in your browser. Parsing, cleaning and local Kokoro-82M neural narration run on your device, and the model weights download once per browser session. Paid export covers the rest of the book and full M4B packaging through one-time credit packs on our [pricing page](/pricing/). There is no forced monthly plan to cancel.",
       "paragraphs": [
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "id": "mp3-or-m4b-export",
+      "id": "export",
       "title": "Choosing MP3 or M4B for EPUB narration",
       "body": "When your EPUB to audiobook export is ready, choose MP3 if you want small independent files or need compatibility with older devices and editing tools. Choose M4B if you want one continuous file with embedded chapter navigation, cover art and player resume support. Both formats come from the exact cleaned chapters you reviewed, so switching formats later does not require re-editing the text. Listeners who prefer spoken chapter labels can test one short chapter to audiobook sample before rendering the whole audiobook, then move the finished audiobook to audiobook apps on any device.",
       "paragraphs": [
