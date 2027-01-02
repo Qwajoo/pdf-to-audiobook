@@ -15,6 +15,7 @@ import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import EpubToAudiobookPage from "./EpubToAudiobookPage";
 import CompareFreettsPage from "./CompareFreettsPage";
+import ListenToResearchPdfPage from "./ListenToResearchPdfPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -38,5 +39,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/epub-to-audiobook/": EpubToAudiobookPage,
   "/compare/freetts/": CompareFreettsPage,
+  "/listen-to-research-pdf/": ListenToResearchPdfPage,
 };
 
