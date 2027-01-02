@@ -199,7 +199,7 @@ async function retainedStyle(request, response, env, ctx) {
 }
 
 import { handleSiteApi } from './backend/pay-credits.mjs';
-import { handleSiteEvents } from './backend/events.mjs';
+import { handleSiteEvents, paymentEventContext } from './backend/events.mjs';
 import { handleShipsiteAuth } from './lib/shipsite-auth.mjs';
 
 export default {
@@ -224,7 +224,10 @@ export default {
         if (env.CF_VERSION_METADATA?.id) eventHeaders.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
         return new Response(eventResponse.body, { status: eventResponse.status, statusText: eventResponse.statusText, headers: eventHeaders });
       }
-      const api = await handleSiteApi(request, env, ctx);
+      // Scope measurement permission to this request without mutating Worker
+      // bindings or blocking checkout, provider verification or credit grants.
+      const payment = paymentEventContext(request, env);
+      const api = await handleSiteApi(payment.request, payment.env, ctx);
       if (api) {
         const apiHeaders = new Headers(api.headers);
         apiHeaders.set("X-Content-Type-Options", "nosniff");
