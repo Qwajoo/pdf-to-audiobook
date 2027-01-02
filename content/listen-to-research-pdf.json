@@ -1,0 +1,280 @@
+{
+  "title": "Listen to Research Paper PDF — Free Cleaning & Audio Preview",
+  "description": "Listen to research paper PDF files with running headers, page numbers, footnotes and line-break hyphens cleaned. Test free in your browser with PDF to Audiobook.",
+  "h1": "Listen to Research Paper PDF Files Without Page Noise",
+  "heroText": "Upload a text-based research PDF above to strip running headers, page numbers and footnote blocks locally, inspect the cleaning diff, and hear free chapter previews before deciding whether you need export credits.",
+  "ctas": [
+    {
+      "label": "Upload a research PDF",
+      "href": "#workbench",
+      "primary": true
+    },
+    {
+      "label": "See one-time credit packs",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Compare EPUB conversion",
+      "href": "/epub-to-audiobook/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "direct-answer",
+      "title": "Can you listen to a research paper PDF without spoken page noise?",
+      "body": "Yes. People who want to listen to research paper pdf articles on a commute or walk can use PDF to Audiobook on this page: it extracts the PDF text layer in your browser, removes repeated running headers and standalone page numbers, strips footnote blocks by default, joins words split by line-end hyphens, and plays the cleaned chapters with a local neural voice.",
+      "paragraphs": [
+        "This page is built for researchers, graduate students, reviewers and research assistants who have a text-based PDF rather than a page photograph. It is not an OCR scanner, a figure reader or a mathematics typesetter. Equations, dense tables and figure captions still deserve a visual check against the paper before you rely on an audio summary, and two-column layouts can reconstruct in an order you did not expect. Always inspect the Original and Cleaned narration panes in the tool before exporting.",
+        "The general [PDF to Audiobook converter](/) remains the broad starting point, while this variant tunes the surrounding guidance toward journal articles and conference papers. If your source is a reflowable ebook instead of fixed pages, our sibling [EPUB to audiobook converter](/epub-to-audiobook/) explains spine order, chapter tables and ebook metadata."
+      ]
+    },
+    {
+      "id": "paper-cleaning-preset",
+      "title": "What the paper-cleaning preset removes and keeps",
+      "body": "The embedded tool starts with its paper-cleaning preset active: header removal is on, page-number removal is on, and footnote blocks are stripped. People who listen to research paper pdf exports from journal sites usually want the argument in continuous prose, not volume folios and margin furniture read aloud. In the live result, every removed line appears in the expandable removed-lines list so you can audit what was cut.",
+      "paragraphs": [
+        "Repeated headers are identified across pages rather than by blindly deleting the first line of every file. Standalone folios such as 42 or Page 4 of 19 are treated separately from numbers inside a sentence, so a result like 18.4% stays in the narration. Line-end dehyphenation targets a letter followed by a hyphen and a new line, turning experi- plus ence back into experience while leaving ordinary compound punctuation in normal sentences alone."
+      ],
+      "table": {
+        "caption": "Paper-cleaning preset rules and what to verify",
+        "columns": [
+          "Page element",
+          "Preset behavior",
+          "Manual check before listening"
+        ],
+        "rows": [
+          [
+            "Running header or journal banner",
+            "Repeated top lines across pages are removed",
+            "Confirm a real section heading was not repeated verbatim"
+          ],
+          [
+            "Page numbers and folios",
+            "Standalone numerals and page labels are removed",
+            "Keep statistical values such as sample sizes in prose"
+          ],
+          [
+            "Footnote blocks",
+            "Removed by default in the preset",
+            "Switch or edit text if a methodological note matters"
+          ],
+          [
+            "Hyphenated line breaks",
+            "Broken alphabetic words are rejoined",
+            "Check technical compounds and chemical names"
+          ],
+          [
+            "Tables and equations",
+            "Linearized text is passed through",
+            "Read complex notation on the page alongside audio"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pricing-and-local-processing",
+      "title": "Free browser preview versus paid one-time credit packs",
+      "body": "Parsing, cleaning and speech synthesis run locally in your browser. The voice is Kokoro-82M (onnx-community/Kokoro-82M-v1.0-ONNX, run through kokoro-js and ONNX/WebAssembly), not a cloud voice API: your paper text is not uploaded to a third-party text-to-speech provider. The first model download happens once per browser session and can make the first Play press slower than later ones. There is no subscription to cancel.",
+      "paragraphs": [
+        "Free use is concrete and testable. Chapters 1 and 2 play free in the page and can be downloaded as chapter MP3 files free; the bundled sample book also loads without an account. Full-book narration beyond those two chapters consumes credits through the site's credit service. Readers who only want to listen to research paper pdf chapters occasionally may never need a pack: export the two free chapter MP3s and listen locally. Paid packs buy a one-time credit balance, not a cloud narrator and not a recurring plan.",
+        "The [pricing page](/pricing/) currently lists 1,000 credits for $9.90 once and 2,500 credits for $19.90 once. One credit covers 1,000 credit characters; the exporter checks consumption per chapter in blocks of 1,000 characters, rounding each chapter up, so a book split into many tiny chapters can use slightly more credits than one pooled character estimate. Balances from packs stack and never expire, and the pack comparison lists documents up to 5,000 pages. Output options after cleaning include individual chapter MP3, a ZIP of MP3 chapters, or a single chapter-marked M4B, with MP3 bitrate choices of 64, 96, 128 (default) or 192 kbps."
+      ],
+      "table": {
+        "caption": "Verified allowance and one-time pack comparison (checked 2027-01-02)",
+        "columns": [
+          "Option",
+          "Price and charge",
+          "What you receive"
+        ],
+        "rows": [
+          [
+            "Free local preview",
+            "$0; no pack purchase",
+            "Cleaning diff plus chapters 1–2 playback and chapter MP3 downloads"
+          ],
+          [
+            "1,000 Credits",
+            "$9.90 once",
+            "1,000 credits (about 1,000,000 credit characters); balances stack"
+          ],
+          [
+            "2,500 Credits",
+            "$19.90 once",
+            "2,500 credits (about 2,500,000 credit characters); balances stack"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "input-limits-and-ocr",
+      "title": "Text-based PDFs, OCR boundaries and two-column reading order",
+      "body": "Before you listen to research paper pdf files from an institutional repository, confirm that you can select and copy a paragraph in a PDF viewer. This tool uses pdfjs-dist to read glyph items and their vertical positions from each page's existing text layer. When a file contains only page images, the cleaner stops with a clear message that the PDF gave no readable text and needs OCR first; it never silently invents narration for empty pages.",
+      "paragraphs": [
+        "Optical character recognition converts page images into machine-readable characters. If you scan a printed preprint yourself, run OCR first and then review recognition mistakes such as rn read as m, 1 read as l, or Greek letters replaced by Latin lookalikes. The [Tesseract OCR documentation](https://tesseract-ocr.github.io/tessdoc/) explains resolution, language data and recognition limits from the project that maintains that engine, while the [PDF.js project](https://github.com/mozilla/pdf.js) documents the PDF text-extraction stack used in this browser workflow.",
+        "PDF stores placement rather than semantic paragraphs. Our extractor starts a new text line when vertical position changes by more than 2 user-space units and otherwise inserts a space. On a two-column paper, glyphs near the same height can interleave if the producer emitted them in an awkward order. Test pages from early, middle and late sections, and prefer the publisher's text PDF over a scan-plus-hidden-OCR layer when both exist."
+      ]
+    },
+    {
+      "id": "reproducible-workflow",
+      "title": "A repeatable settings-and-result workflow for one paper",
+      "body": "Use the same settings for a short trial and for a longer export so the cleaned script you approve is the one the voice reads. Every step below returns you to the working tool above.",
+      "steps": [
+        {
+          "title": "1. Record the source and units",
+          "body": "Note the paper filename and page count in pages, then choose the PDF in [the tool above](#workbench). Keep the original file untouched."
+        },
+        {
+          "title": "2. Leave the preset at strip notes",
+          "body": "In [the working cleaner](#workbench), keep headers, page numbers and footnote stripping active for a first pass and check the removed-line count."
+        },
+        {
+          "title": "3. Audit the diff",
+          "body": "Compare Original with Cleaned narration in [the result panel](#workbench); restore nothing blindly, and check any technical term that lost a hyphen."
+        },
+        {
+          "title": "4. Audition at 1.00×",
+          "body": "Choose a voice in [the voice controls](#workbench), keep speaking rate at 1.00× for a baseline, and play chapter 1 before changing speed."
+        },
+        {
+          "title": "5. Export only after checking",
+          "body": "Download a free chapter MP3 in [the export row](#workbench), or check cleaned character counts before spending credits on the full M4B."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting broken words, stray numbers and voice loading",
+      "body": "Most narration defects can be reproduced in a twenty-line excerpt before they waste time on a full paper. Paste that excerpt into the tool, apply cleaning again, and compare word counts and removed lines.",
+      "items": [
+        {
+          "title": "Error says no readable text",
+          "body": "The PDF is image-only or has a broken text layer. Run OCR, save a searchable PDF, and retry upload in the same browser."
+        },
+        {
+          "title": "Repeated header still appears",
+          "body": "Cross-page header frequency needs multiple pages. Pasting one isolated page gives the cleaner fewer repetitions to compare, so upload the PDF or paste two pages."
+        },
+        {
+          "title": "Words break in the middle",
+          "body": "If you listen to research paper pdf proofs and still hear broken words, check whether a soft hyphen, discretionary hyphen or column break produced nonstandard characters. Normalize that character in pasted text and re-run cleaning."
+        },
+        {
+          "title": "References sound disjointed",
+          "body": "Citation-heavy bibliographies rarely make good linear audio. Stop full-book export at the bibliography chapter or test only body chapters first."
+        },
+        {
+          "title": "Play or export stalls once",
+          "body": "Kokoro model weights must download before first synthesis, and MP3 encoding runs on your device. Keep the tab open and connected, then retry; your uploaded source and edits remain in the page."
+        }
+      ]
+    },
+    {
+      "id": "sources-and-publisher",
+      "title": "Sources, copyright and who publishes this page",
+      "body": "The local voice model's architecture and weights are documented on the primary [Kokoro-82M ONNX model card](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX), and browser audio playback follows standard HTML audio behavior. Convert papers you own, open-access articles, or manuscripts you have permission to process. Listening privately during research is different from redistributing generated audio as a published recording.",
+      "paragraphs": [
+        "Technical reference links on this page point to the projects above rather than third-party summaries so you can check extraction and model claims at their source. The publisher and operator is PDF to Audiobook at pdf-to-audiobook.com. For cleaning bugs, credit-order questions or corrections to this guide, contact hello@pdf-to-audiobook.com or use the [contact form](/contact/). Policy details are available in our [privacy policy](/privacy/), [terms](/terms/) and [refund policy](/refund-policy/)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I listen to a research paper PDF here for free?",
+      "answer": "Yes. You can listen to research paper pdf text in the free browser preview by uploading a text-based PDF or pasting an excerpt. The first two chapters play free and can be downloaded as chapter MP3 files at no cost."
+    },
+    {
+      "question": "Why does a scanned paper fail to load text?",
+      "answer": "A scanned PDF stores page images without a selectable text layer. Run OCR first and save a searchable PDF; this tool reads existing text with PDF.js and does not perform optical character recognition itself."
+    },
+    {
+      "question": "Does narration run in the cloud or on my device?",
+      "answer": "Cleaning and Kokoro-82M voice synthesis run locally in your browser through ONNX/WebAssembly. Paid credits are managed by the site's credit and checkout services, but full-book speech is synthesized locally rather than sent to a cloud voice API."
+    },
+    {
+      "question": "What do the one-time $9.90 and $19.90 packs buy?",
+      "answer": "The $9.90 pack adds 1,000 credits and the $19.90 pack adds 2,500 credits, with one credit covering 1,000 credit characters. Each is a single charge with no subscription, and purchased credit balances stack and never expire."
+    },
+    {
+      "question": "Are footnotes and equations read aloud?",
+      "answer": "Footnote blocks are stripped by default in the paper-cleaning preset. Inline equations and table text are linearized from the PDF text layer, so check complex notation visually because plain text extraction cannot preserve mathematical layout."
+    },
+    {
+      "question": "Can I use this for an EPUB instead of a PDF?",
+      "answer": "The embedded tool also accepts DRM-free EPUB files and splits them into chapters. For chapter bookmarks, table-of-contents handling and EPUB-specific guidance, use the sibling EPUB to Audiobook page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://pdf-to-audiobook.com/listen-to-research-pdf/#webpage",
+        "url": "https://pdf-to-audiobook.com/listen-to-research-pdf/",
+        "name": "Listen to Research Paper PDF — Free Cleaning & Audio Preview",
+        "description": "Listen to research paper PDF files with running headers, page numbers, footnotes and line-break hyphens cleaned. Test free in your browser with PDF to Audiobook.",
+        "inLanguage": "en",
+        "datePublished": "2027-01-02",
+        "dateModified": "2027-01-02",
+        "publisher": {
+          "@type": "Organization",
+          "name": "PDF to Audiobook",
+          "url": "https://pdf-to-audiobook.com",
+          "email": "hello@pdf-to-audiobook.com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I listen to a research paper PDF here for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can listen to research paper pdf text in the free browser preview by uploading a text-based PDF or pasting an excerpt. The first two chapters play free and can be downloaded as chapter MP3 files at no cost."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does a scanned paper fail to load text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A scanned PDF stores page images without a selectable text layer. Run OCR first and save a searchable PDF; this tool reads existing text with PDF.js and does not perform optical character recognition itself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does narration run in the cloud or on my device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cleaning and Kokoro-82M voice synthesis run locally in your browser through ONNX/WebAssembly. Paid credits are managed by the site's credit and checkout services, but full-book speech is synthesized locally rather than sent to a cloud voice API."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do the one-time $9.90 and $19.90 packs buy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The $9.90 pack adds 1,000 credits and the $19.90 pack adds 2,500 credits, with one credit covering 1,000 credit characters. Each is a single charge with no subscription, and purchased credit balances stack and never expire."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are footnotes and equations read aloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Footnote blocks are stripped by default in the paper-cleaning preset. Inline equations and table text are linearized from the PDF text layer, so check complex notation visually because plain text extraction cannot preserve mathematical layout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use this for an EPUB instead of a PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The embedded tool also accepts DRM-free EPUB files and splits them into chapters. For chapter bookmarks, table-of-contents handling and EPUB-specific guidance, use the sibling EPUB to Audiobook page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
