@@ -24,7 +24,7 @@ import { LimitCard, type PaywallOffer } from "@/components/Paywall";
 
 export type ToolUi = Record<string, string>;
 
-type Src = { pages: string[]; title: string; name: string; sample: boolean };
+type Src = { pages: string[]; title: string; name: string; kind: "file" | "sample" | "paste" };
 type RemovedLine = { line: number; text: string; reason: string };
 type Out = {
   chapters: { title: string; text: string }[];
@@ -71,7 +71,7 @@ async function readPdf(buf: ArrayBuffer, onProgress: (n: number, total: number) 
   return pages;
 }
 
-export default function ToolClient({ ui }: { ui: ToolUi }) {
+export default function ToolClient({ ui, uploadId }: { ui: ToolUi; uploadId?: string }) {
   const t = (k: string, fb: string) => ui[k] ?? fb;
   const [src, setSrc] = useState<Src | null>(null);
   const [out, setOut] = useState<Out | null>(null);
@@ -88,7 +88,9 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
   const [limit, setLimit] = useState(false);
   const [credits, setCredits] = useState<number | null>(null);
   const [dragOver, setDragOver] = useState(false);
-  const [sampleNote, setSampleNote] = useState(false);
+  const [pasteReady, setPasteReady] = useState(false);
+  const chooseRef = useRef<HTMLButtonElement>(null);
+  const cueTimer = useRef<number | undefined>(undefined);
   const fileRef = useRef<HTMLInputElement>(null);
   const pasteRef = useRef<HTMLTextAreaElement>(null);
   const footRef = useRef<HTMLSelectElement>(null);
@@ -98,6 +100,19 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
   const ttsRef = useRef<any>(null);
   const synthed = useRef<Set<number>>(new Set());
   const paidChaptersRef = useRef<Set<number>>(new Set());
+
+  useEffect(() => () => window.clearTimeout(cueTimer.current), []);
+
+  function focusUpload(zone: HTMLDivElement) {
+    // Native fragment navigation focuses the group, even for a repeated #tool.
+    // Hand focus to the real picker button without opening it or scrolling twice.
+    chooseRef.current?.focus({ preventScroll: true });
+    window.clearTimeout(cueTimer.current);
+    zone.dataset.uploadCue = zone.dataset.uploadCue === "amber" ? "teal" : "amber";
+    cueTimer.current = window.setTimeout(() => {
+      delete zone.dataset.uploadCue;
+    }, 1600);
+  }
 
   useEffect(() => {
     fetch("/api/credits").then((r) => r.ok ? r.json() : null).then((j) => {
@@ -127,15 +142,16 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
     }
   }, [t]);
 
-  const acceptSource = useCallback((pages: string[], title: string, name: string, sample = false) => {
+  const acceptSource = useCallback((pages: string[], title: string, name: string, kind: Src["kind"] = "file") => {
     if (!pages.some((p) => p.trim().length > 0)) {
       setError(t("toolErrorNoText", "This file gave no readable text. A scanned PDF has no text layer — run OCR first, or pick a searchable PDF."));
       setRunState("error");
       return;
     }
-    const s = { pages, title, name, sample };
+    const s = { pages, title, name, kind };
     setSrc(s);
-    setSampleNote(sample);
+    // A newly accepted book takes precedence without erasing the text draft.
+    setPasteReady(kind === "paste");
     setAudio(null);
     synthed.current = new Set();
     paidChaptersRef.current = new Set();
@@ -161,27 +177,29 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
     setProgress(null);
   }, [acceptSource, t]);
 
-  const runPaste = useCallback(() => {
-    const text = pasteRef.current?.value.trim() ?? "";
-    if (!text) return;
-    acceptSource([text], "Pasted text", "Pasted text");
-  }, [acceptSource]);
-
-  const ready = runState === "idle" ? false : true;
-  const hasInput = !!(src || pasteRef.current?.value.trim());
-  const runLabel = runState === "idle"
+  const working = runState === "working";
+  const book = runState === "success" && src?.kind !== "paste" ? src : null;
+  const hasInput = pasteReady || !!book;
+  const runLabel = !hasInput && !working
     ? t("toolRunWaiting", "Add a PDF, EPUB or pasted text first")
-    : out
+    : runState === "success" && out && (!pasteReady || src?.kind === "paste")
       ? t("toolRerun", "Re-apply cleaning")
       : t("toolRun", "Clean text & preview chapters");
 
-  const onIdlePrimary = useCallback(() => {
-    if (pasteRef.current?.value.trim()) { runPaste(); return; }
-    fileRef.current?.click();
-  }, [runPaste]);
+  function onPrimary() {
+    if (working) return;
+    const text = pasteReady ? pasteRef.current?.value.trim() : "";
+    if (text) {
+      acceptSource([text], "Pasted text", "Pasted text", "paste");
+    } else if (book) {
+      clean(book, footRef.current?.value ?? "strip");
+    } else {
+      fileRef.current?.click();
+    }
+  }
 
   const loadSample = useCallback(() => {
-    acceptSource(sampleBookPages(), "Alice's Adventures in Wonderland", "alice-sample.pdf", true);
+    acceptSource(sampleBookPages(), "Alice's Adventures in Wonderland", "alice-sample.pdf", "sample");
   }, [acceptSource]);
 
   const chapterVoice = useCallback((i: number) => voices[i] ?? voiceRef.current?.value ?? "af_heart", [voices]);
@@ -389,7 +407,14 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
       <div className="ss-tool-body">
         <div className="ss-tool-part ss-drop-part">
           <div
+            id={uploadId}
+            role={uploadId ? "group" : undefined}
+            aria-labelledby={uploadId ? `${uploadId}-hint` : undefined}
+            tabIndex={uploadId ? -1 : undefined}
             className={`ss-drop${dragOver ? " is-drag" : ""}`}
+            onFocus={(e) => {
+              if (uploadId && e.target === e.currentTarget) focusUpload(e.currentTarget);
+            }}
             onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
             onDragLeave={() => setDragOver(false)}
             onDrop={(e) => {
@@ -402,9 +427,9 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 3v12m0-12l-4 4m4-4l4 4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <strong>{t("toolDropHint", "Drop a text-based PDF or DRM-free EPUB here, or choose a file")}</strong>
+            <strong id={uploadId ? `${uploadId}-hint` : undefined}>{t("toolDropHint", "Drop a text-based PDF or DRM-free EPUB here, or choose a file")}</strong>
             <div className="ss-choose-row">
-              <button type="button" className="ss-secondary" onClick={() => fileRef.current?.click()}>
+              <button ref={chooseRef} type="button" className="ss-secondary" onClick={() => fileRef.current?.click()}>
                 {t("toolChooseFile", "Choose PDF or EPUB")}
               </button>
               <button type="button" className="ss-secondary ss-sample-btn" onClick={loadSample}>
@@ -431,7 +456,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
               ref={pasteRef}
               rows={2}
               placeholder={t("toolPastePlaceholder", "Paste a page or chapter here to see the cleaning diff before opening a file…")}
-              onInput={() => setRunState((s) => (s === "idle" ? "idle" : s))}
+              onInput={(e) => setPasteReady(e.currentTarget.value.trim().length > 0)}
             />
           </div>
           <div className="ss-tiny-fields">
@@ -460,7 +485,8 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
               type="button"
               className="ss-primary"
               data-jtbd-action
-              onClick={() => { if (hasInput) { pasteRef.current?.value.trim() ? runPaste() : out ? clean(src!, footRef.current?.value ?? "strip") : src ? clean(src, footRef.current?.value ?? "strip") : fileRef.current?.click(); } else { onIdlePrimary(); } }}
+              disabled={working}
+              onClick={onPrimary}
             >
               {runLabel}
             </button>
@@ -480,7 +506,7 @@ export default function ToolClient({ ui }: { ui: ToolUi }) {
             <div className="ss-out">
               <div className="result-head">
                 <h2>{out.chapters[Math.min(chapter, out.chapters.length - 1)]?.title ?? src?.title}</h2>
-                {sampleNote && <span className="ss-sample-mark" data-shipsite-sample="">{t("toolSampleMark", "Sample")}</span>}
+                {src?.kind === "sample" && <span className="ss-sample-mark" data-shipsite-sample="">{t("toolSampleMark", "Sample")}</span>}
               </div>
               <p className="ss-stats">
                 <strong>{out.chapters.length}</strong> {out.chapters.length === 1 ? "chapter" : "chapters"} detected ·

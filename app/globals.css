@@ -836,6 +836,30 @@ a { color: var(--teal); }
   .ss-action .ss-primary { width: 100%; }
 }
 
+/* Home fragment navigation: reserve space above the upload target and keep
+   the cue visible even when the browser disables motion. */
+.ss-home #tool.ss-drop {
+  scroll-margin-block-start: var(--ss-sticky-top, 9rem);
+}
+
+.ss-home #tool.ss-drop:focus,
+.ss-home #tool.ss-drop[data-upload-cue] {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
+  border-color: var(--teal);
+  background: #fff1cf;
+}
+
+.ss-home #tool.ss-drop[data-upload-cue="teal"] {
+  background: #e1eee8;
+  outline-color: #7a5200;
+}
+
+.ss-home #tool.ss-drop .ss-choose-row > button:first-child:focus {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
 /* First-screen tool visibility: dropzone and primary action in view. */
 .ss-hero-band { padding: 16px 0 22px; }
 .ss-hero-tool .ss-drop { min-block-size: 10rem; padding: 14px 12px; }

@@ -28,7 +28,11 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           ))}
         </nav>
         <div className="site-header-end">
-          <Link href="/#tool" className="ss-secondary ss-btn">Open the converter</Link>
+          {pathname === "/" ? (
+            <a href="#tool" className="ss-secondary ss-btn">Open the converter</a>
+          ) : (
+            <Link href="/#tool" className="ss-secondary ss-btn">Open the converter</Link>
+          )}
           <AccountArea pricingHref="/pricing/" />
         </div>
       </div>
