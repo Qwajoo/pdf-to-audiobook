@@ -288,6 +288,17 @@
       "navLabel": "FreeTTS vs this site",
       "lastModified": "2027-01-01",
       "canonical": "/compare/freetts/"
+    },
+    {
+      "path": "/listen-to-research-pdf/",
+      "contentKey": "listen-to-research-pdf",
+      "role": "tool_variant",
+      "title": "Listen to Research Paper PDF — Free Cleaning & Audio Preview",
+      "description": "Listen to research paper PDF files with running headers, page numbers, footnotes and line-break hyphens cleaned. Test free in your browser with PDF to Audiobook.",
+      "index": true,
+      "navLabel": "Listen to Research PDF",
+      "lastModified": "2027-01-02",
+      "canonical": "/listen-to-research-pdf/"
     }
   ],
   "nav": [
