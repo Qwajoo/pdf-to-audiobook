@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 import { siteConfig } from "@/lib/site-config";
+import { automated, mayReport } from "@/lib/shipsite-events";
+import { firstPartyOnly } from "@/lib/shipsite-measure-mode";
 
 declare global {
   interface Window {
@@ -32,9 +34,8 @@ function appendScript(src: string, attributes?: Record<string, string>): void {
   document.head.appendChild(script);
 }
 
-export function AnalyticsTags() {
-  useEffect(() => {
-    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+function loadAnalyticsTags(): void {
+    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" || firstPartyOnly || !mayReport() || automated()) return;
     const tags = siteConfig.analyticsTags as
       | {
           ga4?: string;
@@ -111,6 +112,13 @@ export function AnalyticsTags() {
     } catch {
       // Skip invalid Plausible URLs; analytics must never block page use.
     }
+}
+
+export function AnalyticsTags() {
+  useEffect(() => {
+    loadAnalyticsTags();
+    window.addEventListener("shipsite:measurement-change", loadAnalyticsTags);
+    return () => window.removeEventListener("shipsite:measurement-change", loadAnalyticsTags);
   }, []);
 
   return null;

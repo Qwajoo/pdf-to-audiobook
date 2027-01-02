@@ -56,20 +56,22 @@ function watch(): void {
   const sampling = new WeakSet<Element>();
   const selecting = new WeakMap<Element, number>();
   const preparing = new WeakMap<Element, { at: number; path: string }>();
-  const example = "[data-audio-example], [data-shipsite-example], [data-product-demo='public-sample'], [data-shipsite-sample]";
+  const example = "[data-audio-example], [data-shipsite-example], [data-product-demo='public-sample'], [data-shipsite-sample], .ss-sample-btn";
   const rootOf = (e: Event) => e.target instanceof Element ? e.target.closest(TOOL_FRAME) : null;
   function selected(e: Event) {
+    if (!mayReport()) return;
     const root = rootOf(e);
     if (!root || (e.target instanceof Element && e.target.closest(example))) return;
     sampling.delete(root);
-    selecting.set(root, mayReport() ? Date.now() : 0);
-    if (mayReport()) trackSeen("file_selected");
+    selecting.set(root, Date.now());
+    trackSeen("file_selected");
   }
   document.addEventListener("change", e => {
     if (e.target instanceof HTMLInputElement && e.target.type === "file" && e.target.files?.length) selected(e);
   }, true);
   document.addEventListener("drop", e => { if (e.dataTransfer?.files.length) selected(e); }, true);
   function action(e: Event) {
+    if (!mayReport()) return;
     let root = rootOf(e);
     // Switching previews is local: leave any real run in the frame alone.
     // Only trying a sample in the editor changes the task's provenance.
@@ -88,6 +90,7 @@ function watch(): void {
     }
   }
   document.addEventListener("input", e => {
+    if (!mayReport()) return;
     const root = rootOf(e);
     if (root && e.target instanceof Element && e.target.matches("textarea,input:not([type]),input[type=text],[contenteditable=true]") && !e.target.closest(example)) sampling.delete(root);
   }, true);
@@ -97,6 +100,7 @@ function watch(): void {
   // MutationObserver delivers a batch after the DOM has settled. The next oldValue on the same root
   // is the current change's new value, even when working and success were committed in the same tick.
   new MutationObserver((changes) => {
+    if (!mayReport()) return;
     const next = new Map<Element, string | null>();
     const transitions: Array<{ root: Element; before: ReturnType<typeof toolState>; ready: boolean; after: ReturnType<typeof toolState> }> = [];
     for (const change of changes.reverse()) {
@@ -139,6 +143,7 @@ function watch(): void {
     }
   }).observe(document.documentElement, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["data-state"] });
   document.addEventListener("click", (event) => {
+    if (!mayReport()) return;
     const target = event.target as Element | null;
     const control = target?.closest?.("[data-shipsite-export], [data-tool-download], a[download]");
     if (!control) return;
